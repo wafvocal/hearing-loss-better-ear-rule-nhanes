@@ -10,9 +10,12 @@ These exploratory scripts produced the pilot and simulation figures in the analy
 | `hearing_aid_check.py` | Pilot result with and without hearing-device users | none |
 | `power_simulation.py` | Power and false positives for the two confirmation surveys | `formula 0.49 21` |
 | `power_without_device_users.py` | The same, leaving out device users | `formula 0.49 31` |
+| `curvature_check.py` | First test and revised test under curved effects; pilot results | `pilot` or `sqrt 0.1667 2 200` |
+| `index_test_power.py` | False positives and power of the revised test, nine effect shapes | `linear 0.49 110 160` |
+| `share_range.py` | Ear shares the pilot allows; chance of supporting 5:1 | `pilot` or `linear 0.16667 5 200` |
 
 ## Known problems
 
 The bootstrap in `pilot_shares.py` draws as many sampling units per stratum as the survey holds. With two or three units per stratum this understates the variance, by half when there are two. `interval_check.py` draws one unit fewer and rescales the weights, which widens every interval.
 
-`hearing_aid_check.py` and `power_without_device_users.py` load whole questionnaire files and then use only the hearing-device item. The package replaces this with a loader that removes the closed answers as the file is read.
+`hearing_aid_check.py`, `power_without_device_users.py` and `index_test_power.py` load whole questionnaire files and then use only the hearing-device item. The package replaces this with a loader that removes the closed answers as the file is read.
