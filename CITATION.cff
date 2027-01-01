@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Does the 5:1 better-ear rule match the hearing difficulty people report? A test with NHANES"
+type: software
+authors:
+  - family-names: Vocal
+    given-names: Welch Allyn
+    alias: wafvocal
+version: 0.1.0
+date-released: 2027-01-01
+repository-code: "https://github.com/wafvocal/hearing-loss-better-ear-rule-nhanes"
+keywords:
+  - hearing loss
+  - NHANES
+  - survey statistics
+  - self-reported hearing
