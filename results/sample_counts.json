@@ -1,0 +1,73 @@
+{
+  "surveys": {
+    "2011-12": {
+      "examined": 9338,
+      "tested_in_age_range": 4500,
+      "both_ears_complete": 3837,
+      "score_zero": 3339,
+      "ears_with_unequal_scores": 475,
+      "possible_cross_hearing": 97,
+      "worse_ear_80_or_more_and_better_under_35": 11,
+      "hearing_device_users": 51,
+      "tinnitus_unknown": 3,
+      "high_tones_incomplete": 6,
+      "score_zero_lost_to_the_adjusted_version": 6,
+      "retests_called_for": 357,
+      "retests_absent": 139
+    },
+    "2015-16": {
+      "examined": 9544,
+      "tested_in_age_range": 4582,
+      "both_ears_complete": 4286,
+      "score_zero": 3657,
+      "ears_with_unequal_scores": 602,
+      "possible_cross_hearing": 112,
+      "worse_ear_80_or_more_and_better_under_35": 12,
+      "hearing_device_users": 70,
+      "tinnitus_unknown": 1,
+      "high_tones_incomplete": 3,
+      "score_zero_lost_to_the_adjusted_version": 4,
+      "retests_called_for": 383,
+      "retests_absent": 170
+    },
+    "2017-20": {
+      "examined": 14300,
+      "tested_in_age_range": 1493,
+      "both_ears_complete": 1287,
+      "score_zero": 392,
+      "ears_with_unequal_scores": 820,
+      "possible_cross_hearing": 82,
+      "worse_ear_80_or_more_and_better_under_35": 9,
+      "hearing_device_users": 235,
+      "tinnitus_unknown": 2,
+      "high_tones_incomplete": 14,
+      "score_zero_lost_to_the_adjusted_version": 3,
+      "retests_called_for": 251,
+      "retests_absent": 136
+    }
+  },
+  "pilot_answers": {
+    "answered": 3835,
+    "answered: never": 2811,
+    "answered: seldom": 627,
+    "answered: about half the time": 227,
+    "answered: usually": 109,
+    "answered: always": 61,
+    "ears_with_unequal_scores": 475,
+    "score_zero": 3337,
+    "score_zero_ever_frustrated": 790,
+    "score_zero_half_the_time_or_more": 269,
+    "score_zero_always": 32,
+    "above_zero_with_a_15_db_start": 785,
+    "above_zero_with_a_15_db_start_ever_frustrated": 238
+  },
+  "pilot_weighted_shares": {
+    "score_zero": 0.8709403333872981,
+    "ever_frustrated_if_score_zero": 0.2530788188505541,
+    "ever_frustrated_if_score_positive": 0.5827981438343538,
+    "half_the_time_or_more_if_score_zero": 0.07958542449260361,
+    "half_the_time_or_more_if_score_positive": 0.2853497108631688,
+    "score_zero_if_ever_frustrated": 0.745576725006396,
+    "score_zero_if_frustrated_half_the_time_or_more": 0.653036655914542
+  }
+}
