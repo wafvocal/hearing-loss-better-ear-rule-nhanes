@@ -1,0 +1,115 @@
+"""Invented answers for real hearing tests, to learn how often each conclusion is reached.
+
+Hearing levels, weights and the survey design come from the two confirmation surveys. Answers are
+drawn from a model fitted to the 2011-12 pilot, with the worse-ear share set by hand. The closed
+answers play no part.
+"""
+
+from collections import Counter
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+
+from ear_rule import ear_weight
+from ear_rule.hearing import impairment
+from ear_rule.ordinal import Floats, fit_ordinal
+
+UNIT_SPREAD = 0.2  # assumed spread of the sampling-unit effect, in log odds
+OLDEST_PILOT_AGE = 69.0  # ages above this take the pilot's effect at 69
+
+Curve = Callable[[Floats, Floats, float], list[Floats]]
+
+
+def _start(level: float) -> Curve:
+    return lambda b, w, s: [
+        ((1 - s) * np.maximum(b - level, 0) + s * np.maximum(w - level, 0)) / 10
+    ]
+
+
+def _score(better: Floats, worse: Floats, share: float) -> Floats:
+    return ((1 - share) * impairment(better) + share * impairment(worse)) / 10
+
+
+# How frustration may rise with hearing loss. Every shape keeps the ears at the chosen share.
+SHAPES: dict[str, Curve] = {
+    "straight line": lambda b, w, s: [_score(b, w, s)],
+    "square root": lambda b, w, s: [np.sqrt(_score(b, w, s))],
+    "score curve": ear_weight.score_curve,
+    "ear curve": ear_weight.ear_curve,
+    "plain dB": _start(-20.0),
+    "starts at 15 dB": _start(15.0),
+    "starts at 35 dB": _start(35.0),
+}
+
+
+@dataclass(frozen=True)
+class World:
+    """One set of assumptions about how frustration arises."""
+
+    shape: str
+    share: float
+    tinnitus: bool = False  # tinnitus adds frustration, as much as in the pilot
+    by_cutoff: bool = False  # the effect differs by cutoff of the scale, as in the pilot
+
+
+def _columns(table: pd.DataFrame, world: World) -> Floats:
+    decades = (np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45) / 10
+    ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
+    extra = [table["tinnitus"].to_numpy(float)] if world.tinnitus else []
+    male = table["male"].to_numpy(float)
+    columns: Floats = np.column_stack(
+        [male, decades, decades**2, *extra, *SHAPES[world.shape](*ears, world.share)]
+    )
+    return columns
+
+
+def log_odds(world: World, pilot: ear_weight.Group, level: Floats, table: pd.DataFrame) -> Floats:
+    """Return the log odds of exceeding each cutoff, one column per cutoff."""
+    include = pilot.table["included"].to_numpy(bool)
+    x, target = _columns(pilot.table, world), _columns(table, world)
+    cutoffs = np.unique(level[np.isfinite(level)])[:-1]
+    if not world.by_cutoff:
+        fit = fit_ordinal(x, level, pilot.design, include)
+        return (target @ fit.beta)[:, None] - fit.thresholds[None, :]
+    columns = []
+    for cutoff in cutoffs:
+        above = np.where(np.isfinite(level), (level > cutoff).astype(float), np.nan)
+        fit = fit_ordinal(x, above, pilot.design, include)
+        columns.append(target @ fit.beta - fit.thresholds[0])
+    ordered: Floats = np.minimum.accumulate(np.column_stack(columns), axis=1)
+    return ordered
+
+
+def draw(odds: Floats, unit: Floats, rng: np.random.Generator) -> Floats:
+    """Return one invented answer per person, with people in a sampling unit alike."""
+    shift = rng.normal(0, UNIT_SPREAD, int(np.max(unit)) + 1)[unit.astype(int)]
+    threshold = rng.logistic(size=len(odds))
+    level: Floats = (odds + shift[:, None] > threshold[:, None]).sum(axis=1).astype(float)
+    return level
+
+
+def run_world(  # noqa: PLR0913, PLR0917  (each argument is one input of the simulation)
+    world: World,
+    pilot: ear_weight.Group,
+    pilot_level: Floats,
+    groups: Sequence[ear_weight.Group],
+    runs: int,
+    seed: int,
+) -> dict[str, int]:
+    """Return how often each test passes and each conclusion is reached."""
+    rng = np.random.default_rng(seed)
+    odds = [log_odds(world, pilot, pilot_level, g.table) for g in groups]
+    count: Counter[str] = Counter()
+    for _ in range(runs):
+        levels = [
+            draw(o, g.design.unit.astype(float), rng) for o, g in zip(odds, groups, strict=True)
+        ]
+        found = ear_weight.evaluate(groups, levels)
+        count[ear_weight.conclude(found).value] += 1
+        count["test: everyone"] += found.everyone.above
+        count["test: without devices"] += found.without_devices.above
+        count["test: tinnitus"] += found.with_tinnitus.above
+        count["test: shape"] += found.shape.above
+    return dict(count)
