@@ -72,7 +72,8 @@ def log_odds(world: World, pilot: ear_weight.Group, level: Floats, table: pd.Dat
     cutoffs = np.unique(level[np.isfinite(level)])[:-1]
     if not world.by_cutoff:
         fit = fit_ordinal(x, level, pilot.design, include)
-        return (target @ fit.beta)[:, None] - fit.thresholds[None, :]
+        parallel: Floats = (target @ fit.beta)[:, None] - fit.thresholds[None, :]
+        return parallel
     columns = []
     for cutoff in cutoffs:
         above = np.where(np.isfinite(level), (level > cutoff).astype(float), np.nan)
