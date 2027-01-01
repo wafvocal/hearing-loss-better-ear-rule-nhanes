@@ -1,6 +1,6 @@
 # Analysis plan: testing the 5:1 better-ear rule against reported hearing difficulty
 
-Draft 0.1, 1 January 2027, before review.
+Draft 0.2, 1 January 2027, revised after review and awaiting approval.
 
 ## Why it matters
 
@@ -35,10 +35,6 @@ Earlier studies already link the worse ear to reported difficulty, and two of th
 Dobie 2011 is the strongest challenge to this project. It supported 5:1 in a large sample, using a communication score from people who had sought hearing care. This project asks about frustration in a national sample, most of whom have never used a hearing device.
 
 The searches covered OpenAlex, Semantic Scholar, Europe PMC and the web, and found no estimate of the ear weight from NHANES. The report will claim only that, because such a result could still appear inside a paywalled paper.
-
-## The design idea
-
-NHANES contains its own control. One question asks whether a person can hear a whisper across a quiet room and tells them to answer **for the better ear**. The worse ear should carry a weight near zero there. If the method finds a worse-ear effect only where one is possible, the estimate is more credible.
 
 ## Pilot results
 
@@ -145,27 +141,30 @@ Support for 5:1 is harder to obtain than evidence against it. If 5:1 is true, th
 
 ## Method
 
-1. Commit the analysis plan to the public repository and tag it `plan-v1.0` before opening the confirmation answers. The plan declares the pilot and prior publications.
-2. Substitute retest thresholds, treat "no response" as at least the equipment limit, and flag ears at risk of cross-hearing.
-3. Run the primary test once, then hypotheses 2 and 3 with correction for multiple testing.
-4. Compare better-ear-only, 5:1, 4:1, equal and freely estimated weights on held-out data.
-5. Fit a Bayesian model across outcomes as a secondary analysis.
-6. Repeat with plain decibels, a 15 dB cutoff, each answer split, other frequency sets and exclusions. Publish every version.
-7. Show how many people change category under each rule.
+1. Tag this plan `plan-v1.0` in the public repository before the confirmation answers are opened. The data loader refuses those answers until the recorded plan matches the file.
+2. Apply the measurement rules and publish a table of who was included and excluded.
+3. Run the primary test once for all respondents and once without hearing-device users.
+4. Run the named checks: tinnitus, the shape check, possible cross-hearing and exclusion weights. Ear infections are added for 2015-16, the only confirmation survey that asked about them.
+5. Run the two secondary tests, then describe the whisper question beside frustration.
+6. Repeat the primary test with impairment starting at 0, 15 and 35 dB, in plain decibels, and at each cutoff of the frustration scale. Publish every version.
+7. Compare better-ear-only, 5:1, 4:1 and equal weights by five-fold cross-validation that keeps each survey sampling unit in one fold. Report prediction error, and how many people move between severity grades under each weight.
+
+Steps 6 and 7 are exploratory and leave the conclusion unchanged.
 
 ## Limitations
 
-- The ears are strongly correlated, so separating 4:1 from 5:1 is unrealistic.
-- Few people have profound loss in one ear: 22 adults aged 20 to 69 had a worse ear at 80 dB or more with a better ear under 35 dB. Results for them come from the model's overall trend.
-- Unmasked testing can understate loss in the worse ear, which could bias its weight.
-- The two confirmation surveys cover different ages and used different audiometers.
-- Self-reported frustration depends on more than hearing, and the data cannot show cause.
-- Hearing-aid use is itself a response to difficulty, so including or excluding users can each bias the result. In 2017-20, 272 of 1,493 adults aged 70+ with a hearing test used a device.
-- NHANES has no measure of locating sounds, where one-sided loss may matter most.
-- The study informs debate about formulas. It cannot set compensation rules, and US results may not carry over to the Philippines.
+Several limits apply whatever the result. The two ears are strongly correlated, so this study cannot separate close ratios such as 4:1 and 5:1. The ear weight is also tangled with the level where impairment starts and with the shape of the effect.
 
-**Novelty wording:** the report will say that no earlier NHANES ear-weight estimate was found in the sources searched, and it will list those sources. This leaves room for a result that appears only inside a paywalled paper.
+Few people have near-total loss in one ear. In the two surveys of adults aged 20 to 69, 23 people had a worse ear at 80 dB or more and a better ear under 35 dB. Conclusions about them rest on the trend in the whole sample.
+
+The hearing test has limits of its own. NHANES tests without masking, which can understate loss in the worse ear, and about one required retest in two was missing. It lacks a bone-conduction test, so conductive loss cannot be confirmed. The two confirmation surveys used different audiometers.
+
+Reported frustration depends on more than hearing, and a survey taken at one time cannot show cause. Tinnitus may share a cause with the hearing loss or result from it, so adjusting for it could remove part of a real effect. Hearing-device use responds to difficulty, so including or leaving out users can each bias the result.
+
+The study has no measure of locating sounds, where one-sided loss may matter most. Its results describe US adults and may differ for the Philippines. They can inform debate about the formula and cannot set a compensation rule.
 
 ## Code behind these numbers
 
-The [pilot](../pilot/) folder holds the draft scripts for the pilot shares, bias checks and power simulation. They expect the NHANES files in `data/nhanes`.
+The [pilot](../pilot/) folder holds the exploratory scripts behind every pilot and simulation figure above, with the command for each. Most simulation cells used 120 to 200 runs, so a false-positive rate near 3% is uncertain by about 3 points either way.
+
+The [plan review](reviews/2027-01-01-plan-review.md) lists what changed between drafts and why.
