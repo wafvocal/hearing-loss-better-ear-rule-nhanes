@@ -1,0 +1,60 @@
+{
+  "respondents": 3835,
+  "answers_never_to_always": [
+    2811,
+    627,
+    227,
+    109,
+    61
+  ],
+  "t_needed": 2.1098155778333156,
+  "t": {
+    "score": {
+      "all respondents": 2.197537296032051,
+      "without device users": 2.269715390254052,
+      "adjusted for tinnitus": 1.8183916815483379,
+      "adjusted for tinnitus and infections": 1.4850296181001381,
+      "without possible cross-hearing": 4.250146841267187
+    },
+    "shape": {
+      "all respondents": 1.120913486908924,
+      "without device users": 0.6283695990148102,
+      "adjusted for tinnitus": 0.6451293536947051,
+      "adjusted for tinnitus and infections": 0.3064439651114815,
+      "without possible cross-hearing": 1.2968155284798661
+    }
+  },
+  "t_jackknife": {
+    "score": 2.180558648048056,
+    "shape": 1.0985475995706961
+  },
+  "t_by_cutoff": {
+    "score": [
+      2.0891231355126023,
+      1.507053036898803,
+      0.4894864429124326,
+      1.190348499430489
+    ],
+    "shape": [
+      0.006775591710182751,
+      1.9656460027639198,
+      2.396231961139316,
+      1.2492709102533994
+    ]
+  },
+  "shares_allowed": {
+    "score": [
+      0.18,
+      0.99
+    ],
+    "shape": [
+      0.08,
+      0.99
+    ]
+  },
+  "t_leaving_one_person_out": [
+    1.7894170469111856,
+    2.6380985330005022
+  ],
+  "t_equal_weights": 2.938542256480498
+}
