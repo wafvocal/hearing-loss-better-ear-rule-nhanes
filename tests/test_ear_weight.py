@@ -22,12 +22,12 @@ def group(seed: int, survey: Survey = YOUNGER, people: int = 6000) -> e.Group:
             "weight": rng.uniform(0.5, 2.0, people),
             "stratum": stratum,
             "unit": rng.integers(0, 2, people),
-            "age": rng.uniform(20, 70, people),
+            "age": rng.uniform(survey.ages[0], survey.ages[0] + 50, people).clip(0, 80),
             "male": rng.integers(0, 2, people).astype(float),
             "better": ears.min(axis=1),
             "worse": ears.max(axis=1),
             "included": rng.random(people) > 0.05,
-            "device": rng.random(people) < 0.03,
+            "device_or_unknown": rng.random(people) < 0.03,
             "tinnitus": (rng.random(people) < 0.15).astype(float),
         }
     )
@@ -55,6 +55,24 @@ def test_ear_curve_keeps_the_ratio_in_every_band() -> None:
         from_better = sum(e.ear_curve(np.array([level]), zero, e.RULE_SHARE))
         from_worse = sum(e.ear_curve(zero, np.array([level]), e.RULE_SHARE))
         assert from_better / from_worse == pytest.approx(5.0)
+
+
+def test_people_recorded_as_80_get_their_own_term() -> None:
+    g = group(1, OLDER, people=200)
+    table = g.table.assign(age=np.where(g.table["age"] > 45, 80.0, 72.0))
+    older, younger = (e.model_terms(table, survey) for survey in (OLDER, YOUNGER))
+    np.testing.assert_array_equal(older[:, 2], table["age"] == 80)
+    assert older.shape == younger.shape  # the younger survey has age squared in its place
+
+
+def test_unknown_tinnitus_is_left_out_of_that_check_only() -> None:
+    g = group(6)
+    level = answers(g, 0.5, 7)
+    unknown = e.Group.prepare(
+        g.table.assign(tinnitus=g.table["tinnitus"].where(g.table.index > 9)), YOUNGER
+    )
+    assert unknown.estimate(level) == g.estimate(level)
+    assert unknown.estimate(level, extra=("tinnitus",)) != g.estimate(level, extra=("tinnitus",))
 
 
 @pytest.mark.parametrize("curved", [False, True])

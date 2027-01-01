@@ -11,7 +11,7 @@ from scipy import stats
 
 from ear_rule.hearing import impairment
 from ear_rule.ordinal import Design, Fit, Floats, fit_ordinal
-from ear_rule.surveys import Survey
+from ear_rule.surveys import OLDEST_AGE, Survey
 
 Test = Literal["score", "shape"]
 RULE_SHARE = 1 / 6  # the worse ear's share in the AMA formula
@@ -50,6 +50,8 @@ def model_terms(
     terms = [table[name].to_numpy(float) for name in ("male", *extra)] + [decades]
     if survey.age_squared:
         terms.append(decades**2)
+    if survey.ages[1] >= OLDEST_AGE:
+        terms.append((table["age"].to_numpy(float) >= OLDEST_AGE).astype(float))
     terms += score_curve(better, worse, share)
     if test == "shape":
         terms += ear_curve(better, worse, share)
@@ -139,6 +141,8 @@ class Group:
         include = self.table["included"].to_numpy(bool)
         for flag in drop:
             include = include & ~self.table[flag].to_numpy(bool)
+        for name in extra:
+            include = include & self.table[name].notna().to_numpy(bool)
         terms = model_terms(self.table, self.survey, test, share, extra)
         return worse_ear_estimate(fit_ordinal(terms, level, self.design, include), self.design)
 
@@ -173,7 +177,7 @@ def evaluate(groups: Sequence[Group], levels: Sequence[Floats]) -> Findings:
     each = [g.estimate(y) for g, y in pairs]
     return Findings(
         everyone=pool(each),
-        without_devices=pool([g.estimate(y, drop=("device",)) for g, y in pairs]),
+        without_devices=pool([g.estimate(y, drop=("device_or_unknown",)) for g, y in pairs]),
         with_tinnitus=pool([g.estimate(y, extra=("tinnitus",)) for g, y in pairs]),
         shape=pool([g.estimate(y, test="shape") for g, y in pairs]),
         against_large_share=pool([g.estimate(y, share=LARGE_SHARE) for g, y in pairs]),
