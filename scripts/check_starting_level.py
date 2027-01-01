@@ -11,9 +11,10 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from run_simulations import RULE, prepare
+from run_simulations import DATA, DOCS, RULE, prepare
 
-from ear_rule import ear_weight, surveys
+from ear_rule import ear_weight, hearing, surveys
+from ear_rule.data_access import read_columns
 from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.surveys import Survey
@@ -43,6 +44,36 @@ def estimate(
     )
 
 
+def high_tone_curves(respondents: pd.Series) -> Floats:
+    """Return a free curve of 4 to 8 kHz hearing in each ear, which the formula leaves out."""
+    tones = [tone for tone in hearing.RETEST_NAMES if tone not in hearing.AMA_TONES]
+    readings = read_columns(DATA / "AUX_G.xpt", hearing.column_names(), DOCS).set_index("SEQN")
+    levels = hearing.thresholds(
+        readings.reindex(respondents).reset_index(), surveys.PILOT.no_response
+    )
+    ears = [hearing.ear_average(levels, ear, tones).to_numpy(float) for ear in "RL"]
+    return np.column_stack(
+        [
+            (np.clip(ear, low, high) - low) / 10
+            for ear in (np.fmin(*ears), np.fmax(*ears))
+            for low, high in ((0, 20), (20, 40), (40, 60), (60, 120))
+        ]
+    )
+
+
+def zero_scores(group: ear_weight.Group, level: Floats) -> dict[str, float]:
+    """Return weighted shares describing adults whose AMA score is exactly zero."""
+    known = group.table["included"].to_numpy(bool) & np.isfinite(level)
+    weight = group.table["weight"].to_numpy(float)[known]
+    zero = group.table["worse"].to_numpy(float)[known] <= FENCE
+    ever = level[known] > 0
+    return {
+        "people": int(zero.sum()),
+        "share_ever_frustrated": float(np.average(ever[zero], weights=weight[zero])),
+        "share_of_all_frustrated_people": float(np.average(zero[ever], weights=weight[ever])),
+    }
+
+
 def block(task: tuple[int, int]) -> tuple[int, list[bool]]:
     """Run one block of one world."""
     index, part = task
@@ -66,6 +97,21 @@ def main() -> None:
     for name, extra in {"unadjusted": (), "adjusted for tinnitus": ("tinnitus",)}.items():
         found = estimate(pilot, level, extra)
         result["pilot"][name] = {"t": found.t, "t_needed": found.limit, "value": found.value}
+    high = high_tone_curves(pilot.table["respondent"])
+    include = pilot.table["included"].to_numpy(bool)
+    base = terms_with_low_start(pilot.table, pilot.survey, ())
+    found = ear_weight.worse_ear_estimate(
+        fit_ordinal(
+            np.column_stack([base[:, :-1], high, base[:, -1]]), level, pilot.design, include
+        ),
+        pilot.design,
+    )
+    result["pilot"]["adjusted for 4 to 8 kHz"] = {
+        "t": found.t,
+        "t_needed": found.limit,
+        "value": found.value,
+    }
+    result["pilot_ama_score_zero"] = zero_scores(pilot, level)
     passes: list[list[bool]] = [[] for _ in WORLDS]
     with ProcessPoolExecutor(8) as pool:
         for index, part in pool.map(
