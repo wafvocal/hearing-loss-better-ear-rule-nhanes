@@ -1,0 +1,117 @@
+# Analysis plan: testing the 5:1 better-ear rule against reported hearing difficulty
+
+Draft 0.1, 1 January 2027, before review.
+
+## Why it matters
+
+Most hearing-loss statistics score a person on the better ear alone, so someone with profound loss in one ear can be counted as having mild loss or none. The American Medical Association (AMA) formula counts both ears and weights the better one five times as heavily. That fixes the worse ear's share at one sixth, or 0.17.
+
+The formula decides real money. The [US federal workers' compensation manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB, and multiplies by 1.5 to get a percentage. It then multiplies the better ear by five, adds the worse ear, and divides by six.
+
+## Research question
+
+How much weight does the worse ear carry in the frustration people report, and does one fixed ratio fit every kind of difficulty?
+
+## What earlier studies found
+
+The five studies below were read as abstracts, because their full texts are behind paywalls. The report will cite only what the abstracts state and will say so.
+
+| Study | Sample | Finding that matters here |
+|---|---|---|
+| [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) | 1,001 US audiology patients | Weights from 3:1 to 9:1 performed similarly, and none beat 5:1 |
+| [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) | 154 Australian veterans with questionnaires | No grounds to change 5:1; a 15 dB cutoff fitted better than 25 dB |
+| [Lutman 1987](https://doi.org/10.3109/03005368709077774) | 1,691 UK adults | 4:1 fitted best overall; locating sounds and, to a lesser extent, handicap tracked the worse ear more closely; little evidence for a cutoff |
+| [Choi 2021](https://doi.org/10.1177/0194599821995485) | 8,138 US adults, NHANES 2011-12 and 2015-16 | One-sided loss raised the odds of frustration threefold (OR 3.0, 1.9 to 4.6) |
+| [Golub 2018](https://doi.org/10.1002/lary.27017) | US adults, NHANES | One-sided loss affects 7.2% |
+
+Dobie 2011 is the strongest challenge to this project. It tested the same ratio in a large sample and supported 5:1, using a communication performance score in people who had sought hearing care. This study asks about frustration in a national sample that includes people who never sought care.
+
+**What appears open:** no study found has estimated the ear weight in a US national sample, tested frustration separately, or used a better-ear-only question as a control. The searches covered OpenAlex, Semantic Scholar, Europe PMC and the web.
+
+## The design idea
+
+NHANES contains its own control. One question asks whether a person can hear a whisper across a quiet room and tells them to answer **for the better ear**. The worse ear should carry a weight near zero there. If the method finds a worse-ear effect only where one is possible, the estimate is more credible.
+
+## Pilot results
+
+The pilot used 2011-12 data, ages 20 to 69, among people asked the whisper question (n = 2,378).
+
+| Self-reported outcome | Worse-ear share (95% CI) | Compared with the rule (0.17) |
+|---|---|---|
+| Whisper, better-ear question (control) | 0.02 (-0.03 to 0.15) | Near zero, as expected |
+| General trouble hearing | 0.18 (0.11 to 0.41) | Compatible |
+| Following conversation in noise | 0.26 (0.15 to 0.43) | Compatible |
+| Frustration, at least half the time | **0.49 (0.31 to 0.88)** | Higher than the rule |
+
+Two possible sources of false findings were then tested:
+
+- **The 25 dB cutoff can create a worse-ear effect.** The formula scores a better ear at 24 dB as zero, so the worse ear can absorb its effect. In simulations where 5:1 was true and hearing mattered below 25 dB, false positives reached 10% to 12%, against a target of 2.5%. Adding the better ear's level below 25 dB to the model cut this to 5% to 6.5%.
+- **Measurement error had little effect.** With 5:1 true and 3 to 5 dB of error added, the median estimated share was 0.18.
+
+The frustration finding held with the adjustment. Its size depends on where the answers are split: 0.51, 0.60 and 0.72 at three cutoffs in all 3,831 respondents, and 0.69 to 1.27 after adjustment. The direction is consistent and the exact share is imprecise.
+
+## Hypotheses
+
+1. **Primary:** the worse ear's share for frustration exceeds 0.17.
+2. The share for the better-ear whisper question is lower than the share for frustration among the same people.
+3. One fixed weight fits all outcomes worse than outcome-specific weights.
+
+A null result would extend Dobie's support for 5:1 from patients to the general population.
+
+## Data
+
+| Source | Use |
+|---|---|
+| [NHANES](https://wwwn.cdc.gov/nchs/nhanes/) 2011-12, ages 20 to 69 (3,837 with both-ear averages) | Exploration, already seen |
+| NHANES 2015-16, ages 20 to 69 (4,286) | Confirmation |
+| NHANES 2017-March 2020, ages 70+ (1,287) | Confirmation; same frustration wording |
+| [Oldenburg Hearing Health Record](https://zenodo.org/records/19664499) (574) | Optional: speech in noise |
+
+This project has not analyzed the frustration, noise or whisper answers in the two confirmation sets. Other researchers have published on them, including Choi, so the analysis plan must say that the direction of the frustration result was partly predictable.
+
+## The primary test
+
+- **Outcome:** frustration on its five-level scale, from never to always.
+- **Model:** survey-weighted ordinal logistic regression on better-ear and worse-ear AMA impairment, with the better ear's level below 25 dB, age and sex.
+- **Test:** whether five times the worse-ear coefficient exceeds the better-ear coefficient. This is the same as a share above one sixth, and it avoids an unstable ratio.
+- **Hearing-aid users:** the question leaves open whether to answer with or without an aid. The result counts as confirmed only if it holds both with and without device users.
+- **Combination:** fit each survey separately, then pool the two contrasts by inverse variance. Report both separately as well.
+
+Simulations with the real hearing levels and survey design, 250 runs per cell, led to using both surveys:
+
+| True worse-ear share | 2015-16 alone | Both surveys |
+|---|---|---|
+| 0.17 (false positives) | 1% to 2% | 2% to 4% |
+| 0.35 | 30% | 52% to 55% |
+| 0.49 | 73% to 77% | 93% to 96% |
+
+Leaving out device users gives 92% to 94% at a share of 0.49 and 50% at 0.35 with both surveys, with 4% to 5% false positives.
+
+The study can confirm a large departure from 5:1. It would miss a moderate one about half the time, so a null result must be reported with its interval and never as proof that 5:1 is right.
+
+## Method
+
+1. Commit the analysis plan to the public repository and tag it `plan-v1.0` before opening the confirmation answers. The plan declares the pilot and prior publications.
+2. Substitute retest thresholds, treat "no response" as at least the equipment limit, and flag ears at risk of cross-hearing.
+3. Run the primary test once, then hypotheses 2 and 3 with correction for multiple testing.
+4. Compare better-ear-only, 5:1, 4:1, equal and freely estimated weights on held-out data.
+5. Fit a Bayesian model across outcomes as a secondary analysis.
+6. Repeat with plain decibels, a 15 dB cutoff, each answer split, other frequency sets and exclusions. Publish every version.
+7. Show how many people change category under each rule.
+
+## Limitations
+
+- The ears are strongly correlated, so separating 4:1 from 5:1 is unrealistic.
+- Few people have profound loss in one ear: 22 adults aged 20 to 69 had a worse ear at 80 dB or more with a better ear under 35 dB. Results for them come from the model's overall trend.
+- Unmasked testing can understate loss in the worse ear, which could bias its weight.
+- The two confirmation surveys cover different ages and used different audiometers.
+- Self-reported frustration depends on more than hearing, and the data cannot show cause.
+- Hearing-aid use is itself a response to difficulty, so including or excluding users can each bias the result. In 2017-20, 272 of 1,493 adults aged 70+ with a hearing test used a device.
+- NHANES has no measure of locating sounds, where one-sided loss may matter most.
+- The study informs debate about formulas. It cannot set compensation rules, and US results may not carry over to the Philippines.
+
+**Novelty wording:** the report will say that no earlier NHANES ear-weight estimate was found in the sources searched, and it will list those sources. This leaves room for a result that appears only inside a paywalled paper.
+
+## Code behind these numbers
+
+The [pilot](../pilot/) folder holds the draft scripts for the pilot shares, bias checks and power simulation. They expect the NHANES files in `data/nhanes`.
