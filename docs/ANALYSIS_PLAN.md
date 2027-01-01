@@ -67,14 +67,33 @@ The whisper question will be described beside frustration for the same people. I
 
 ## Data
 
-| Source | Use |
-|---|---|
-| [NHANES](https://wwwn.cdc.gov/nchs/nhanes/) 2011-12, ages 20 to 69 (3,837 with both-ear averages) | Exploration, already seen |
-| NHANES 2015-16, ages 20 to 69 (4,286) | Confirmation |
-| NHANES 2017-March 2020, ages 70+ (1,287) | Confirmation; same frustration wording |
-| [Oldenburg Hearing Health Record](https://zenodo.org/records/19664499) (574) | Optional: speech in noise |
+All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which measures hearing in each ear and asks about everyday difficulty.
 
-This project has not analyzed the frustration, noise or whisper answers in the two confirmation sets. Other researchers have published on them, including Choi, so the analysis plan must say that the direction of the frustration result was partly predictable.
+| Survey | Ages | Tested | Both ears complete | Role |
+|---|---|---|---|---|
+| 2011-12 | 20 to 69 | 4,500 | 3,837 | Exploration, already seen |
+| 2015-16 | 20 to 69 | 4,582 | 4,286 | Confirmation |
+| 2017-March 2020 | 70 and over | 1,493 | 1,287 | Confirmation |
+
+The confirmation data are only partly new. Choi and colleagues published on the 2015-16 frustration answers, so the direction of that result was partly predictable. The 2017-2020 survey covers an age group the pilot did not include.
+
+Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. The frustration, noise and whisper answers have not been displayed, summarized or modeled. One temporary file joined them to hearing levels and was deleted after only the general ratings had been tabulated from it. The data are public, so this statement rests on the project's own record.
+
+## Measurement rules
+
+The rules below were fixed after the pilot and before the confirmation answers are opened.
+
+| Issue | Rule |
+|---|---|
+| Hearing level | Average of 0.5, 1, 2 and 3 kHz in each ear, using the retest value where one exists |
+| No response to the loudest tone | 125 dB in 2011-12 and 2015-16, 115 dB in 2017-2020, which is 5 dB above the highest recorded level |
+| Incomplete hearing test | Left out of the main analysis; included and excluded adults are compared, and the test is repeated with weights that adjust for exclusion |
+| Possible cross-hearing | Test repeated without people whose ears differ by 50 dB or more at any used frequency, or who lack a required retest (112 in 2015-16 and 83 in 2017-2020) |
+| Hearing-device user | 2015-16: ever worn a hearing aid or cochlear implant. 2017-2020: now uses a hearing aid, amplifier or implant |
+| "Don't know" or refused | Left out of the analysis of that question, with the count reported |
+| Subgroups | The full survey file is kept and the subgroup flagged, which keeps the variance correct |
+
+The frustration question has identical wording in all three surveys and sits in different places. In 2015-16 it closely follows an instruction to answer for the better ear and without a hearing aid. In 2017-2020 it follows the questions about hearing devices. The earlier instruction could lower the worse-ear share, which is one reason the surveys are compared before they are combined.
 
 ## The primary test
 
