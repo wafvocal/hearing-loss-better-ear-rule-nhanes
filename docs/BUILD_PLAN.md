@@ -6,20 +6,34 @@ This page lists the work that turns the [analysis plan](ANALYSIS_PLAN.md) into r
 
 | Stage | Work | Finished when |
 |---|---|---|
-| 1. Data checks | One row per person in every file, counted matches, a flag for readings at the loudest tone, and a table from tested to analyzed people | A file with a repeated person stops the run, and the counts from 4,500 tested to 3,835 analyzed pilot adults add up |
-| 2. Prediction | Formulas, fixed groups for cross-validation, stored models, ranked probability score, gains with their errors, the split by score, and calibration | Worked examples match by hand, both parts of a gain add up to the total, and each person is predicted once per model by a model that never saw their sampling unit |
-| 3. Telling formulas apart | Simulations of picking the right formula and of regret, and the pilot comparison of 30 formulas | Requested, finished and failed runs add up for every setting |
-| 4. Remaining checks | Exclusion weights, answers given by someone else, leaving out one person, and the comparison of starting levels | Each check in the plan has code and a test |
-| 5. Repeatable runs | One command for the pilot, a record of each run with its code version, data checksums, seeds and counts, and a small invented survey for automated tests | A clean copy rebuilds the pilot results, and a failed run leaves the previous results in place |
-| 6. Report on the pilot | Every table and figure, with invented answers in place of the confirmation surveys | Every number in the text traces to a results file |
-| 7. Confirmation | Tag the plan, open the answers and run the three questions once | The code matches the tagged version |
-| 8. Release | Final report, model description and limits | A clean copy reproduces the report |
+| 1. Data checks and run records | One row per person in every file, counted matches, allowed values for every column, checksums at the start of each run, and a table from tested to analyzed people. A record of each run with its code version, seeds and counts, and a small invented version of the three surveys for automated tests | A file with a repeated person stops the run, a failed run leaves earlier results in place, and the counts for all three surveys equal the stored ones |
+| 2. Count audit in SQL | The same counts written a second time as DuckDB queries on the survey files | Both versions agree at every step, and a planted error in a copy is caught |
+| 3. Prediction | Formulas, fixed groups for cross-validation, ranked probability score, gains with their errors, the split by score, calibration, and the trained models in one file | Worked examples match by hand, the survey averages match the R `survey` package, the two parts of a gain add up, and reloaded models give the same predictions |
+| 4. Telling formulas apart | Simulations of picking the right formula and of regret, and the pilot comparison of 30 formulas | Requested, finished and failed runs add up for every setting |
+| 5. Remaining checks | Exclusion weights, answers given by someone else, leaving out one person, starting levels and the range of ear weights | Each check in the plan has code and a test |
+| 6. Report on the pilot | Every table and figure, with invented answers in place of the confirmation surveys and marked as invented on each page | Every number in the text traces to a results file |
+| 7. Code review and rehearsal | An independent review of the code, then a full run from a clean copy on invented answers | All findings are closed, and the rehearsal ends with one conclusion per question |
+| 8. Lock and confirmation | Tag the plan, record the lock file, open the frustration answers and run the questions once | The run refuses any change to the plan, code, models, packages or data files |
+| 9. Release | Final report, a model description that follows the TRIPOD+AI checklist, and limits | A clean copy reproduces the report |
 
-Stages 1 to 6 use the pilot and invented answers only, so they can start as soon as the plan is approved.
+Stages 1 to 7 use the pilot and invented answers only, so they can start as soon as the plan is approved.
+
+## What the lock covers
+
+The lock file is written once, on the day the plan is tagged, and every later run compares itself with it. It records the SHA-256 of the plan, the trained models, the analysis code, the package versions and the survey files.
+
+| Event | What happens |
+|---|---|
+| The code has uncommitted changes, or differs from the tag | The run stops before the answers are read |
+| The run finishes | The result is saved with the commit it came from, and a second run is refused |
+| The run stops partway | The saved log shows how far it went, and the same code is started again |
+| A code error is found after the answers open | The first result stays in the report beside the corrected one, and `docs/DEVIATIONS.md` explains the error |
+
+The frustration answers open first, and the questions on hearing in noise and whispering open after the conclusions are saved. The later ones are described without a test.
 
 ## Figures in the report
 
-Four figures carry the findings, and each answers one question.
+Four figures carry the findings, and each answers one question. They are drawn with Matplotlib and saved as files that the report links to.
 
 | Figure | Question it answers |
 |---|---|
@@ -28,16 +42,17 @@ Four figures carry the findings, and each answers one question.
 | Prediction error across 30 formulas, beside the change in people's scores | Do formulas that predict alike also score people alike? |
 | How often the right formula is picked, beside the regret | When does good prediction reveal the right formula? |
 
-A diagram of the data steps and a table of who was included accompany them.
+A diagram of the data steps and a table of who was included accompany them. The third figure also gets an interactive version, where a reader chooses a starting level and an ear weight and sees whose score changes.
 
 ## If time runs short
 
-The order below protects the main question, and the first item is dropped first.
+Anything dropped is removed from the analysis plan before the tag, and everything still in the plan on that day is carried out. The first item in this order goes first.
 
-1. The pilot comparison of 30 formulas, which shrinks to the four main ones
+1. The interactive figure
 2. Results by age group and by difference between the ears
-3. Exclusion weights
-4. The ear-weight test on the confirmation surveys, which moves to the first extension
+3. The comparison of starting levels
+4. Scoring the 2017-2020 survey with the stored models
+5. The pilot comparison of 30 formulas, which shrinks to the four main ones
 
 The data checks, question 1 with its adjusted version, the single scoring of 2015-16 and the formula simulations all stay.
 
@@ -47,7 +62,7 @@ Each extension is separate, starts from the released results and is labeled expl
 
 | Extension | What it adds | Skills shown | Finished when |
 |---|---|---|---|
-| A. Local data tables and SQL checks | Respondent, hearing and feature tables in Parquet, with DuckDB queries that audit them | Data engineering | An interrupted run resumes without repeated rows, and every count matches the core study |
+| A. Local data tables | Respondent, hearing and feature tables in Parquet, built and checked with DuckDB | Data engineering | An interrupted run resumes without repeated rows, and every count matches the core study |
 | B. Richer measurements and a second model | Each tone in each ear, tones above 3 kHz, and a small boosted-tree model tuned inside the training groups | Machine learning | Every model uses the same people and groups, and the result is reported even if nothing improves |
 | C. Wider simulations | All 30 formulas as the truth, more settings, and the survey size needed to tell formulas apart | Statistics | Every rate has an interval and a count of failed runs |
 | D. Model package | Scoring a batch of people, a version for the model and its inputs, and a return to an earlier version | Machine learning engineering | Missing or reordered inputs are refused |
