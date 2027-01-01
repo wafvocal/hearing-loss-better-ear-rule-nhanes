@@ -1,17 +1,19 @@
-"""Reads NHANES files while the confirmation answers stay closed.
+"""Reads named columns of NHANES files while the confirmation answers stay closed.
 
 The answers that test the hypotheses were published by the CDC years ago, so the only protection
-against looking early is a rule the code enforces. Every questionnaire file is read through
-:func:`load_questionnaire`, which removes the closed columns before returning the table. They are
-returned once ``docs/plan_lock.json`` records the SHA-256 of the final analysis plan and the plan
-on disk still matches it.
+against looking early is a rule the code enforces. Every file is read through :func:`read_columns`,
+which decodes the requested columns and leaves the rest of the file undecoded. A request for a
+closed column of a confirmation survey is refused until ``docs/plan_lock.json`` records the SHA-256
+of the final analysis plan and the plan on disk still matches it.
 """
 
 import hashlib
 import json
+from collections.abc import Sequence
 from pathlib import Path
 
 import pandas as pd
+import pyreadstat
 
 # Hearing questions that test the hypotheses: better-ear items, noise (two wordings), frustration.
 CLOSED_COLUMNS = frozenset({"AUQ060", "AUQ070", "AUQ080", "AUQ090", "AUQ100", "AUQ101", "AUQ110"})
@@ -22,6 +24,10 @@ PILOT_RESPONDENTS = (62161, 71916)
 
 class PlanLockError(RuntimeError):
     """Raised when the recorded plan and the plan on disk differ."""
+
+
+class ClosedAnswersError(PermissionError):
+    """Raised when closed answers are requested before the plan is final."""
 
 
 def plan_digest(plan: Path) -> str:
@@ -41,9 +47,21 @@ def answers_are_open(docs: Path) -> bool:
     return True
 
 
-def load_questionnaire(path: Path, docs: Path) -> pd.DataFrame:
-    """Return one questionnaire file, leaving out closed columns while the plan is a draft."""
-    table = pd.read_sas(path, format="xport")
-    if not table["SEQN"].between(*PILOT_RESPONDENTS).all() and not answers_are_open(docs):
-        return table.drop(columns=[c for c in table.columns if c in CLOSED_COLUMNS])
-    return table
+def _decode(path: Path, columns: Sequence[str]) -> pd.DataFrame:
+    table, _ = pyreadstat.read_xport(str(path), usecols=list(columns))
+    missing = [c for c in columns if c not in table.columns]
+    if missing:
+        msg = f"{path.name} lacks the columns {missing}."
+        raise KeyError(msg)
+    return pd.DataFrame(table[list(columns)])
+
+
+def read_columns(path: Path, columns: Sequence[str], docs: Path) -> pd.DataFrame:
+    """Return the respondent number and the named columns of one NHANES file."""
+    closed = sorted(CLOSED_COLUMNS.intersection(columns))
+    if closed:
+        respondents = _decode(path, ["SEQN"])["SEQN"]
+        if not respondents.between(*PILOT_RESPONDENTS).all() and not answers_are_open(docs):
+            msg = f"{closed} in {path.name} stay closed until the analysis plan is final."
+            raise ClosedAnswersError(msg)
+    return _decode(path, ["SEQN", *(c for c in columns if c != "SEQN")])
