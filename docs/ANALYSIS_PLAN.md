@@ -4,9 +4,11 @@ Draft 0.1, 1 January 2027, before review.
 
 ## Why it matters
 
-Most hearing-loss statistics score a person on the better ear alone, so someone with profound loss in one ear can be counted as having mild loss or none. The American Medical Association (AMA) formula counts both ears and weights the better one five times as heavily. That fixes the worse ear's share at one sixth, or 0.17.
+Hearing in the worse ear receives little weight in common summaries of hearing loss. The World Health Organization grade uses the better ear alone, so a person with profound loss in one ear can be graded as having no impairment ([Vermiglio 2018](https://doi.org/10.3766/jaaa.17034)). The American Medical Association (AMA) formula counts both ears and weights the better one five times as heavily, which fixes the worse ear's share at one sixth, or 0.17.
 
-The formula decides real money. The [US federal workers' compensation manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB, and multiplies by 1.5 to get a percentage. It then multiplies the better ear by five, adds the worse ear, and divides by six.
+US federal workers' compensation uses this formula for hearing loss in both ears. The [claims manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB and multiplies by 1.5 to get a percentage. It then multiplies the better ear's percentage by five, adds the worse ear's, and divides by six. When an award for one ear alone would be larger, [that award is paid](https://www.dol.gov/sites/dolgov/files/ecab/decisions/2019/Dec/18-0752.pdf).
+
+The formula was written to rate impairment, and this project compares it with frustration, which is closer to handicap. A [1981 report](https://www.asha.org/policy/RP1981-00022/) from the American Speech-Language-Hearing Association separates the two and asks for studies of ear weighting. A mismatch here would show that the score describes frustration poorly. It would leave open whether the score serves its stated purpose.
 
 ## Research question
 
@@ -16,19 +18,23 @@ The first half can be tested well with the data available. The second half is ha
 
 ## What earlier studies found
 
-The five studies below were read as abstracts, because their full texts are behind paywalls. The report will cite only what the abstracts state and will say so.
+Earlier studies already link the worse ear to reported difficulty, and two of them tested the 5:1 weight directly. All were read as abstracts except von Gablenz 2018, which is open access, and the report will cite only what the abstracts state.
 
 | Study | Sample | Finding that matters here |
 |---|---|---|
-| [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) | 1,001 US audiology patients | Weights from 3:1 to 9:1 performed similarly, and none beat 5:1 |
-| [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) | 154 Australian veterans with questionnaires | No grounds to change 5:1; a 15 dB cutoff fitted better than 25 dB |
-| [Lutman 1987](https://doi.org/10.3109/03005368709077774) | 1,691 UK adults | 4:1 fitted best overall; locating sounds and, to a lesser extent, handicap tracked the worse ear more closely; little evidence for a cutoff |
-| [Choi 2021](https://doi.org/10.1177/0194599821995485) | 8,138 US adults, NHANES 2011-12 and 2015-16 | One-sided loss raised the odds of frustration threefold (OR 3.0, 1.9 to 4.6) |
-| [Golub 2018](https://doi.org/10.1002/lary.27017) | US adults, NHANES | One-sided loss affects 7.2% |
+| [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) | 1,001 audiology patients | Weights from 3:1 to 9:1 performed similarly and none beat 5:1; the results also fit the 25 dB starting level |
+| [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) | 154 Australian veterans with questionnaires | No grounds to change 5:1; agreement improved when impairment started at 15 dB, in a version the author considers unsuitable for compensation |
+| [Lutman 1987](https://doi.org/10.3109/03005368709077774) | 1,691 UK adults | A 4:1 average correlated best; locating sounds and, to a lesser extent, handicap tracked the worse ear more closely than the better one |
+| [John 2012](https://doi.org/10.4103/1463-1741.93321) | 204 US clinic patients | Six impairment formulas correlated weakly with a handicap questionnaire, with no significant difference among them |
+| [Okamoto 2005](https://doi.org/10.1111/j.1365-2273.2004.00904.x) | 919 adults in Japan | At 1 kHz, the worse ear identified reported difficulty better than the better ear did |
+| [Noble 2004](https://doi.org/10.1080/14992020400050015) | 153 people, 50 with uneven loss | People with uneven loss reported more disability, especially in locating sounds |
+| [von Gablenz 2018](https://doi.org/10.1177/2331216518784837) | 1,711 adults in Germany without hearing aids | Self-ratings were modeled with both hearing level and the difference between ears |
+| [Choi 2021](https://doi.org/10.1177/0194599821995485) | 8,138 US adults, NHANES 2011-12 and 2015-16 | One-sided loss was associated with frustration (odds ratio 3.0, 1.9 to 4.6) |
+| [Golub 2018](https://doi.org/10.1002/lary.27017) | 6,242 US adults, NHANES 2005 to 2012 | One-sided loss affects 7.2% |
 
-Dobie 2011 is the strongest challenge to this project. It tested the same ratio in a large sample and supported 5:1, using a communication performance score in people who had sought hearing care. This study asks about frustration in a national sample that includes people who never sought care.
+Dobie 2011 is the strongest challenge to this project. It supported 5:1 in a large sample, using a communication score from people who had sought hearing care. This project asks about frustration in a national sample, most of whom have never used a hearing device.
 
-**What appears open:** no study found has estimated the ear weight in a US national sample, tested frustration separately, or used a better-ear-only question as a control. The searches covered OpenAlex, Semantic Scholar, Europe PMC and the web.
+The searches covered OpenAlex, Semantic Scholar, Europe PMC and the web, and found no estimate of the ear weight from NHANES. The report will claim only that, because such a result could still appear inside a paywalled paper.
 
 ## The design idea
 
