@@ -4,7 +4,7 @@ Draft 0.2, 1 January 2027, revised after review and awaiting approval.
 
 ## Why it matters
 
-Hearing in the worse ear receives little weight in common summaries of hearing loss. The World Health Organization grade uses the better ear alone, so a person with profound loss in one ear can be graded as having no impairment ([Vermiglio 2018](https://doi.org/10.3766/jaaa.17034)). The American Medical Association (AMA) formula counts both ears and weights the better one five times as heavily, which fixes the worse ear's share at one sixth, or 0.17.
+Hearing in the worse ear receives little weight in common summaries of hearing loss. The World Health Organization grade in use in 2018 relied on the better ear alone, so a person with profound loss in one ear could be graded as having no impairment ([Vermiglio 2018](https://doi.org/10.3766/jaaa.17034)). The American Medical Association (AMA) formula counts both ears and weights the better one five times as heavily, which fixes the worse ear's share at one sixth, or 0.17.
 
 US federal workers' compensation uses this formula for hearing loss in both ears. The [claims manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB and multiplies by 1.5 to get a percentage. It then multiplies the better ear's percentage by five, adds the worse ear's, and divides by six. When an award for one ear alone would be larger, [that award is paid](https://www.dol.gov/sites/dolgov/files/ecab/decisions/2019/Dec/18-0752.pdf).
 
@@ -32,7 +32,7 @@ Earlier studies already link the worse ear to reported difficulty, and two of th
 | [Choi 2021](https://doi.org/10.1177/0194599821995485) | 8,138 US adults, NHANES 2011-12 and 2015-16 | One-sided loss was associated with frustration (odds ratio 3.0, 1.9 to 4.6) |
 | [Golub 2018](https://doi.org/10.1002/lary.27017) | 6,242 US adults, NHANES 2005 to 2012 | One-sided loss affects 7.2% |
 
-Dobie 2011 is the strongest challenge to this project. It supported 5:1 in a large sample, using a communication score from people who had sought hearing care. This project asks about frustration in a national sample, most of whom have never used a hearing device.
+Dobie 2011 is the strongest challenge to this project. It supported 5:1 in a large sample, using a communication score from people who had sought hearing care. This project asks about frustration in a national sample; in 2015-16, about 2% of tested adults aged 20 to 69 had ever worn a hearing device.
 
 The searches covered OpenAlex, Semantic Scholar, Europe PMC and the web, and found no estimate of the ear weight from NHANES. The report will claim only that, because such a result could still appear inside a paywalled paper.
 
@@ -95,7 +95,7 @@ The rules below were fixed after the pilot and before the confirmation answers a
 | "Don't know" or refused | Left out of the analysis of that question, with the count reported |
 | Subgroups | The full survey file is kept and the subgroup flagged, which keeps the variance correct |
 
-The frustration question has identical wording in all three surveys and sits in different places. In 2015-16 it closely follows an instruction to answer for the better ear and without a hearing aid. In 2017-2020 it follows the questions about hearing devices. The earlier instruction could lower the worse-ear share, which is one reason the surveys are compared before they are combined.
+The frustration question has identical wording in all three surveys and sits in different places. In 2015-16 it closely follows an instruction to answer for the better ear and without a hearing aid, given to everyone who rated their hearing below excellent. In 2017-2020 it follows the questions about hearing devices. The earlier instruction could lower the worse-ear share, which is one reason the surveys are compared before they are combined.
 
 ## The primary test
 
@@ -157,7 +157,7 @@ Several limits apply whatever the result. The two ears are strongly correlated, 
 
 Few people have near-total loss in one ear. In the two surveys of adults aged 20 to 69, 23 people had a worse ear at 80 dB or more and a better ear under 35 dB. Conclusions about them rest on the trend in the whole sample.
 
-The hearing test has limits of its own. NHANES tests without masking, which can understate loss in the worse ear, and about one required retest in two was missing. It lacks a bone-conduction test, so conductive loss cannot be confirmed. The two confirmation surveys used different audiometers.
+The hearing test has limits of its own. NHANES tests without masking, which can understate loss in the worse ear, and 45% of required retests were missing across the three surveys. It lacks a bone-conduction test, so conductive loss cannot be confirmed. The two confirmation surveys used different audiometers.
 
 Reported frustration depends on more than hearing, and a survey taken at one time cannot show cause. Tinnitus may share a cause with the hearing loss or result from it, so adjusting for it could remove part of a real effect. Hearing-device use responds to difficulty, so including or leaving out users can each bias the result.
 
