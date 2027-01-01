@@ -66,6 +66,14 @@ def test_better_and_worse_ear_are_sorted(folder: Path) -> None:
     assert table["device"].tolist()[:2] == [False, True]
 
 
+def test_unknown_answers_stay_unknown(folder: Path) -> None:
+    table = surveys.load_survey(surveys.PILOT, folder, folder)
+    assert table["tinnitus"].tolist()[:2] == [1.0, 0.0]
+    assert table["tinnitus"][2:].isna().all()
+    assert table["device"].tolist() == [False, True, False, False]
+    assert table["device_or_unknown"].tolist() == [False, True, True, False]
+
+
 def test_swapping_the_ears_changes_nothing(folder: Path) -> None:
     before = surveys.load_survey(surveys.PILOT, folder, folder)
     tests, _ = pyreadstat.read_xport(str(folder / "AUX_G.xpt"))

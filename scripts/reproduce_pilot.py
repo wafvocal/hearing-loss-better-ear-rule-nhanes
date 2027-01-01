@@ -12,7 +12,7 @@ from ear_rule.ordinal import Fit, fit_ordinal, jackknife_covariance
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS: dict[str, dict[str, Any]] = {
     "all respondents": {},
-    "without device users": {"drop": ("device",)},
+    "without device users": {"drop": ("device_or_unknown",)},
     "adjusted for tinnitus": {"extra": ("tinnitus",)},
     "adjusted for tinnitus and infections": {"extra": ("tinnitus", "infections")},
     "without possible cross-hearing": {"drop": ("missing_retest", "wide_gap")},

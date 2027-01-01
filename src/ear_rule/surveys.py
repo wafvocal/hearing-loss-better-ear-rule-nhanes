@@ -12,6 +12,8 @@ from ear_rule.data_access import read_columns
 FRUSTRATION = "AUQ110"  # 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
 INFECTIONS = "AUQ136"  # ever had three or more ear infections
+YES, NO = 1, 2
+OLDEST_AGE = 80  # recorded for everyone aged 80 or over
 VALID_FREQUENCY = (1, 5)  # codes above 5 mean refused or unknown
 
 
@@ -78,16 +80,20 @@ def load_survey(
             "worse": np.fmax(right, left).where(right.notna() & left.notna()),
             "eligible": eligible,
             "included": eligible & right.notna() & left.notna(),
-            "device": table[survey.device].eq(1),
-            "tinnitus": table[TINNITUS].eq(1).astype(float),
-            "infections": table[INFECTIONS].eq(1).astype(float)
-            if survey.asked_infections
-            else np.nan,
+            "device": table[survey.device].eq(YES),
+            "device_or_unknown": ~table[survey.device].eq(NO),
+            "tinnitus": _yes_no(table[TINNITUS]),
+            "infections": _yes_no(table[INFECTIONS]) if survey.asked_infections else np.nan,
             "missing_retest": hearing.missing_retest(table, survey.no_response),
             "wide_gap": hearing.wide_gap(table, survey.no_response),
             **{name: table[name] for name in outcomes},
         }
     )
+
+
+def _yes_no(answer: pd.Series) -> pd.Series:
+    """Return 1 for yes and 0 for no, missing for unknown or refused."""
+    return answer.eq(YES).astype(float).where(answer.isin([YES, NO]))
 
 
 def frustration_level(answer: pd.Series) -> pd.Series:

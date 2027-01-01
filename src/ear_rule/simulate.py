@@ -57,7 +57,8 @@ class World:
 def _columns(table: pd.DataFrame, world: World) -> Floats:
     decades = (np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45) / 10
     ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
-    extra = [table["tinnitus"].to_numpy(float)] if world.tinnitus else []
+    # the three people with an unknown tinnitus answer are simulated as having none
+    extra = [table["tinnitus"].fillna(0).to_numpy(float)] if world.tinnitus else []
     male = table["male"].to_numpy(float)
     columns: Floats = np.column_stack(
         [male, decades, decades**2, *extra, *SHAPES[world.shape](*ears, world.share)]
