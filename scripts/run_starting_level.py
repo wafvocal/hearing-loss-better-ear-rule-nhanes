@@ -10,7 +10,7 @@ import sys
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-from collections import Counter
+from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from typing import Any
@@ -35,13 +35,14 @@ EFFECT = (
     World("ear curve", RULE, tinnitus=True, high_tones=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True, by_cutoff=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True, strength=0.5),
+    World("ear curve", RULE, tinnitus=True, high_tones=True, strength=0.7),  # as in the pilot
 )
 WORLDS = (*NO_EFFECT, *EFFECT)
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
 
 
-def block(task: tuple[int, int]) -> tuple[int, list[dict[str, int]]]:
+def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
     """Run one block of one world and count what each survey concludes."""
     index, part = task
     pilot, level, groups = prepare()
@@ -49,7 +50,7 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, int]]]:
     counts = []
     for group in groups:
         odds = log_odds(WORLDS[index], pilot, level, group.table)
-        count: Counter[str] = Counter()
+        count: dict[str, float] = defaultdict(float)
         for _ in range(BLOCK):
             answers = draw(odds, group.design.unit.astype(float), rng)
             found = starting_level.evaluate(group, answers)
@@ -58,6 +59,8 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, int]]]:
                 estimate: Estimate | None = getattr(found, name)
                 count[f"{name} above"] += estimate is not None and estimate.above
                 count[f"{name} below"] += estimate is not None and estimate.below
+                count[f"{name} fitted"] += estimate is not None
+                count[f"{name} total"] += 0.0 if estimate is None else estimate.value
         counts.append(dict(count))
     return index, counts
 
@@ -135,20 +138,26 @@ def main(runs: int) -> None:
         msg = f"The number of runs must be a multiple of {BLOCK}, so that every run is counted."
         raise ValueError(msg)
     pilot, level, groups = prepare()
-    totals = [[Counter[str]() for _ in groups] for _ in WORLDS]
+    totals: list[list[dict[str, float]]] = [[defaultdict(float) for _ in groups] for _ in WORLDS]
     tasks = [(i, part) for part in range(runs // BLOCK) for i in range(len(WORLDS))]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for index, counts in pool.map(block, tasks):
             for total, count in zip(totals[index], counts, strict=True):
-                total.update(count)
+                for name, value in count.items():
+                    total[name] += value
     simulated = []
     for world, by_survey in zip(WORLDS, totals, strict=True):
         for survey, total in zip(surveys.CONFIRMATION, by_survey, strict=True):
-            ended = sum(total[c.value] for c in starting_level.Conclusion)
+            ended = sum(total.get(c.value, 0) for c in starting_level.Conclusion)
             if ended != runs:
                 raise RuntimeError(survey.name)  # every run must end in one conclusion
-            entry = {"survey": survey.name, **asdict(world), "counts": dict(sorted(total.items()))}
-            simulated.append(entry)
+            typical = {
+                name: float(np.exp(total.pop(f"{name} total") / total.pop(f"{name} fitted")))
+                for name in ("main", "adjusted")
+            }
+            counts = {name: int(value) for name, value in sorted(total.items())}
+            entry = {"survey": survey.name, **asdict(world), "typical_odds_ratio": typical}
+            simulated.append({**entry, "counts": counts})
     result = {
         "pilot": pilot_result(pilot, level),
         "people_scoring_zero": {g.survey.name: int(scores_zero(g.table).sum()) for g in groups},

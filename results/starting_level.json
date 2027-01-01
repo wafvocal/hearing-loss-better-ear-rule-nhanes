@@ -1,77 +1,506 @@
 {
   "pilot": {
-    "unadjusted": {
-      "t": 5.520798352725868,
-      "t_needed": 2.1098155778333156,
-      "value": 0.3701725270517764
+    "people_scoring_zero": 3337,
+    "estimates": {
+      "main": {
+        "odds_ratio": 1.6297065154360175,
+        "low": 1.3505402972553389,
+        "high": 1.9665783626391584,
+        "t": 5.48408760943452,
+        "t_needed": 2.1098155778333156
+      },
+      "adjusted": {
+        "odds_ratio": 1.2664276352136628,
+        "low": 0.9924000690817601,
+        "high": 1.6161213659697315,
+        "t": 2.0438033606212813,
+        "t_needed": 2.1098155778333156
+      },
+      "main without device users": {
+        "odds_ratio": 1.62887275468989,
+        "low": 1.345734087220344,
+        "high": 1.9715830015507396,
+        "t": 5.390740593042137,
+        "t_needed": 2.1098155778333156
+      }
     },
-    "adjusted for tinnitus": {
-      "t": 4.8996141915615095,
-      "t_needed": 2.1098155778333156,
-      "value": 0.3232732111718022
+    "share_scoring_zero": {
+      "all adults": 0.8709403333872981,
+      "ever frustrated": 0.745576725006396,
+      "usually or always frustrated": 0.6290353083890606
     },
-    "adjusted for 4 to 8 kHz": {
-      "t": 2.6485640155734,
-      "t_needed": 2.1098155778333156,
-      "value": 0.22592702882521132
-    }
+    "ever_frustrated_by_worse_ear_level": {
+      "-20 to 10 dB": {
+        "people": 1808,
+        "ever": 0.21604315735618662,
+        "half the time or more": 0.05883219885907969
+      },
+      "10 to 15 dB": {
+        "people": 744,
+        "ever": 0.2475937914898389,
+        "half the time or more": 0.07649403113266282
+      },
+      "15 to 20 dB": {
+        "people": 507,
+        "ever": 0.34708619293997145,
+        "half the time or more": 0.14219328484841978
+      },
+      "20 to 25 dB": {
+        "people": 278,
+        "ever": 0.37928982949777834,
+        "half the time or more": 0.13269873798966864
+      }
+    },
+    "odds_ratio_by_cutoff": [
+      {
+        "odds_ratio": 1.580730335827438,
+        "low": 1.307256395688033,
+        "high": 1.911414166989031,
+        "t": 5.085678198978652,
+        "t_needed": 2.1098155778333156
+      },
+      {
+        "odds_ratio": 2.0810124046961174,
+        "low": 1.5042200846067728,
+        "high": 2.87897540580387,
+        "t": 4.763657789724698,
+        "t_needed": 2.1098155778333156
+      },
+      {
+        "odds_ratio": 2.423428801115146,
+        "low": 1.5889582762426169,
+        "high": 3.696136797224276,
+        "t": 4.424431711119124,
+        "t_needed": 2.1098155778333156
+      },
+      {
+        "odds_ratio": 5.0570429808045,
+        "low": 2.6790272007480445,
+        "high": 9.54588430552826,
+        "t": 5.3823379270818865,
+        "t_needed": 2.1098155778333156
+      }
+    ]
   },
-  "runs": 400,
+  "people_scoring_zero": {
+    "2015-16": 3657,
+    "2017-20": 392
+  },
+  "runs": 1000,
+  "first_seed": 60000,
   "simulated": [
     {
-      "shape": "straight line",
-      "share": 0.16666666666666666,
-      "passes": 0.04
-    },
-    {
+      "survey": "2015-16",
       "shape": "score curve",
       "share": 0.16666666666666666,
-      "passes": 0.04
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.0835393653093233,
+        "adjusted": 1.002541627789054
+      },
+      "counts": {
+        "adjusted above": 35,
+        "adjusted below": 25,
+        "frustration begins below 25 dB": 25,
+        "frustration falls as hearing worsens": 1,
+        "inconclusive": 627,
+        "little or no effect below 25 dB": 260,
+        "main above": 112,
+        "main below": 1,
+        "the formula misses frustration, cause open": 87
+      }
     },
     {
-      "shape": "starts at 35 dB",
-      "share": 0.16666666666666666,
-      "passes": 0.035
-    },
-    {
-      "shape": "starts at 15 dB",
-      "share": 0.16666666666666666,
-      "passes": 0.67
-    },
-    {
-      "shape": "ear curve",
-      "share": 0.16666666666666666,
-      "passes": 1.0
-    },
-    {
-      "shape": "straight line",
-      "share": 0.5,
-      "passes": 0.03
-    },
-    {
+      "survey": "2017-20",
       "shape": "score curve",
-      "share": 0.5,
-      "passes": 0.0575
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.1096336951353696,
+        "adjusted": 0.9843527472030956
+      },
+      "counts": {
+        "adjusted above": 27,
+        "adjusted below": 30,
+        "frustration begins below 25 dB": 22,
+        "frustration falls as hearing worsens": 13,
+        "inconclusive": 890,
+        "little or no effect below 25 dB": 51,
+        "main above": 46,
+        "main below": 13,
+        "the formula misses frustration, cause open": 24
+      }
     },
     {
+      "survey": "2015-16",
       "shape": "starts at 35 dB",
-      "share": 0.5,
-      "passes": 0.03
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.0941926814373186,
+        "adjusted": 1.0032825719172291
+      },
+      "counts": {
+        "adjusted above": 27,
+        "adjusted below": 29,
+        "frustration begins below 25 dB": 24,
+        "frustration falls as hearing worsens": 3,
+        "inconclusive": 649,
+        "little or no effect below 25 dB": 213,
+        "main above": 135,
+        "main below": 3,
+        "the formula misses frustration, cause open": 111
+      }
     },
     {
+      "survey": "2017-20",
+      "shape": "starts at 35 dB",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.1256877874135212,
+        "adjusted": 0.9945364519928632
+      },
+      "counts": {
+        "adjusted above": 30,
+        "adjusted below": 27,
+        "frustration begins below 25 dB": 24,
+        "frustration falls as hearing worsens": 12,
+        "inconclusive": 890,
+        "little or no effect below 25 dB": 50,
+        "main above": 48,
+        "main below": 12,
+        "the formula misses frustration, cause open": 24
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.3636856742076122,
+        "adjusted": 0.9995766909868637
+      },
+      "counts": {
+        "adjusted above": 28,
+        "adjusted below": 46,
+        "frustration begins below 25 dB": 28,
+        "inconclusive": 219,
+        "little or no effect below 25 dB": 3,
+        "main above": 778,
+        "main below": 0,
+        "the formula misses frustration, cause open": 750
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.4094781573453645,
+        "adjusted": 1.0091421398993436
+      },
+      "counts": {
+        "adjusted above": 43,
+        "adjusted below": 26,
+        "frustration begins below 25 dB": 41,
+        "frustration falls as hearing worsens": 5,
+        "inconclusive": 813,
+        "little or no effect below 25 dB": 6,
+        "main above": 176,
+        "main below": 5,
+        "the formula misses frustration, cause open": 135
+      }
+    },
+    {
+      "survey": "2015-16",
       "shape": "starts at 15 dB",
-      "share": 0.5,
-      "passes": 0.685
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.231001459619794,
+        "adjusted": 1.1334795104844804
+      },
+      "counts": {
+        "adjusted above": 173,
+        "adjusted below": 2,
+        "frustration begins below 25 dB": 168,
+        "inconclusive": 510,
+        "little or no effect below 25 dB": 33,
+        "main above": 457,
+        "main below": 0,
+        "the formula misses frustration, cause open": 289
+      }
     },
     {
+      "survey": "2017-20",
+      "shape": "starts at 15 dB",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.5270804373062736,
+        "adjusted": 1.386934002256753
+      },
+      "counts": {
+        "adjusted above": 151,
+        "adjusted below": 7,
+        "frustration begins below 25 dB": 131,
+        "frustration falls as hearing worsens": 2,
+        "inconclusive": 760,
+        "little or no effect below 25 dB": 12,
+        "main above": 226,
+        "main below": 2,
+        "the formula misses frustration, cause open": 95
+      }
+    },
+    {
+      "survey": "2015-16",
       "shape": "ear curve",
-      "share": 0.5,
-      "passes": 1.0
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.7159317406082162,
+        "adjusted": 1.567759794420868
+      },
+      "counts": {
+        "adjusted above": 895,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 895,
+        "inconclusive": 5,
+        "main above": 995,
+        "main below": 0,
+        "the formula misses frustration, cause open": 100
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 2.393319374160886,
+        "adjusted": 2.2660878326877874
+      },
+      "counts": {
+        "adjusted above": 557,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 527,
+        "inconclusive": 322,
+        "main above": 678,
+        "main below": 0,
+        "the formula misses frustration, cause open": 151
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.7900683552232106,
+        "adjusted": 1.4192815551080218
+      },
+      "counts": {
+        "adjusted above": 742,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 742,
+        "main above": 1000,
+        "main below": 0,
+        "the formula misses frustration, cause open": 258
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 2.3431459920848208,
+        "adjusted": 1.8483259443889355
+      },
+      "counts": {
+        "adjusted above": 377,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 376,
+        "inconclusive": 323,
+        "little or no effect below 25 dB": 1,
+        "main above": 676,
+        "main below": 0,
+        "the formula misses frustration, cause open": 300
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": true,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 1.8081263036661883,
+        "adjusted": 1.4266725277650536
+      },
+      "counts": {
+        "adjusted above": 712,
+        "adjusted below": 1,
+        "frustration begins below 25 dB": 712,
+        "inconclusive": 1,
+        "main above": 999,
+        "main below": 0,
+        "the formula misses frustration, cause open": 287
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": true,
+      "high_tones": true,
+      "strength": 1.0,
+      "typical_odds_ratio": {
+        "main": 2.4259205719126364,
+        "adjusted": 1.8300821080788738
+      },
+      "counts": {
+        "adjusted above": 358,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 354,
+        "inconclusive": 287,
+        "main above": 713,
+        "main below": 0,
+        "the formula misses frustration, cause open": 359
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 0.5,
+      "typical_odds_ratio": {
+        "main": 1.3728238970797946,
+        "adjusted": 1.184997316303795
+      },
+      "counts": {
+        "adjusted above": 256,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 256,
+        "inconclusive": 183,
+        "little or no effect below 25 dB": 3,
+        "main above": 814,
+        "main below": 0,
+        "the formula misses frustration, cause open": 558
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 0.5,
+      "typical_odds_ratio": {
+        "main": 1.5976378487437906,
+        "adjusted": 1.3333826830775062
+      },
+      "counts": {
+        "adjusted above": 124,
+        "adjusted below": 2,
+        "frustration begins below 25 dB": 111,
+        "inconclusive": 729,
+        "little or no effect below 25 dB": 8,
+        "main above": 263,
+        "main below": 0,
+        "the formula misses frustration, cause open": 152
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 0.7,
+      "typical_odds_ratio": {
+        "main": 1.5271445363570442,
+        "adjusted": 1.2721853727923145
+      },
+      "counts": {
+        "adjusted above": 455,
+        "adjusted below": 0,
+        "frustration begins below 25 dB": 455,
+        "inconclusive": 49,
+        "main above": 951,
+        "main below": 0,
+        "the formula misses frustration, cause open": 496
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 0.7,
+      "typical_odds_ratio": {
+        "main": 1.8412828661110678,
+        "adjusted": 1.506580847866059
+      },
+      "counts": {
+        "adjusted above": 210,
+        "adjusted below": 1,
+        "frustration begins below 25 dB": 202,
+        "inconclusive": 584,
+        "little or no effect below 25 dB": 1,
+        "main above": 415,
+        "main below": 0,
+        "the formula misses frustration, cause open": 213
+      }
     }
-  ],
-  "pilot_ama_score_zero": {
-    "people": 3337,
-    "share_ever_frustrated": 0.2530788188505541,
-    "share_of_all_frustrated_people": 0.745576725006396
-  }
+  ]
 }
