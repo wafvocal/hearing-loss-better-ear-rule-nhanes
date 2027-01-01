@@ -19,6 +19,7 @@ RETEST_NAMES: Mapping[str, str] = {
     "8K": "8K",
 }
 AMA_TONES = ("500", "1K1", "2K", "3K")  # 0.5, 1, 2 and 3 kHz, the tones the formula averages
+HIGH_TONES = ("4K", "6K", "8K")  # 4, 6 and 8 kHz, which the formula leaves out
 NO_RESPONSE_CODE = 666  # the person heard nothing at the loudest tone
 NOT_OBTAINED_CODE = 888
 LOW_FENCE = 25.0  # dB at which the formula starts counting impairment

@@ -66,6 +66,7 @@ def load_survey(
     levels = hearing.thresholds(table, survey.no_response)
     right = hearing.ear_average(levels, "R", hearing.AMA_TONES)
     left = hearing.ear_average(levels, "L", hearing.AMA_TONES)
+    high_right, high_left = (hearing.ear_average(levels, e, hearing.HIGH_TONES) for e in "RL")
     in_ages = table["RIDAGEYR"].between(*survey.ages)
     eligible = table["tested"].eq(True) & in_ages
     return pd.DataFrame(
@@ -78,6 +79,12 @@ def load_survey(
             "male": table["RIAGENDR"].eq(1).astype(float),
             "better": np.fmin(right, left).where(right.notna() & left.notna()),
             "worse": np.fmax(right, left).where(right.notna() & left.notna()),
+            "high_better": np.fmin(high_right, high_left).where(
+                high_right.notna() & high_left.notna()
+            ),
+            "high_worse": np.fmax(high_right, high_left).where(
+                high_right.notna() & high_left.notna()
+            ),
             "eligible": eligible,
             "included": eligible & right.notna() & left.notna(),
             "device": table[survey.device].eq(YES),
