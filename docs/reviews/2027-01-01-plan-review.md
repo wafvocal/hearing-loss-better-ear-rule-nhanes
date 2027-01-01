@@ -19,7 +19,7 @@ The draft was examined on 1 January 2027 from four angles: statistics, hearing m
 | The frustration question sits in different places | In 2015-16 it follows an instruction to answer for the better ear and unaided; in 2017-2020 it follows the hearing-device questions | Surveys are fitted separately and compared before pooling; the limitation is stated |
 | The whisper question is a weak control | It also differs in setting, answer format and wording, and people who rate their hearing excellent skip it | It becomes a descriptive comparison |
 | Frustration differs from the impairment the formula rates | A 1981 ASHA committee report separates impairment from handicap and calls for studies of ear weighting | The claim is limited to one handicap item |
-| Ear disease may explain part of the result | Adjusting the pilot for tinnitus lowers the test statistic from 2.21 to 1.73, below the 2.11 needed | The main test is repeated with tinnitus and ear infections, and the decision table uses the result |
+| Ear disease may explain part of the result | Adjusting the pilot for tinnitus lowers the test statistic from 2.21 to 1.73, below the 2.11 needed | The main test is repeated with tinnitus, which both surveys asked about, and with ear infections, which only 2015-16 asked about |
 
 ## Findings about the data
 
@@ -41,4 +41,6 @@ The arithmetic of the formula matches the federal manual. The linear version of 
 
 ## Remaining weak point
 
-If frustration begins only when hearing loss passes 35 dB, the revised test rejects a true 5:1 rule in about 12% of simulations. The plan reports this and adds a check for a later starting point.
+The ear weight and the level where impairment begins are partly tangled together. In the pilot, the worse-ear test statistic is 4.17 when impairment is taken to start at 0 dB, 2.21 at the formula's 25 dB and -0.21 at 35 dB. The 35 dB version also fits the pilot answers much worse, with a deviance of 8611 beside 8490 at 25 dB and 8434 at 0 dB.
+
+A stricter test that allows any curve within each ear gives 2.07 in the pilot, just under the 2.11 needed. The plan therefore separates two conclusions: that the formula misses information in the worse ear, and that the 5:1 weight is the reason. The second requires the stricter test as well.

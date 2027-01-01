@@ -13,6 +13,7 @@ These exploratory scripts produced the pilot and simulation figures in the analy
 | `curvature_check.py` | First test and revised test under curved effects; pilot results | `pilot` or `sqrt 0.1667 2 200` |
 | `index_test_power.py` | False positives and power of the revised test, nine effect shapes | `linear 0.49 110 160` |
 | `share_range.py` | Ear shares the pilot allows; chance of supporting 5:1 | `pilot` or `linear 0.16667 5 200` |
+| `shape_check.py` | Test that allows any curve within each ear; pilot result by starting level | `pilot`, `start` or `linear 0.49 210 120` |
 
 ## Known problems
 
