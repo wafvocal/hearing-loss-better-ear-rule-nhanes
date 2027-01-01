@@ -36,21 +36,27 @@ NHANES contains its own control. One question asks whether a person can hear a w
 
 ## Pilot results
 
-The pilot used 2011-12 data, ages 20 to 69, among people asked the whisper question (n = 2,378).
+The pilot explored the 2011-12 survey, ages 20 to 69, and shaped every choice in this plan. Its first model treated the AMA score as a straight line and covered the 2,378 people who were asked the whisper question.
 
-| Self-reported outcome | Worse-ear share (95% CI) | Compared with the rule (0.17) |
+| Self-reported outcome | Worse-ear share (95% interval) |
+|---|---|
+| Whisper across a quiet room, better ear | 0.02 (-0.05 to 0.17) |
+| General trouble hearing | 0.18 (0.09 to 0.48) |
+| Following conversation in noise | 0.26 (0.11 to 0.52) |
+| Frustration, at least half the time | 0.49 (0.22 to 1.03) |
+
+The share for frustration depends heavily on the model. Adding the better ear's level below 25 dB raised it to 0.91 in all 3,835 respondents, and other reasonable versions gave values from 0.46 to 1.27. The report will therefore give the range of shares the data allow and leave out a single headline share.
+
+The current tests give a weaker and more mixed pilot result, where a value of 2.11 is needed to pass.
+
+| Pilot test statistic for frustration | AMA-score test | Shape check |
 |---|---|---|
-| Whisper, better-ear question (control) | 0.02 (-0.03 to 0.15) | Near zero, as expected |
-| General trouble hearing | 0.18 (0.11 to 0.41) | Compatible |
-| Following conversation in noise | 0.26 (0.15 to 0.43) | Compatible |
-| Frustration, at least half the time | **0.49 (0.31 to 0.88)** | Higher than the rule |
+| All respondents (3,835) | 2.21 | 2.07 |
+| Without hearing-device users (3,784) | 2.30 | 1.21 |
+| Adjusted for tinnitus | 1.72 | 1.24 |
+| Adjusted for tinnitus and ear infections | 1.33 | 1.10 |
 
-Two possible sources of false findings were then tested:
-
-- **The 25 dB cutoff can create a worse-ear effect.** The formula scores a better ear at 24 dB as zero, so the worse ear can absorb its effect. In simulations where 5:1 was true and hearing mattered below 25 dB, false positives reached 10% to 12%, against a target of 2.5%. Adding the better ear's level below 25 dB to the model cut this to 5% to 6.5%.
-- **Measurement error had little effect.** With 5:1 true and 3 to 5 dB of error added, the median estimated share was 0.18.
-
-The frustration finding held with the adjustment. Its size depends on where the answers are split: 0.51, 0.60 and 0.72 at three cutoffs in all 3,831 respondents, and 0.69 to 1.27 after adjustment. The direction is consistent and the exact share is imprecise.
+Under the decision table, the pilot would support only the narrower conclusion that the formula misses information in the worse ear. In the AMA-score test, the pilot data are compatible with worse-ear shares from 0.18 to 0.98.
 
 ## Hypotheses
 
@@ -108,7 +114,7 @@ The conclusion is fixed in advance for every outcome. The first row that applies
 | The test fails, and a worse-ear share of 0.35 is ruled out | The data are consistent with 5:1, and a share of 0.35 or more is unlikely |
 | Any other result | Inconclusive, reported with the range of shares the data allow |
 
-The shape check repeats the test while letting frustration rise in any pattern within each ear, so that a different starting level can no longer pass for a different weight. Its power is lower, at 32% to 77% for a share of 0.49. Its false positives stayed between 3% and 10% in eight of nine simulated settings and reached 16% in the ninth.
+The shape check repeats the test while letting frustration rise in any pattern within each ear, so that a different starting level can no longer pass for a different weight. Its power is lower, at 32% to 77% for a share of 0.49. Its false positives stayed at or below 10% in eight of nine simulated settings and reached 16% in the ninth.
 
 Support for 5:1 is harder to obtain than evidence against it. If 5:1 is true, the study would rule out a share of 0.35 in 64% of runs for a straight-line effect and 24% for a curved one. A failed test alone will therefore be called inconclusive.
 
