@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this project, please cite it as below."
-title: "Does the 5:1 better-ear rule match the hearing difficulty people report? A test with NHANES"
+title: "Does hearing frustration begin below 25 dB? Testing the AMA hearing formula with NHANES"
 type: software
 authors:
   - family-names: Vocal

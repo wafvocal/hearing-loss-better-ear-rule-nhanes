@@ -1,10 +1,10 @@
-# Does the 5:1 better-ear rule match the hearing difficulty people report?
+# Does hearing frustration begin below 25 dB?
 
-The American Medical Association formula for hearing impairment counts the better ear five times as heavily as the worse one. This project uses public data from the US National Health and Nutrition Examination Survey (NHANES) to test whether that weight matches how often adults say their hearing leaves them frustrated in conversation.
+The American Medical Association formula for hearing impairment gives a score of zero to anyone whose ears both average 25 dB or better. This project uses public data from the US National Health and Nutrition Examination Survey (NHANES) to test whether frustration in conversation already rises with hearing loss among those adults. A second question, which gave the repository its name, is whether the formula is right to count the better ear five times as heavily as the worse one.
 
-The project is at the planning stage, with tested code in place and an analysis plan that is a draft awaiting approval. Data from 2011-12 has been explored. The frustration answers from 2015-16 and 2017-2020 stay closed until the plan is final and tagged `plan-v1.0`.
+The 2011-12 pilot suggests that the formula misses something. Among adults who score zero, 22% of those with a worse ear at 10 dB or better are ever frustrated, compared with 38% of those between 20 and 25 dB. Tinnitus and hearing at higher tones may explain part of this link, so the main test is repeated with both held constant.
 
-The main difficulty is telling two explanations apart. Frustration could exceed what the formula predicts because the worse ear deserves more weight, or because hearing loss starts to matter below the 25 dB where the formula begins counting. The plan uses a test that allows any starting level, and it fixes the conclusion for each possible result in advance.
+The project is at the planning stage, with tested code in place and an analysis plan that is a draft awaiting approval. The frustration answers from 2015-16 and 2017-2020 stay closed until the plan is final and tagged `plan-v1.0`. The plan fixes the conclusion for each possible result in advance, and simulations with invented answers show how often each conclusion would be right.
 
 | Start here | Contents |
 |---|---|
