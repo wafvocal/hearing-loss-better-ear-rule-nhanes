@@ -110,8 +110,7 @@ def run_world(  # noqa: PLR0913, PLR0917  (each argument is one input of the sim
         ]
         found = ear_weight.evaluate(groups, levels)
         count[ear_weight.conclude(found).value] += 1
-        count["test: everyone"] += found.everyone.above
-        count["test: without devices"] += found.without_devices.above
-        count["test: tinnitus"] += found.with_tinnitus.above
-        count["test: shape"] += found.shape.above
+        for name in ("everyone", "with_tinnitus", "without_devices", "score"):
+            count[f"test: {name}"] += getattr(found, name).above
+        count["test: score below"] += found.score.below
     return dict(count)

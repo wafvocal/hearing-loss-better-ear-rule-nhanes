@@ -113,7 +113,7 @@ def test_evaluate_finds_a_large_share_in_two_surveys() -> None:
 
 
 UP, FLAT, DOWN = (e.Estimate(v, 1.0, 40) for v in (4.0, 0.0, -4.0))
-BASE = e.Findings(UP, UP, UP, UP, FLAT, 0.5)
+BASE = e.Findings(UP, UP, UP, FLAT, 0.5, FLAT)
 
 
 @pytest.mark.parametrize(
@@ -121,16 +121,13 @@ BASE = e.Findings(UP, UP, UP, UP, FLAT, 0.5)
     [
         ({"surveys_differ_p": 0.01}, e.Conclusion.SURVEYS_DIFFER),
         ({}, e.Conclusion.WORSE_EAR_COUNTS_MORE),
-        ({"shape": FLAT}, e.Conclusion.FORMULA_MISSES),
-        ({"with_tinnitus": FLAT}, e.Conclusion.FORMULA_MISSES),
-        ({"without_devices": FLAT}, e.Conclusion.DEPENDS_ON_DEVICES),
-        ({"everyone": FLAT}, e.Conclusion.DEPENDS_ON_DEVICES),
-        ({"everyone": DOWN, "without_devices": FLAT}, e.Conclusion.WORSE_EAR_COUNTS_LESS),
-        (
-            {"everyone": FLAT, "without_devices": FLAT, "against_large_share": DOWN},
-            e.Conclusion.FITS_RULE,
-        ),
-        ({"everyone": FLAT, "without_devices": FLAT}, e.Conclusion.INCONCLUSIVE),
+        ({"with_tinnitus": FLAT}, e.Conclusion.MORE_UNCONFIRMED),
+        ({"without_devices": FLAT}, e.Conclusion.MORE_UNCONFIRMED),
+        ({"everyone": DOWN, "with_tinnitus": DOWN}, e.Conclusion.WORSE_EAR_COUNTS_LESS),
+        ({"everyone": DOWN, "with_tinnitus": FLAT}, e.Conclusion.INCONCLUSIVE),
+        ({"everyone": FLAT, "against_large_share": DOWN}, e.Conclusion.FITS_RULE),
+        ({"everyone": FLAT}, e.Conclusion.INCONCLUSIVE),
+        ({"everyone": FLAT, "score": DOWN}, e.Conclusion.INCONCLUSIVE),
     ],
 )
 def test_each_row_of_the_decision_table(
@@ -141,8 +138,8 @@ def test_each_row_of_the_decision_table(
 
 def test_every_combination_reaches_a_conclusion() -> None:
     reached = {
-        e.conclude(e.Findings(*values, p))
-        for values in product((UP, FLAT, DOWN), repeat=5)
+        e.conclude(e.Findings(*values, p, FLAT))
+        for values in product((UP, FLAT, DOWN), repeat=4)
         for p in (0.01, 0.5)
     }
     assert reached == set(e.Conclusion)

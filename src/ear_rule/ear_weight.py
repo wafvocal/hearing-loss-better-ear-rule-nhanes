@@ -149,23 +149,27 @@ class Group:
 
 @dataclass(frozen=True)
 class Findings:
-    """The results that decide the conclusion."""
+    """The results that decide the conclusion about the ear weight.
+
+    The first five come from the shape test, which allows any starting level and any curve. The
+    last comes from the score test and answers a separate question: whether the formula misses
+    information in the worse ear, for whatever reason.
+    """
 
     everyone: Estimate
-    without_devices: Estimate
     with_tinnitus: Estimate
-    shape: Estimate
-    against_large_share: Estimate
+    without_devices: Estimate  # also adjusted for tinnitus
+    against_large_share: Estimate  # also adjusted for tinnitus
     surveys_differ_p: float
+    score: Estimate
 
 
 class Conclusion(StrEnum):
-    """The seven conclusions of the decision table, in the order they are checked."""
+    """The conclusions of the decision table, in the order they are checked."""
 
     SURVEYS_DIFFER = "surveys differ"
     WORSE_EAR_COUNTS_MORE = "worse ear counts for more"
-    FORMULA_MISSES = "formula misses information in the worse ear"
-    DEPENDS_ON_DEVICES = "depends on device users"
+    MORE_UNCONFIRMED = "more, but tinnitus or device users could explain it"
     WORSE_EAR_COUNTS_LESS = "worse ear counts for less"
     FITS_RULE = "consistent with 5:1"
     INCONCLUSIVE = "inconclusive"
@@ -174,29 +178,31 @@ class Conclusion(StrEnum):
 def evaluate(groups: Sequence[Group], levels: Sequence[Floats]) -> Findings:
     """Run every test the decision table needs on two surveys."""
     pairs = list(zip(groups, levels, strict=True))
-    each = [g.estimate(y) for g, y in pairs]
+    tinnitus, no_devices = ("tinnitus",), ("device_or_unknown",)
+    each = [g.estimate(y, "shape") for g, y in pairs]
     return Findings(
         everyone=pool(each),
-        without_devices=pool([g.estimate(y, drop=("device_or_unknown",)) for g, y in pairs]),
-        with_tinnitus=pool([g.estimate(y, extra=("tinnitus",)) for g, y in pairs]),
-        shape=pool([g.estimate(y, test="shape") for g, y in pairs]),
-        against_large_share=pool([g.estimate(y, share=LARGE_SHARE) for g, y in pairs]),
+        with_tinnitus=pool([g.estimate(y, "shape", extra=tinnitus) for g, y in pairs]),
+        without_devices=pool(
+            [g.estimate(y, "shape", extra=tinnitus, drop=no_devices) for g, y in pairs]
+        ),
+        against_large_share=pool(
+            [g.estimate(y, "shape", LARGE_SHARE, extra=tinnitus) for g, y in pairs]
+        ),
         surveys_differ_p=difference_p(each[0], each[1]),
+        score=pool([g.estimate(y) for g, y in pairs]),
     )
 
 
-def conclude(found: Findings) -> Conclusion:  # noqa: PLR0911  (one return per table row)
+def conclude(found: Findings) -> Conclusion:
     """Return the first row of the decision table that applies."""
-    passes, passes_without = found.everyone.above, found.without_devices.above
     if found.surveys_differ_p < DIFFERENCE_ALPHA:
         return Conclusion.SURVEYS_DIFFER
-    if passes and passes_without:
-        if found.with_tinnitus.above and found.shape.above:
+    if found.everyone.above:
+        if found.with_tinnitus.above and found.without_devices.above:
             return Conclusion.WORSE_EAR_COUNTS_MORE
-        return Conclusion.FORMULA_MISSES
-    if passes or passes_without:
-        return Conclusion.DEPENDS_ON_DEVICES
-    if found.everyone.below:
+        return Conclusion.MORE_UNCONFIRMED
+    if found.everyone.below and found.with_tinnitus.below:
         return Conclusion.WORSE_EAR_COUNTS_LESS
     if found.against_large_share.below:
         return Conclusion.FITS_RULE

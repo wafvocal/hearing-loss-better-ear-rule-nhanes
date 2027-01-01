@@ -38,4 +38,4 @@ def test_a_world_reaches_one_conclusion_per_run() -> None:
     world = s.World("straight line", 0.9)
     counts = s.run_world(world, pilot, answers(pilot, 0.5, 6), groups, 5, 7)
     assert sum(v for k, v in counts.items() if not k.startswith("test:")) == 5
-    assert counts["test: everyone"] >= 4
+    assert counts["test: score"] >= 4
