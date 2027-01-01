@@ -1,19 +1,29 @@
-# Does hearing frustration begin below 25 dB?
+# What does the AMA hearing score miss about frustration?
 
-The American Medical Association formula for hearing impairment gives a score of zero to anyone whose ears both average 25 dB or better. This project uses public data from the US National Health and Nutrition Examination Survey (NHANES) to test whether frustration in conversation already rises with hearing loss among those adults. A second question, which gave the repository its name, is whether the formula is right to count the better ear five times as heavily as the worse one.
+The American Medical Association (AMA) formula for hearing impairment gives a score of zero to anyone whose ears both average 25 dB or better. In a US national survey, 87% of adults aged 20 to 69 score zero, and they include 75% of the adults who are ever frustrated in conversation because of their hearing. This project uses public data from the National Health and Nutrition Examination Survey (NHANES) to measure what the score leaves out.
 
-The 2011-12 pilot suggests that the formula misses something. Among adults who score zero, 22% of those with a worse ear at 10 dB or better are ever frustrated, compared with 38% of those between 20 and 25 dB. Tinnitus and hearing at higher tones may explain part of this link, so the main test is repeated with both held constant.
+| Question | Method |
+|---|---|
+| Does frustration rise with hearing loss among adults who score zero? | Survey-weighted ordinal regression, with the conclusion for each result fixed in advance |
+| How much better does a model that keeps both ears' hearing levels predict frustration? | Models trained on one survey and scored once on a later one |
+| Can surveys like these tell one scoring formula from another? | Simulations in which the true formula is known |
 
-The project is at the planning stage, with tested code in place and an analysis plan that is a draft awaiting approval. The frustration answers from 2015-16 and 2017-2020 stay closed until the plan is final and tagged `plan-v1.0`. The plan fixes the conclusion for each possible result in advance, and simulations with invented answers show how often each conclusion would be right.
+The 2011-12 pilot suggests that the formula misses something. Among adults who score zero, 22% of those with a worse ear at 10 dB or better are ever frustrated, compared with 38% of those between 20 and 25 dB. Age, tinnitus and hearing at higher tones may explain part of this link, so the main test holds age constant and is repeated with the other two held constant.
+
+The repository is named after the rule that counts the better ear five times as heavily as the worse one. The simulations so far show that survey answers say little about that weight, so the study reports the range of weights the data allow.
+
+The project is at the planning stage, with tested code in place and a final draft of the analysis plan awaiting approval. The frustration answers from 2015-16 and 2017-2020 stay closed until the plan is approved and tagged `plan-v1.0`.
 
 | Start here | Contents |
 |---|---|
-| [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md) | Question, earlier studies, pilot results, tests, decision table and limits |
-| [docs/reviews/](docs/reviews/) | What the plan review found and what changed |
+| [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md) | Questions, pilot results, tests, decision tables and limits |
+| [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) | Work stages, what the lock covers, and extensions |
+| [docs/EARLIER_STUDIES.md](docs/EARLIER_STUDIES.md) | What others have found, with samples |
+| [docs/reviews/](docs/reviews/) | What each plan review found and what changed |
 | [docs/decisions.md](docs/decisions.md) | Choices in force, with reasons |
-| [pilot/](pilot/) | Exploratory scripts behind the pilot and simulation figures |
 | [docs/NUMBERS.md](docs/NUMBERS.md) | Every setting and figure, with its source |
 | [src/ear_rule/](src/ear_rule/) | Tested code for the data, the survey model, the tests and the simulations |
-| [results/](results/) | Pilot and simulation results behind the quoted figures |
+| [scripts/](scripts/) and [results/](results/) | Commands that produce the quoted figures, and their output |
+| [pilot/](pilot/) | The first exploratory scripts |
 
 These results are meant for research and learning, and they offer no medical advice or determination of disability or compensation.
