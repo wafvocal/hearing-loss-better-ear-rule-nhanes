@@ -77,9 +77,9 @@ All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which m
 | 2015-16 | 20 to 69 | 4,582 | 4,286 | Confirmation |
 | 2017-March 2020 | 70 and over | 1,493 | 1,287 | Confirmation |
 
-The confirmation data are only partly new. Choi and colleagues published on the 2015-16 frustration answers, so the direction of that result was partly predictable. The 2017-2020 survey covers an age group the pilot did not include.
+The confirmation data are independent of the pilot only in part, because Choi and colleagues already published on the 2015-16 frustration answers. The direction of that result was therefore partly predictable. The 2017-2020 survey covers adults aged 70 and over, an age group new to this project.
 
-Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. The frustration, noise and whisper answers have not been displayed, summarized or modeled. One temporary file joined them to hearing levels and was deleted after only the general ratings had been tabulated from it. The data are public, so this statement rests on the project's own record.
+Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. The frustration, noise and whisper answers remain unread. One temporary file joined them to hearing levels; only the general ratings were tabulated from it, and it has been deleted. The data are public, so this statement rests on the project's own record.
 
 ## Measurement rules
 
@@ -99,7 +99,7 @@ The frustration question has identical wording in all three surveys and sits in 
 
 ## The primary test
 
-The primary test asks whether the worse ear adds information about frustration once the AMA score is known. If the formula describes frustration correctly, the worse ear should add nothing, whatever the shape of the relationship between score and frustration.
+The primary test asks whether the worse ear adds information about frustration once the AMA score is known. If the formula describes frustration correctly, the score already holds everything the worse ear contributes, whatever the shape of the relationship.
 
 | Part | Choice |
 |---|---|
@@ -153,15 +153,15 @@ Steps 6 and 7 are exploratory and leave the conclusion unchanged.
 
 ## Limitations
 
-Several limits apply whatever the result. The two ears are strongly correlated, so this study cannot separate close ratios such as 4:1 and 5:1. The ear weight is also tangled with the level where impairment starts and with the shape of the effect.
+The two ears are strongly correlated, which limits this study to large differences in weight; 4:1 and 5:1 will look alike. The ear weight is also tangled with the level where impairment starts and with the shape of the effect.
 
 Few people have near-total loss in one ear. In the two surveys of adults aged 20 to 69, 23 people had a worse ear at 80 dB or more and a better ear under 35 dB. Conclusions about them rest on the trend in the whole sample.
 
-The hearing test has limits of its own. NHANES tests without masking, which can understate loss in the worse ear, and 45% of required retests were missing across the three surveys. It lacks a bone-conduction test, so conductive loss cannot be confirmed. The two confirmation surveys used different audiometers.
+The hearing test has limits of its own. NHANES tests without masking, which can understate loss in the worse ear, and 45% of required retests were missing across the three surveys. Conductive loss stays unidentified, because NHANES lacks a bone-conduction test. The two confirmation surveys used different audiometers.
 
-Reported frustration depends on more than hearing, and a survey taken at one time cannot show cause. Tinnitus may share a cause with the hearing loss or result from it, so adjusting for it could remove part of a real effect. Hearing-device use responds to difficulty, so including or leaving out users can each bias the result.
+Reported frustration depends on more than hearing, and a survey taken at one time shows association only. Tinnitus may share a cause with the hearing loss or result from it, so adjusting for it could remove part of a real effect. Hearing-device use responds to difficulty, so including or leaving out users can each bias the result.
 
-The study has no measure of locating sounds, where one-sided loss may matter most. Its results describe US adults and may differ for the Philippines. They can inform debate about the formula and cannot set a compensation rule.
+The study has no measure of locating sounds, where one-sided loss may matter most. Its results describe US adults and may differ for the Philippines. They can inform debate about the formula, while setting a compensation rule needs evidence on impairment and on policy.
 
 ## Code behind these numbers
 
