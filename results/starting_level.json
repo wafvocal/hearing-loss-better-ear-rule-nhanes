@@ -1,0 +1,77 @@
+{
+  "pilot": {
+    "unadjusted": {
+      "t": 5.520798352725868,
+      "t_needed": 2.1098155778333156,
+      "value": 0.3701725270517764
+    },
+    "adjusted for tinnitus": {
+      "t": 4.8996141915615095,
+      "t_needed": 2.1098155778333156,
+      "value": 0.3232732111718022
+    },
+    "adjusted for 4 to 8 kHz": {
+      "t": 2.6485640155734,
+      "t_needed": 2.1098155778333156,
+      "value": 0.22592702882521132
+    }
+  },
+  "runs": 400,
+  "simulated": [
+    {
+      "shape": "straight line",
+      "share": 0.16666666666666666,
+      "passes": 0.04
+    },
+    {
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "passes": 0.04
+    },
+    {
+      "shape": "starts at 35 dB",
+      "share": 0.16666666666666666,
+      "passes": 0.035
+    },
+    {
+      "shape": "starts at 15 dB",
+      "share": 0.16666666666666666,
+      "passes": 0.67
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "passes": 1.0
+    },
+    {
+      "shape": "straight line",
+      "share": 0.5,
+      "passes": 0.03
+    },
+    {
+      "shape": "score curve",
+      "share": 0.5,
+      "passes": 0.0575
+    },
+    {
+      "shape": "starts at 35 dB",
+      "share": 0.5,
+      "passes": 0.03
+    },
+    {
+      "shape": "starts at 15 dB",
+      "share": 0.5,
+      "passes": 0.685
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.5,
+      "passes": 1.0
+    }
+  ],
+  "pilot_ama_score_zero": {
+    "people": 3337,
+    "share_ever_frustrated": 0.2530788188505541,
+    "share_of_all_frustrated_people": 0.745576725006396
+  }
+}
