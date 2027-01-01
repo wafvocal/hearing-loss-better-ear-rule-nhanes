@@ -10,7 +10,9 @@ The formula decides real money. The [US federal workers' compensation manual](ht
 
 ## Research question
 
-How much weight does the worse ear carry in the frustration people report, and does one fixed ratio fit every kind of difficulty?
+Does the AMA score capture what the worse ear adds to reported frustration, and if it falls short, is the 5:1 weight the reason?
+
+The first half can be tested well with the data available. The second half is harder, because a score can also fall short if impairment starts at a different level or rises in a curve.
 
 ## What earlier studies found
 
@@ -52,11 +54,10 @@ The frustration finding held with the adjustment. Its size depends on where the 
 
 ## Hypotheses
 
-1. **Primary:** the worse ear's share for frustration exceeds 0.17.
-2. The share for the better-ear whisper question is lower than the share for frustration among the same people.
-3. One fixed weight fits all outcomes worse than outcome-specific weights.
+1. The primary hypothesis is that the worse ear adds information about frustration beyond the AMA score, in the direction of a larger worse-ear share.
+2. The secondary hypothesis is that the worse ear also adds information for hearing in noise and for the general hearing rating. These two tests use the Holm correction.
 
-A null result would extend Dobie's support for 5:1 from patients to the general population.
+The whisper question will be described beside frustration for the same people. It tells respondents to answer for the better ear, so a smaller worse-ear share is expected there. Because it also differs in setting, wording and answer format, a small share would support the method only in part.
 
 ## Data
 
@@ -71,23 +72,27 @@ This project has not analyzed the frustration, noise or whisper answers in the t
 
 ## The primary test
 
-- **Outcome:** frustration on its five-level scale, from never to always.
-- **Model:** survey-weighted ordinal logistic regression on better-ear and worse-ear AMA impairment, with the better ear's level below 25 dB, age and sex.
-- **Test:** whether five times the worse-ear coefficient exceeds the better-ear coefficient. This is the same as a share above one sixth, and it avoids an unstable ratio.
-- **Hearing-aid users:** the question leaves open whether to answer with or without an aid. The result counts as confirmed only if it holds both with and without device users.
-- **Combination:** fit each survey separately, then pool the two contrasts by inverse variance. Report both separately as well.
+The primary test asks whether the worse ear adds information about frustration once the AMA score is known. If the formula describes frustration correctly, the worse ear should add nothing, whatever the shape of the relationship between score and frustration.
 
-Simulations with the real hearing levels and survey design, 250 runs per cell, led to using both surveys:
+| Part | Choice |
+|---|---|
+| Outcome | Frustration in conversation on its five-level scale, from never to always |
+| Model | Survey-weighted ordinal logistic regression, fitted to each survey separately |
+| AMA score | The two-ear score as a curve: straight segments that change slope at 2.5, 10 and 30 points |
+| Tested term | The worse ear's own impairment score |
+| Adjustment | Sex and age, with age squared added for ages 20 to 69 |
+| Combination | Inverse-variance average of the two worse-ear coefficients |
+| Threshold | One-sided 2.5%, with 40 degrees of freedom (15 in 2015-16 and 25 in 2017-2020) |
+| Variance | Linearized for the survey design, and checked against a stratified jackknife |
 
-| True worse-ear share | 2015-16 alone | Both surveys |
+Draft 0.1 used a straight line for the AMA score, which made the test unreliable. In simulations where 5:1 was true, it gave false positives in 4% of runs for a straight-line effect and in 60% to 94% for curved ones. The current test gave 3% to 5% in the same settings, which is slightly above the 2.5% target.
+
+Power was simulated with the real hearing levels and survey design. Each figure is the chance of passing the test both with and without hearing-device users, from 160 runs.
+
+| True worse-ear share | Straight-line effect | Curved effect fitted to the pilot |
 |---|---|---|
-| 0.17 (false positives) | 1% to 2% | 2% to 4% |
-| 0.35 | 30% | 52% to 55% |
-| 0.49 | 73% to 77% | 93% to 96% |
-
-Leaving out device users gives 92% to 94% at a share of 0.49 and 50% at 0.35 with both surveys, with 4% to 5% false positives.
-
-The study can confirm a large departure from 5:1. It would miss a moderate one about half the time, so a null result must be reported with its interval and never as proof that 5:1 is right.
+| 0.35 | 50% | 28% |
+| 0.49 | 93% | 44% |
 
 ## Method
 
