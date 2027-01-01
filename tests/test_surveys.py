@@ -1,0 +1,94 @@
+"""Survey tables are built from small invented files with the real column names."""
+
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+import pyreadstat
+import pytest
+
+from ear_rule import hearing, surveys
+from ear_rule.data_access import ClosedAnswersError
+
+FIRST = 62161.0
+
+
+def save(table: pd.DataFrame, path: Path) -> None:
+    pyreadstat.write_xport(table, str(path), file_format_version=5, table_name="T")
+
+
+@pytest.fixture
+def folder(tmp_path: Path) -> Path:
+    """Four people: two complete adults, one aged 15, and one adult with an untested ear."""
+    ids = FIRST + np.arange(5)
+    demo = pd.DataFrame(
+        {
+            "SEQN": ids,
+            "WTMEC2YR": [1.0, 2.0, 3.0, 4.0, 0.0],
+            "SDMVSTRA": [1.0, 1.0, 2.0, 2.0, 2.0],
+            "SDMVPSU": [1.0, 2.0, 1.0, 2.0, 2.0],
+            "RIDAGEYR": [30.0, 69.0, 15.0, 40.0, 50.0],
+            "RIAGENDR": [1.0, 2.0, 1.0, 2.0, 1.0],
+        }
+    )
+    questions = pd.DataFrame(
+        {
+            "SEQN": ids,
+            "AUQ146": [2.0, 1.0, np.nan, 2.0, 2.0],
+            "AUQ191": [1.0, 2.0, np.nan, 9.0, 2.0],
+            "AUQ136": [2.0, 1.0, np.nan, 2.0, 2.0],
+            "AUQ110": [5.0, 1.0, np.nan, 9.0, 5.0],
+        }
+    )
+    tests = pd.DataFrame({c: np.full(5, np.nan) for c in hearing.column_names()})
+    for tone in hearing.RETEST_NAMES:
+        tests[f"AUXU{tone}R"] = [10.0, 60.0, 10.0, 20.0, 10.0]
+        tests[f"AUXU{tone}L"] = [20.0, 30.0, 10.0, 888.0, 10.0]
+    tests.insert(0, "SEQN", ids)
+    save(demo, tmp_path / "DEMO_G.xpt")
+    save(questions, tmp_path / "AUQ_G.xpt")
+    save(tests, tmp_path / "AUX_G.xpt")
+    return tmp_path
+
+
+def test_examined_people_stay_and_the_group_is_marked(folder: Path) -> None:
+    table = surveys.load_survey(surveys.PILOT, folder, folder)
+    assert len(table) == 4  # the person with zero weight was never examined
+    assert table["eligible"].tolist() == [True, True, False, True]
+    assert table["included"].tolist() == [True, True, False, False]
+
+
+def test_better_and_worse_ear_are_sorted(folder: Path) -> None:
+    table = surveys.load_survey(surveys.PILOT, folder, folder)
+    assert table["better"].tolist()[:2] == [10.0, 30.0]
+    assert table["worse"].tolist()[:2] == [20.0, 60.0]
+    assert table["device"].tolist()[:2] == [False, True]
+
+
+def test_swapping_the_ears_changes_nothing(folder: Path) -> None:
+    before = surveys.load_survey(surveys.PILOT, folder, folder)
+    tests, _ = pyreadstat.read_xport(str(folder / "AUX_G.xpt"))
+    swap = {c: c[:-1] + ("L" if c.endswith("R") else "R") for c in hearing.column_names()}
+    save(tests.rename(columns=swap), folder / "AUX_G.xpt")
+    pd.testing.assert_frame_equal(before, surveys.load_survey(surveys.PILOT, folder, folder))
+
+
+def test_surveys_that_skip_infections_leave_them_missing(folder: Path) -> None:
+    survey = replace(surveys.PILOT, asked_infections=False)
+    assert surveys.load_survey(survey, folder, folder)["infections"].isna().all()
+
+
+def test_outcomes_pass_the_plan_lock(folder: Path) -> None:
+    table = surveys.load_survey(surveys.PILOT, folder, folder, ("AUQ110",))
+    assert table["AUQ110"].tolist()[:2] == [5.0, 1.0]
+    questions, _ = pyreadstat.read_xport(str(folder / "AUQ_G.xpt"))
+    save(questions.assign(SEQN=questions["SEQN"] + 50000), folder / "AUQ_G.xpt")
+    with pytest.raises(ClosedAnswersError):
+        surveys.load_survey(surveys.PILOT, folder, folder, ("AUQ110",))
+
+
+def test_frustration_runs_from_never_to_always() -> None:
+    level = surveys.frustration_level(pd.Series([5.0, 3.0, 1.0, 7.0, 9.0, np.nan]))
+    assert level.tolist()[:3] == [0.0, 2.0, 4.0]
+    assert level[3:].isna().all()
