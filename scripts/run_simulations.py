@@ -13,14 +13,14 @@ from pathlib import Path
 
 from ear_rule import ear_weight, surveys
 from ear_rule.ordinal import Floats
-from ear_rule.simulate import SHAPES, World, run_world
+from ear_rule.simulate import EAR_WEIGHT_SHAPES, World, run_world
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, DOCS = ROOT / "data" / "nhanes", ROOT / "docs"
 RULE = ear_weight.RULE_SHARE
 CURVES = ("straight line", "score curve", "ear curve")
 WORLDS = [
-    *(World(shape, RULE) for shape in SHAPES),
+    *(World(shape, RULE) for shape in EAR_WEIGHT_SHAPES),
     World("score curve", RULE, by_cutoff=True),
     *(World(shape, RULE, tinnitus=True) for shape in CURVES),
     *(World(shape, share, tinnitus=True) for share in (0.35, 0.5, 0.75) for shape in CURVES),

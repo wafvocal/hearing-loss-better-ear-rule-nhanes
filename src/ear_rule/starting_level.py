@@ -74,8 +74,8 @@ class Conclusion(StrEnum):
     """The conclusions for one survey, in the order they are checked."""
 
     FAILED = "the model could not be fitted"
-    BEGINS_BELOW = "frustration begins below 25 dB"
-    CAUSE_OPEN = "the formula misses frustration, cause open"
+    BEGINS_BELOW = "frustration rises below 25 dB, also after adjustment"
+    CAUSE_OPEN = "frustration rises below 25 dB, before adjustment only"
     OPPOSITE = "frustration falls as hearing worsens"
     LITTLE_EFFECT = "little or no effect below 25 dB"
     INCONCLUSIVE = "inconclusive"

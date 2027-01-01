@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ear-rule"
 version = "0.1.0"
-description = "Tests the AMA 5:1 better-ear weighting of hearing loss against self-reported difficulty in NHANES."
+description = "Tests what the AMA hearing score misses about frustration in conversation, using NHANES."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "wafvocal" }]
@@ -35,7 +35,7 @@ packages = ["src/ear_rule"]
 [tool.ruff]
 line-length = 99
 target-version = "py311"
-src = ["src", "tests"]
+src = ["src", "tests", "scripts"]
 extend-exclude = ["pilot"]  # exploratory scripts, kept as they ran until the package replaces them
 
 [tool.ruff.lint]
@@ -54,7 +54,7 @@ ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["tests"]
+pythonpath = ["tests", "scripts"]
 addopts = "-ra -n 4 --strict-markers --cov=ear_rule --cov-branch --cov-report=term-missing"
 
 [tool.coverage.report]

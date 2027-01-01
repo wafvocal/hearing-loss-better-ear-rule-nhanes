@@ -12,34 +12,46 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from typing import Any
 
 import numpy as np
-from run_simulations import DATA, RULE, prepare
 
 from ear_rule import ear_weight, starting_level, surveys
 from ear_rule.ear_weight import Estimate
 from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
+from run_simulations import DATA, RULE, prepare
 
-NO_EFFECT = (  # hearing at the formula's tones is unrelated to frustration below 25 dB
+MATCHED = World("score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True)
+WORLDS = (  # the first three have no effect of the formula's tones below 25 dB
     World("score curve", RULE, tinnitus=True),
     World("starts at 35 dB", RULE, tinnitus=True),
     World("score curve", RULE, tinnitus=True, high_tones=True),
-)
-EFFECT = (
-    World("starts at 15 dB", RULE, tinnitus=True),
+    World("score curve from 15 dB", RULE, tinnitus=True),
     World("ear curve", RULE, tinnitus=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True, by_cutoff=True),
-    World("ear curve", RULE, tinnitus=True, high_tones=True, strength=0.5),
-    World("ear curve", RULE, tinnitus=True, high_tones=True, strength=0.7),  # as in the pilot
+    MATCHED,  # gives invented pilots like the real one
+    replace(MATCHED, strength=0.5),
+    World("score curve", RULE, tinnitus=True, high_tones=True),  # again, with HIGH_TONE_ERROR
 )
-WORLDS = (*NO_EFFECT, *EFFECT)
+HIGH_TONE_ERROR = {len(WORLDS) - 1: 5.0}  # dB of random error added to 4 to 8 kHz in the analysis
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
+
+
+def with_error(group: ear_weight.Group, index: int, rng: np.random.Generator) -> ear_weight.Group:
+    """Return the survey as analyzed, with random error in the high tones if the world has any."""
+    size = HIGH_TONE_ERROR.get(index, 0.0)
+    if size == 0:
+        return group
+    noisy = {
+        ear: group.table[ear] + rng.normal(0, size, len(group.table))
+        for ear in ("high_better", "high_worse")
+    }
+    return replace(group, table=group.table.assign(**noisy))
 
 
 def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
@@ -53,7 +65,7 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
         count: dict[str, float] = defaultdict(float)
         for _ in range(BLOCK):
             answers = draw(odds, group.design.unit.astype(float), rng)
-            found = starting_level.evaluate(group, answers)
+            found = starting_level.evaluate(with_error(group, index, rng), answers)
             count[found.conclusion.value] += 1
             for name in ("main", "adjusted"):
                 estimate: Estimate | None = getattr(found, name)
@@ -146,7 +158,7 @@ def main(runs: int) -> None:
                 for name, value in count.items():
                     total[name] += value
     simulated = []
-    for world, by_survey in zip(WORLDS, totals, strict=True):
+    for index, (world, by_survey) in enumerate(zip(WORLDS, totals, strict=True)):
         for survey, total in zip(surveys.CONFIRMATION, by_survey, strict=True):
             ended = sum(total.get(c.value, 0) for c in starting_level.Conclusion)
             if ended != runs:
@@ -156,7 +168,12 @@ def main(runs: int) -> None:
                 for name in ("main", "adjusted")
             }
             counts = {name: int(value) for name, value in sorted(total.items())}
-            entry = {"survey": survey.name, **asdict(world), "typical_odds_ratio": typical}
+            entry = {
+                "survey": survey.name,
+                **asdict(world),
+                "high_tone_error": HIGH_TONE_ERROR.get(index, 0.0),
+                "typical_odds_ratio": typical,
+            }
             simulated.append({**entry, "counts": counts})
     result = {
         "pilot": pilot_result(pilot, level),

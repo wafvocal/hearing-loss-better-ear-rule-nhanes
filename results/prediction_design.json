@@ -1,538 +1,1445 @@
 {
   "runs": 1000,
+  "pilot_runs": 200,
   "first_seed": 80000,
   "simulated": {
     "2015-16": {
       "hearing has no effect": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.085,
-          "15 dB, 5:1": 0.06,
-          "25 dB, equal ears": 0.039,
-          "15 dB, equal ears": 0.052,
-          "each ear, 10 terms": 0.013,
-          "average and gap, 6 terms": 0.031,
-          "average and gap, 4 terms": 0.052
+        "gain_above_zero": {
+          "sex and age only": 0.977,
+          "15 dB, 5:1": 0.001,
+          "25 dB, equal ears": 0.003,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.28,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.074,
+          "25 dB, equal ears": 0.001,
+          "15 dB, equal ears": 0.186,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.315,
+          "average and gap, 6 terms": 0.094,
+          "average and gap, 4 terms": 0.069,
+          "zero scores": 0.369
         },
         "mean_gain": {
-          "sex and age only": 0.00013861524472031977,
-          "15 dB, 5:1": 4.283331230589647e-05,
-          "25 dB, equal ears": 1.1461100001108806e-05,
-          "15 dB, equal ears": 5.4704331647331854e-05,
-          "each ear, 10 terms": -0.00017956267830479804,
-          "average and gap, 6 terms": -2.826879441150653e-05,
-          "average and gap, 4 terms": 5.386756151285289e-05
+          "sex and age only": 0.0035621018889825827,
+          "15 dB, 5:1": -0.00043443689298559157,
+          "25 dB, equal ears": 1.2823492424411247e-05,
+          "15 dB, equal ears": -0.0005349307573535264,
+          "25 dB, free ear weight": 0.00018367604780204238,
+          "each ear, 10 terms": -0.0006545293729813618,
+          "average and gap, 6 terms": -0.0003352425675667957,
+          "average and gap, 4 terms": -0.00035776898142218436,
+          "zero scores": -0.0005022919350406176
         },
-        "main_test_passes": 0.108,
-        "main_test_and_chosen_gain": 0.008,
-        "best_formula": {
-          "25 dB, 5:1": 0.189,
-          "15 dB, 5:1": 0.293,
-          "25 dB, equal ears": 0.218,
-          "15 dB, equal ears": 0.3
-        }
+        "main_test_passes": 0.092,
+        "main_test_failed_fits": 0,
+        "claim": 0.0,
+        "share_kept_is_shown": 0.0,
+        "typical_share_kept": null,
+        "typical_width_of_its_interval": null
       },
       "25 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.001,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.991,
+          "15 dB, 5:1": 0.743,
+          "25 dB, equal ears": 0.288,
+          "15 dB, equal ears": 0.622,
+          "25 dB, free ear weight": 0.044,
+          "each ear, 10 terms": 0.614,
+          "average and gap, 6 terms": 0.563,
+          "average and gap, 4 terms": 0.568,
+          "zero scores": 0.325
+        },
+        "mean_gain": {
+          "sex and age only": -0.004292877553155317,
+          "15 dB, 5:1": -0.001429695858547464,
+          "25 dB, equal ears": -0.0004381820987711339,
+          "15 dB, equal ears": -0.0010272505403803786,
+          "25 dB, free ear weight": -4.429113238889501e-05,
+          "each ear, 10 terms": -0.0010359750503762624,
+          "average and gap, 6 terms": -0.0009190642195773584,
+          "average and gap, 4 terms": -0.001026890700714877,
+          "zero scores": -0.0004758204094059379
+        },
+        "main_test_passes": 0.112,
+        "main_test_failed_fits": 0,
+        "claim": 0.0,
+        "share_kept_is_shown": 0.92,
+        "typical_share_kept": 1.258302105307601,
+        "typical_width_of_its_interval": 0.8778605060377572
+      },
+      "25 dB, 5:1, and high tones": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
           "15 dB, 5:1": 0.0,
           "25 dB, equal ears": 0.002,
-          "15 dB, equal ears": 0.003,
-          "each ear, 10 terms": 0.002,
-          "average and gap, 6 terms": 0.003,
-          "average and gap, 4 terms": 0.002
+          "15 dB, equal ears": 0.008,
+          "25 dB, free ear weight": 0.076,
+          "each ear, 10 terms": 0.017,
+          "average and gap, 6 terms": 0.017,
+          "average and gap, 4 terms": 0.01,
+          "zero scores": 0.061
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.982,
+          "15 dB, 5:1": 0.2,
+          "25 dB, equal ears": 0.094,
+          "15 dB, equal ears": 0.063,
+          "25 dB, free ear weight": 0.001,
+          "each ear, 10 terms": 0.044,
+          "average and gap, 6 terms": 0.028,
+          "average and gap, 4 terms": 0.046,
+          "zero scores": 0.011
         },
         "mean_gain": {
-          "sex and age only": -0.00400230048785391,
-          "15 dB, 5:1": -0.000640157005628807,
-          "25 dB, equal ears": -0.00032592108705492134,
-          "15 dB, equal ears": -0.0003944518171383904,
-          "each ear, 10 terms": -0.0003317464505841729,
-          "average and gap, 6 terms": -0.00037971129342688286,
-          "average and gap, 4 terms": -0.0006263993883492922
+          "sex and age only": -0.004061895189839224,
+          "15 dB, 5:1": -0.0006185722093361745,
+          "25 dB, equal ears": -0.0002457604091518397,
+          "15 dB, equal ears": -0.0001966163678812971,
+          "25 dB, free ear weight": 6.467072696667601e-05,
+          "each ear, 10 terms": -0.00010142883322873444,
+          "average and gap, 6 terms": -2.3206483610752946e-05,
+          "average and gap, 4 terms": -0.0001779200173222731,
+          "zero scores": 0.00017404755074453256
         },
-        "main_test_passes": 0.115,
-        "main_test_and_chosen_gain": 0.001,
-        "best_formula": {
-          "25 dB, 5:1": 0.78,
-          "15 dB, 5:1": 0.033,
-          "25 dB, equal ears": 0.088,
-          "15 dB, equal ears": 0.099
-        }
-      },
-      "15 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.0,
-          "15 dB, 5:1": 0.195,
-          "25 dB, equal ears": 0.003,
-          "15 dB, equal ears": 0.05,
-          "each ear, 10 terms": 0.118,
-          "average and gap, 6 terms": 0.188,
-          "average and gap, 4 terms": 0.225
-        },
-        "mean_gain": {
-          "sex and age only": -0.004109335816642988,
-          "15 dB, 5:1": 0.00035273058233416255,
-          "25 dB, equal ears": -0.00030628291560907993,
-          "15 dB, equal ears": 7.631051818768702e-05,
-          "each ear, 10 terms": 0.00015604163736023012,
-          "average and gap, 6 terms": 0.0002883061587637099,
-          "average and gap, 4 terms": 0.0003875391655275772
-        },
-        "main_test_passes": 0.45,
-        "main_test_and_chosen_gain": 0.126,
-        "best_formula": {
-          "25 dB, 5:1": 0.104,
-          "15 dB, 5:1": 0.759,
-          "25 dB, equal ears": 0.01,
-          "15 dB, equal ears": 0.127
-        }
+        "main_test_passes": 0.786,
+        "main_test_failed_fits": 0,
+        "claim": 0.017,
+        "share_kept_is_shown": 0.989,
+        "typical_share_kept": 1.0085939346543902,
+        "typical_width_of_its_interval": 0.5256227986126767
       },
       "25 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.005,
-          "25 dB, equal ears": 0.101,
-          "15 dB, equal ears": 0.037,
-          "each ear, 10 terms": 0.014,
-          "average and gap, 6 terms": 0.02,
-          "average and gap, 4 terms": 0.025
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.16,
+          "15 dB, equal ears": 0.001,
+          "25 dB, free ear weight": 0.157,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.002,
+          "average and gap, 4 terms": 0.002,
+          "zero scores": 0.0
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.968,
+          "15 dB, 5:1": 0.348,
+          "25 dB, equal ears": 0.001,
+          "15 dB, equal ears": 0.108,
+          "25 dB, free ear weight": 0.001,
+          "each ear, 10 terms": 0.365,
+          "average and gap, 6 terms": 0.104,
+          "average and gap, 4 terms": 0.066,
+          "zero scores": 0.355
         },
         "mean_gain": {
-          "sex and age only": -0.003695239952134509,
-          "15 dB, 5:1": -0.0004842117038965157,
-          "25 dB, equal ears": 0.0001358520584904882,
-          "15 dB, equal ears": 8.779064963540698e-05,
-          "each ear, 10 terms": -0.00012560295961806307,
-          "average and gap, 6 terms": -3.9700740697774656e-05,
-          "average and gap, 4 terms": 8.421149780849183e-06
+          "sex and age only": -0.003695427430527591,
+          "15 dB, 5:1": -0.0008667080222279167,
+          "25 dB, equal ears": 0.0003087236823749445,
+          "15 dB, equal ears": -0.00032268736352638217,
+          "25 dB, free ear weight": 0.00012547890250807066,
+          "each ear, 10 terms": -0.0007535459359804263,
+          "average and gap, 6 terms": -0.000305267648939631,
+          "average and gap, 4 terms": -0.00022390309911331468,
+          "zero scores": -0.0004952314148330404
         },
-        "main_test_passes": 0.087,
-        "main_test_and_chosen_gain": 0.005,
-        "best_formula": {
-          "25 dB, 5:1": 0.157,
-          "15 dB, 5:1": 0.023,
-          "25 dB, equal ears": 0.471,
-          "15 dB, equal ears": 0.349
-        }
+        "main_test_passes": 0.097,
+        "main_test_failed_fits": 0,
+        "claim": 0.001,
+        "share_kept_is_shown": 0.93,
+        "typical_share_kept": 1.084590194656622,
+        "typical_width_of_its_interval": 0.7073364101171107
       },
-      "15 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
+      "15 dB, 5:1": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.045,
-          "25 dB, equal ears": 0.091,
-          "15 dB, equal ears": 0.242,
-          "each ear, 10 terms": 0.129,
-          "average and gap, 6 terms": 0.211,
-          "average and gap, 4 terms": 0.277
+          "15 dB, 5:1": 0.743,
+          "25 dB, equal ears": 0.052,
+          "15 dB, equal ears": 0.619,
+          "25 dB, free ear weight": 0.004,
+          "each ear, 10 terms": 0.378,
+          "average and gap, 6 terms": 0.748,
+          "average and gap, 4 terms": 0.66,
+          "zero scores": 0.651
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.889,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.006,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.054,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
         },
         "mean_gain": {
-          "sex and age only": -0.003988955859797165,
-          "15 dB, 5:1": 8.81584775541316e-05,
-          "25 dB, equal ears": 0.0001469691127066285,
-          "15 dB, equal ears": 0.00038297438853390764,
-          "each ear, 10 terms": 0.00019957268440463005,
-          "average and gap, 6 terms": 0.0003497992144781286,
-          "average and gap, 4 terms": 0.0004469935113777151
-        },
-        "main_test_passes": 0.476,
-        "main_test_and_chosen_gain": 0.139,
-        "best_formula": {
-          "25 dB, 5:1": 0.051,
-          "15 dB, 5:1": 0.125,
-          "25 dB, equal ears": 0.167,
-          "15 dB, equal ears": 0.657
-        }
-      },
-      "gradual from 10 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.0,
-          "15 dB, 5:1": 0.27,
-          "25 dB, equal ears": 0.036,
-          "15 dB, equal ears": 0.419,
-          "each ear, 10 terms": 0.64,
-          "average and gap, 6 terms": 0.707,
-          "average and gap, 4 terms": 0.364
-        },
-        "mean_gain": {
-          "sex and age only": -0.0033183758321749675,
-          "15 dB, 5:1": 0.0008072804971498105,
-          "25 dB, equal ears": 6.889457186478253e-06,
-          "15 dB, equal ears": 0.0009140300969309897,
-          "each ear, 10 terms": 0.0011801119372682064,
-          "average and gap, 6 terms": 0.0012421466033432855,
-          "average and gap, 4 terms": 0.0008495566171255564
-        },
-        "main_test_passes": 0.999,
-        "main_test_and_chosen_gain": 0.707,
-        "best_formula": {
-          "25 dB, 5:1": 0.022,
-          "15 dB, 5:1": 0.338,
-          "25 dB, equal ears": 0.015,
-          "15 dB, equal ears": 0.625
-        }
-      },
-      "the same at 70% strength": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.0,
-          "15 dB, 5:1": 0.202,
-          "25 dB, equal ears": 0.038,
-          "15 dB, equal ears": 0.309,
-          "each ear, 10 terms": 0.285,
-          "average and gap, 6 terms": 0.428,
-          "average and gap, 4 terms": 0.269
-        },
-        "mean_gain": {
-          "sex and age only": -0.0015280033576582825,
-          "15 dB, 5:1": 0.0004396432065498086,
-          "25 dB, equal ears": 1.3150817366847189e-05,
-          "15 dB, equal ears": 0.0005016863135173768,
-          "each ear, 10 terms": 0.0004955155314358948,
-          "average and gap, 6 terms": 0.0006290970728965896,
-          "average and gap, 4 terms": 0.0004767984989775873
+          "sex and age only": -0.0031979694212066327,
+          "15 dB, 5:1": 0.0015379273683179253,
+          "25 dB, equal ears": 0.00012780709660313884,
+          "15 dB, equal ears": 0.0010367206624811323,
+          "25 dB, free ear weight": -4.829848803315655e-05,
+          "each ear, 10 terms": 0.000798963458315856,
+          "average and gap, 6 terms": 0.0012010446272638772,
+          "average and gap, 4 terms": 0.0011608156134709695,
+          "zero scores": 0.0007962847705090488
         },
         "main_test_passes": 0.97,
-        "main_test_and_chosen_gain": 0.427,
-        "best_formula": {
-          "25 dB, 5:1": 0.059,
-          "15 dB, 5:1": 0.37,
-          "25 dB, equal ears": 0.04,
-          "15 dB, equal ears": 0.531
-        }
+        "main_test_failed_fits": 0,
+        "claim": 0.742,
+        "share_kept_is_shown": 0.996,
+        "typical_share_kept": 0.7304726290665615,
+        "typical_width_of_its_interval": 0.5038626544687873
       },
-      "gradual from 10 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
+      "15 dB, equal ears": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.183,
-          "25 dB, equal ears": 0.101,
-          "15 dB, equal ears": 0.506,
-          "each ear, 10 terms": 0.558,
-          "average and gap, 6 terms": 0.654,
-          "average and gap, 4 terms": 0.427
+          "15 dB, 5:1": 0.189,
+          "25 dB, equal ears": 0.138,
+          "15 dB, equal ears": 0.666,
+          "25 dB, free ear weight": 0.101,
+          "each ear, 10 terms": 0.251,
+          "average and gap, 6 terms": 0.596,
+          "average and gap, 4 terms": 0.457,
+          "zero scores": 0.489
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.965,
+          "15 dB, 5:1": 0.002,
+          "25 dB, equal ears": 0.002,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.004,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
         },
         "mean_gain": {
-          "sex and age only": -0.0035114455504321232,
-          "15 dB, 5:1": 0.0006055802105186418,
-          "25 dB, equal ears": 0.00015814023318289704,
-          "15 dB, equal ears": 0.0009340966074360631,
-          "each ear, 10 terms": 0.0010333880317731899,
-          "average and gap, 6 terms": 0.0011295635856435596,
-          "average and gap, 4 terms": 0.0008970989653764985
+          "sex and age only": -0.0036466299449772715,
+          "15 dB, 5:1": 0.0006200609505894459,
+          "25 dB, equal ears": 0.00026446451955760723,
+          "15 dB, equal ears": 0.0011115748248295765,
+          "25 dB, free ear weight": 8.710337157678167e-05,
+          "each ear, 10 terms": 0.0006127244146537658,
+          "average and gap, 6 terms": 0.000988835888539752,
+          "average and gap, 4 terms": 0.0009069459863270579,
+          "zero scores": 0.0006379681106094711
         },
-        "main_test_passes": 0.999,
-        "main_test_and_chosen_gain": 0.654,
-        "best_formula": {
-          "25 dB, 5:1": 0.008,
-          "15 dB, 5:1": 0.143,
-          "25 dB, equal ears": 0.03,
-          "15 dB, equal ears": 0.819
-        }
+        "main_test_passes": 0.957,
+        "main_test_failed_fits": 0,
+        "claim": 0.593,
+        "share_kept_is_shown": 1.0,
+        "typical_share_kept": 0.7892228918493565,
+        "typical_width_of_its_interval": 0.43464908862390744
+      },
+      "as in the pilot": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.056,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.128,
+          "25 dB, free ear weight": 0.032,
+          "each ear, 10 terms": 0.269,
+          "average and gap, 6 terms": 0.292,
+          "average and gap, 4 terms": 0.137,
+          "zero scores": 0.522
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.984,
+          "15 dB, 5:1": 0.008,
+          "25 dB, equal ears": 0.102,
+          "15 dB, equal ears": 0.001,
+          "25 dB, free ear weight": 0.016,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.003957550607814314,
+          "15 dB, 5:1": 0.0003029636201050777,
+          "25 dB, equal ears": -0.00026507288183815137,
+          "15 dB, equal ears": 0.0004053547872840929,
+          "25 dB, free ear weight": 2.7053776545733695e-05,
+          "each ear, 10 terms": 0.0006681251586505878,
+          "average and gap, 6 terms": 0.0006897016801765218,
+          "average and gap, 4 terms": 0.0004616109565432294,
+          "zero scores": 0.0006912484374301044
+        },
+        "main_test_passes": 0.974,
+        "main_test_failed_fits": 0,
+        "claim": 0.292,
+        "share_kept_is_shown": 0.999,
+        "typical_share_kept": 0.8543740424715304,
+        "typical_width_of_its_interval": 0.44091712793428817
+      },
+      "as in the pilot, half the effect": {
+        "gain_above_zero": {
+          "sex and age only": 0.04,
+          "15 dB, 5:1": 0.008,
+          "25 dB, equal ears": 0.003,
+          "15 dB, equal ears": 0.014,
+          "25 dB, free ear weight": 0.172,
+          "each ear, 10 terms": 0.02,
+          "average and gap, 6 terms": 0.043,
+          "average and gap, 4 terms": 0.017,
+          "zero scores": 0.028
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.01,
+          "15 dB, 5:1": 0.018,
+          "25 dB, equal ears": 0.007,
+          "15 dB, equal ears": 0.023,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.036,
+          "average and gap, 6 terms": 0.006,
+          "average and gap, 4 terms": 0.008,
+          "zero scores": 0.027
+        },
+        "mean_gain": {
+          "sex and age only": 0.00017595450019773547,
+          "15 dB, 5:1": -7.453766863587586e-05,
+          "25 dB, equal ears": -8.575569985391388e-05,
+          "15 dB, equal ears": -6.529614607495635e-05,
+          "25 dB, free ear weight": 0.00012567270499489296,
+          "each ear, 10 terms": -4.7002327143373685e-05,
+          "average and gap, 6 terms": 0.00016789829339816504,
+          "average and gap, 4 terms": 6.663437550047445e-05,
+          "zero scores": 4.305986348881286e-05
+        },
+        "main_test_passes": 0.662,
+        "main_test_failed_fits": 0,
+        "claim": 0.043,
+        "share_kept_is_shown": 0.024,
+        "typical_share_kept": 0.7847883711327738,
+        "typical_width_of_its_interval": 2.6620602609272117
+      },
+      "as in the pilot, more frustration": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.17,
+          "25 dB, equal ears": 0.001,
+          "15 dB, equal ears": 0.31,
+          "25 dB, free ear weight": 0.013,
+          "each ear, 10 terms": 0.596,
+          "average and gap, 6 terms": 0.58,
+          "average and gap, 4 terms": 0.353,
+          "zero scores": 0.702
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.987,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.105,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.043,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.00442214387707972,
+          "15 dB, 5:1": 0.0007144431793909913,
+          "25 dB, equal ears": -0.0002500974244124181,
+          "15 dB, equal ears": 0.0007350224890468169,
+          "25 dB, free ear weight": -2.538775297209126e-05,
+          "each ear, 10 terms": 0.0011421941958698945,
+          "average and gap, 6 terms": 0.001072166976701117,
+          "average and gap, 4 terms": 0.0008433924506519432,
+          "zero scores": 0.0009387960572888261
+        },
+        "main_test_passes": 0.982,
+        "main_test_failed_fits": 0,
+        "claim": 0.579,
+        "share_kept_is_shown": 1.0,
+        "typical_share_kept": 0.8044011160147009,
+        "typical_width_of_its_interval": 0.4048949861762175
+      },
+      "as in the pilot, less frustration": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.01,
+          "25 dB, equal ears": 0.001,
+          "15 dB, equal ears": 0.031,
+          "25 dB, free ear weight": 0.072,
+          "each ear, 10 terms": 0.051,
+          "average and gap, 6 terms": 0.076,
+          "average and gap, 4 terms": 0.028,
+          "zero scores": 0.248
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.928,
+          "15 dB, 5:1": 0.031,
+          "25 dB, equal ears": 0.084,
+          "15 dB, equal ears": 0.015,
+          "25 dB, free ear weight": 0.002,
+          "each ear, 10 terms": 0.008,
+          "average and gap, 6 terms": 0.001,
+          "average and gap, 4 terms": 0.005,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.0031602161446379257,
+          "15 dB, 5:1": -9.285293491923727e-05,
+          "25 dB, equal ears": -0.0002557076730571795,
+          "15 dB, equal ears": 6.432267905312833e-05,
+          "25 dB, free ear weight": 7.234900093241203e-05,
+          "each ear, 10 terms": 0.00018737981790725646,
+          "average and gap, 6 terms": 0.00031344636353285133,
+          "average and gap, 4 terms": 0.00010788380076003959,
+          "zero scores": 0.0004116940108543139
+        },
+        "main_test_passes": 0.966,
+        "main_test_failed_fits": 0,
+        "claim": 0.076,
+        "share_kept_is_shown": 0.971,
+        "typical_share_kept": 0.9054001292404622,
+        "typical_width_of_its_interval": 0.5984227737988385
+      },
+      "gradual from 10 dB, 5:1": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.198,
+          "25 dB, equal ears": 0.002,
+          "15 dB, equal ears": 0.393,
+          "25 dB, free ear weight": 0.044,
+          "each ear, 10 terms": 0.84,
+          "average and gap, 6 terms": 0.704,
+          "average and gap, 4 terms": 0.342,
+          "zero scores": 0.899
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.951,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.068,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.004,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.003495206571712633,
+          "15 dB, 5:1": 0.0007491621981240566,
+          "25 dB, equal ears": -0.00021756458457068502,
+          "15 dB, equal ears": 0.0008246588190795233,
+          "25 dB, free ear weight": 4.964858503007663e-05,
+          "each ear, 10 terms": 0.0014370176510402023,
+          "average and gap, 6 terms": 0.0011594988069071972,
+          "average and gap, 4 terms": 0.0008265739152586338,
+          "zero scores": 0.0011049135254016709
+        },
+        "main_test_passes": 0.997,
+        "main_test_failed_fits": 0,
+        "claim": 0.704,
+        "share_kept_is_shown": 0.996,
+        "typical_share_kept": 0.7507851389779975,
+        "typical_width_of_its_interval": 0.4602826829246478
+      },
+      "gradual from 10 dB, equal ears": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.105,
+          "25 dB, equal ears": 0.016,
+          "15 dB, equal ears": 0.491,
+          "25 dB, free ear weight": 0.141,
+          "each ear, 10 terms": 0.723,
+          "average and gap, 6 terms": 0.654,
+          "average and gap, 4 terms": 0.387,
+          "zero scores": 0.845
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.967,
+          "15 dB, 5:1": 0.003,
+          "25 dB, equal ears": 0.011,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.003676666043926301,
+          "15 dB, 5:1": 0.000476983031977112,
+          "25 dB, equal ears": -4.9948427672344535e-06,
+          "15 dB, equal ears": 0.0009066438258394757,
+          "25 dB, free ear weight": 0.00011034899713601804,
+          "each ear, 10 terms": 0.0012314908017157535,
+          "average and gap, 6 terms": 0.0011007130357288508,
+          "average and gap, 4 terms": 0.0008511970369535982,
+          "zero scores": 0.0009877092267651113
+        },
+        "main_test_passes": 1.0,
+        "main_test_failed_fits": 0,
+        "claim": 0.654,
+        "share_kept_is_shown": 0.999,
+        "typical_share_kept": 0.767525813839492,
+        "typical_width_of_its_interval": 0.4321444761554228
       }
     },
     "2017-20": {
       "hearing has no effect": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.438,
-          "15 dB, 5:1": 0.187,
-          "25 dB, equal ears": 0.172,
-          "15 dB, equal ears": 0.25,
-          "each ear, 10 terms": 0.078,
-          "average and gap, 6 terms": 0.191,
-          "average and gap, 4 terms": 0.305
+        "gain_above_zero": {
+          "sex and age only": 1.0,
+          "15 dB, 5:1": 1.0,
+          "25 dB, equal ears": 1.0,
+          "15 dB, equal ears": 1.0,
+          "25 dB, free ear weight": 1.0,
+          "each ear, 10 terms": 1.0,
+          "average and gap, 6 terms": 1.0,
+          "average and gap, 4 terms": 1.0,
+          "zero scores": 0.0
         },
-        "mean_gain": {
-          "sex and age only": 0.0013209947493652663,
-          "15 dB, 5:1": 0.00034453555744306706,
-          "25 dB, equal ears": 0.0001149411693024637,
-          "15 dB, equal ears": 0.0004968044245926962,
-          "each ear, 10 terms": -0.00011290468534614494,
-          "average and gap, 6 terms": 0.000278551023465745,
-          "average and gap, 4 terms": 0.0006492203055986034
-        },
-        "main_test_passes": 0.076,
-        "main_test_and_chosen_gain": 0.018,
-        "best_formula": {
-          "25 dB, 5:1": 0.138,
-          "15 dB, 5:1": 0.303,
-          "25 dB, equal ears": 0.174,
-          "15 dB, equal ears": 0.385
-        }
-      },
-      "25 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
+        "gain_below_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.011,
-          "25 dB, equal ears": 0.095,
-          "15 dB, equal ears": 0.052,
-          "each ear, 10 terms": 0.026,
-          "average and gap, 6 terms": 0.101,
-          "average and gap, 4 terms": 0.047
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.195
         },
         "mean_gain": {
-          "sex and age only": -0.018870253123976326,
-          "15 dB, 5:1": -0.001204939101947399,
-          "25 dB, equal ears": -0.0001818559139202952,
-          "15 dB, equal ears": -0.0006334179223039931,
-          "each ear, 10 terms": -0.0006918652885178339,
-          "average and gap, 6 terms": -9.628819239920643e-05,
-          "average and gap, 4 terms": -0.0009780799135666216
+          "sex and age only": 0.04316731993786522,
+          "15 dB, 5:1": 0.011367651055413628,
+          "25 dB, equal ears": 0.00914655223195847,
+          "15 dB, equal ears": 0.011323280635930364,
+          "25 dB, free ear weight": 0.004267614883636742,
+          "each ear, 10 terms": 0.005514078892471095,
+          "average and gap, 6 terms": 0.012281809964521367,
+          "average and gap, 4 terms": 0.014493456540526138,
+          "zero scores": -0.0004501885930967692
         },
         "main_test_passes": 0.052,
-        "main_test_and_chosen_gain": 0.007,
-        "best_formula": {
-          "25 dB, 5:1": 0.512,
-          "15 dB, 5:1": 0.05,
-          "25 dB, equal ears": 0.35,
-          "15 dB, equal ears": 0.088
-        }
+        "main_test_failed_fits": 0,
+        "claim": 0.052,
+        "share_kept_is_shown": 0.0,
+        "typical_share_kept": null,
+        "typical_width_of_its_interval": null
       },
-      "15 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
+      "25 dB, 5:1": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.238,
-          "25 dB, equal ears": 0.2,
-          "15 dB, equal ears": 0.344,
-          "each ear, 10 terms": 0.159,
-          "average and gap, 6 terms": 0.387,
-          "average and gap, 4 terms": 0.475
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.003,
+          "15 dB, equal ears": 0.002,
+          "25 dB, free ear weight": 0.068,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.004,
+          "average and gap, 4 terms": 0.002,
+          "zero scores": 0.001
+        },
+        "gain_below_zero": {
+          "sex and age only": 1.0,
+          "15 dB, 5:1": 0.35,
+          "25 dB, equal ears": 0.101,
+          "15 dB, equal ears": 0.17,
+          "25 dB, free ear weight": 0.004,
+          "each ear, 10 terms": 0.123,
+          "average and gap, 6 terms": 0.072,
+          "average and gap, 4 terms": 0.172,
+          "zero scores": 0.165
         },
         "mean_gain": {
-          "sex and age only": -0.020693259791098484,
-          "15 dB, 5:1": 0.0008694988717861907,
-          "25 dB, equal ears": 0.0006830358269391332,
-          "15 dB, equal ears": 0.0016651676425404995,
-          "each ear, 10 terms": 0.00020187086393774216,
-          "average and gap, 6 terms": 0.0014055411150811006,
-          "average and gap, 4 terms": 0.001983335237911565
+          "sex and age only": -0.019709714759929484,
+          "15 dB, 5:1": -0.002395949346014202,
+          "25 dB, equal ears": -0.0007809873526408626,
+          "15 dB, equal ears": -0.0012896957045314696,
+          "25 dB, free ear weight": 0.00025171774214728177,
+          "each ear, 10 terms": -0.0008184725634515025,
+          "average and gap, 6 terms": -0.0005436216620192856,
+          "average and gap, 4 terms": -0.0015262341787139959,
+          "zero scores": -0.0004470151774543504
         },
-        "main_test_passes": 0.242,
-        "main_test_and_chosen_gain": 0.114,
-        "best_formula": {
-          "25 dB, 5:1": 0.081,
-          "15 dB, 5:1": 0.307,
-          "25 dB, equal ears": 0.164,
-          "15 dB, equal ears": 0.448
-        }
+        "main_test_passes": 0.044,
+        "main_test_failed_fits": 0,
+        "claim": 0.001,
+        "share_kept_is_shown": 1.0,
+        "typical_share_kept": 1.026259158062671,
+        "typical_width_of_its_interval": 0.2542131524265691
+      },
+      "25 dB, 5:1, and high tones": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.005,
+          "25 dB, equal ears": 0.052,
+          "15 dB, equal ears": 0.053,
+          "25 dB, free ear weight": 0.304,
+          "each ear, 10 terms": 0.071,
+          "average and gap, 6 terms": 0.177,
+          "average and gap, 4 terms": 0.052,
+          "zero scores": 0.022
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.96,
+          "15 dB, 5:1": 0.045,
+          "25 dB, equal ears": 0.015,
+          "15 dB, equal ears": 0.006,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.003,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.006,
+          "zero scores": 0.042
+        },
+        "mean_gain": {
+          "sex and age only": -0.015308520405694576,
+          "15 dB, 5:1": -0.0004825693245896314,
+          "25 dB, equal ears": 0.0002728882120394781,
+          "15 dB, equal ears": 0.0004665115923453867,
+          "25 dB, free ear weight": 0.0007610185752268895,
+          "each ear, 10 terms": 0.0005067247101765795,
+          "average and gap, 6 terms": 0.0012315463272757423,
+          "average and gap, 4 terms": 0.0004861168581030171,
+          "zero scores": -4.8929545137791027e-05
+        },
+        "main_test_passes": 0.164,
+        "main_test_failed_fits": 0,
+        "claim": 0.039,
+        "share_kept_is_shown": 0.999,
+        "typical_share_kept": 0.9284443646163621,
+        "typical_width_of_its_interval": 0.35369295781414434
       },
       "25 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.001,
-          "15 dB, 5:1": 0.077,
-          "25 dB, equal ears": 0.307,
-          "15 dB, equal ears": 0.254,
-          "each ear, 10 terms": 0.116,
-          "average and gap, 6 terms": 0.3,
-          "average and gap, 4 terms": 0.341
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.372,
+          "25 dB, equal ears": 0.952,
+          "15 dB, equal ears": 0.824,
+          "25 dB, free ear weight": 0.59,
+          "each ear, 10 terms": 0.05,
+          "average and gap, 6 terms": 0.887,
+          "average and gap, 4 terms": 0.825,
+          "zero scores": 0.0
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.687,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.009,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.152
         },
         "mean_gain": {
-          "sex and age only": -0.012192420113649,
-          "15 dB, 5:1": 8.841792370829685e-05,
-          "25 dB, equal ears": 0.0009044513336553283,
-          "15 dB, equal ears": 0.0008786460740049016,
-          "each ear, 10 terms": 0.0002937841199514955,
-          "average and gap, 6 terms": 0.0011957294639806536,
-          "average and gap, 4 terms": 0.0016410527307594905
+          "sex and age only": -0.00986461031542046,
+          "15 dB, 5:1": 0.002577515904552348,
+          "25 dB, equal ears": 0.003918624587072029,
+          "15 dB, equal ears": 0.003788993831202811,
+          "25 dB, free ear weight": 0.0011413699110525268,
+          "each ear, 10 terms": 0.0003264307120726425,
+          "average and gap, 6 terms": 0.003713642749183627,
+          "average and gap, 4 terms": 0.0042838632190039,
+          "zero scores": -0.0003911893775743695
         },
-        "main_test_passes": 0.056,
-        "main_test_and_chosen_gain": 0.023,
-        "best_formula": {
-          "25 dB, 5:1": 0.093,
-          "15 dB, 5:1": 0.135,
-          "25 dB, equal ears": 0.432,
-          "15 dB, equal ears": 0.34
-        }
+        "main_test_passes": 0.07,
+        "main_test_failed_fits": 0,
+        "claim": 0.068,
+        "share_kept_is_shown": 0.978,
+        "typical_share_kept": 0.7334573555278104,
+        "typical_width_of_its_interval": 0.6446657271683738
+      },
+      "15 dB, 5:1": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.98,
+          "25 dB, equal ears": 0.933,
+          "15 dB, equal ears": 0.982,
+          "25 dB, free ear weight": 0.468,
+          "each ear, 10 terms": 0.513,
+          "average and gap, 6 terms": 0.993,
+          "average and gap, 4 terms": 0.981,
+          "zero scores": 0.334
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.465,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.007543869599239134,
+          "15 dB, 5:1": 0.0063501242420302955,
+          "25 dB, equal ears": 0.0038494904627030427,
+          "15 dB, equal ears": 0.005495314721491649,
+          "25 dB, free ear weight": 0.0009968104309234238,
+          "each ear, 10 terms": 0.002053421477264842,
+          "average and gap, 6 terms": 0.005442163651547432,
+          "average and gap, 4 terms": 0.0059988287778965695,
+          "zero scores": 0.0008147645204575842
+        },
+        "main_test_passes": 0.68,
+        "main_test_failed_fits": 0,
+        "claim": 0.678,
+        "share_kept_is_shown": 0.972,
+        "typical_share_kept": 0.5945852256524263,
+        "typical_width_of_its_interval": 0.8701155443446581
       },
       "15 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.292,
-          "25 dB, equal ears": 0.538,
-          "15 dB, equal ears": 0.587,
-          "each ear, 10 terms": 0.457,
-          "average and gap, 6 terms": 0.576,
-          "average and gap, 4 terms": 0.644
+          "15 dB, 5:1": 0.803,
+          "25 dB, equal ears": 0.947,
+          "15 dB, equal ears": 0.974,
+          "25 dB, free ear weight": 0.6,
+          "each ear, 10 terms": 0.357,
+          "average and gap, 6 terms": 0.984,
+          "average and gap, 4 terms": 0.952,
+          "zero scores": 0.123
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.565,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.001
         },
         "mean_gain": {
-          "sex and age only": -0.01566416850947596,
-          "15 dB, 5:1": 0.0012397717923258958,
-          "25 dB, equal ears": 0.0022540717034816656,
-          "15 dB, equal ears": 0.0025590103113079634,
-          "each ear, 10 terms": 0.001871748129568908,
-          "average and gap, 6 terms": 0.0028055243325097877,
-          "average and gap, 4 terms": 0.003338992340283414
+          "sex and age only": -0.008684096299293639,
+          "15 dB, 5:1": 0.00430672673907638,
+          "25 dB, equal ears": 0.003958073277493625,
+          "15 dB, equal ears": 0.005106893983131574,
+          "25 dB, free ear weight": 0.0011838908946097263,
+          "each ear, 10 terms": 0.0016131309739644472,
+          "average and gap, 6 terms": 0.004899893234640223,
+          "average and gap, 4 terms": 0.0053898362834501525,
+          "zero scores": 0.00042425437894052815
         },
-        "main_test_passes": 0.244,
-        "main_test_and_chosen_gain": 0.153,
-        "best_formula": {
-          "25 dB, 5:1": 0.01,
-          "15 dB, 5:1": 0.087,
-          "25 dB, equal ears": 0.37,
-          "15 dB, equal ears": 0.533
-        }
+        "main_test_passes": 0.461,
+        "main_test_failed_fits": 0,
+        "claim": 0.457,
+        "share_kept_is_shown": 0.978,
+        "typical_share_kept": 0.6504272130510832,
+        "typical_width_of_its_interval": 0.7322526108197485
+      },
+      "as in the pilot": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.065,
+          "25 dB, equal ears": 0.054,
+          "15 dB, equal ears": 0.144,
+          "25 dB, free ear weight": 0.356,
+          "each ear, 10 terms": 0.287,
+          "average and gap, 6 terms": 0.432,
+          "average and gap, 4 terms": 0.148,
+          "zero scores": 0.112
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.948,
+          "15 dB, 5:1": 0.012,
+          "25 dB, equal ears": 0.011,
+          "15 dB, equal ears": 0.003,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.003,
+          "zero scores": 0.004
+        },
+        "mean_gain": {
+          "sex and age only": -0.014386086078256363,
+          "15 dB, 5:1": 0.000762711103613326,
+          "25 dB, equal ears": 0.0004335534720924292,
+          "15 dB, equal ears": 0.0012367609879564143,
+          "25 dB, free ear weight": 0.0008354748263522042,
+          "each ear, 10 terms": 0.0014224323984627666,
+          "average and gap, 6 terms": 0.002175708888628285,
+          "average and gap, 4 terms": 0.0014111119557795738,
+          "zero scores": 0.00041361840220614576
+        },
+        "main_test_passes": 0.476,
+        "main_test_failed_fits": 0,
+        "claim": 0.259,
+        "share_kept_is_shown": 1.0,
+        "typical_share_kept": 0.8659578178107816,
+        "typical_width_of_its_interval": 0.3971586326475951
+      },
+      "as in the pilot, half the effect": {
+        "gain_above_zero": {
+          "sex and age only": 1.0,
+          "15 dB, 5:1": 1.0,
+          "25 dB, equal ears": 1.0,
+          "15 dB, equal ears": 1.0,
+          "25 dB, free ear weight": 1.0,
+          "each ear, 10 terms": 0.996,
+          "average and gap, 6 terms": 1.0,
+          "average and gap, 4 terms": 1.0,
+          "zero scores": 0.005
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.071
+        },
+        "mean_gain": {
+          "sex and age only": 0.02076953447991655,
+          "15 dB, 5:1": 0.007567013006372427,
+          "25 dB, equal ears": 0.006012811405557352,
+          "15 dB, equal ears": 0.007739343107959666,
+          "25 dB, free ear weight": 0.003039692735858669,
+          "each ear, 10 terms": 0.004038721732869431,
+          "average and gap, 6 terms": 0.008674421705789019,
+          "average and gap, 4 terms": 0.009813012407278644,
+          "zero scores": -0.00020471850829742878
+        },
+        "main_test_passes": 0.161,
+        "main_test_failed_fits": 0,
+        "claim": 0.161,
+        "share_kept_is_shown": 0.0,
+        "typical_share_kept": null,
+        "typical_width_of_its_interval": null
+      },
+      "as in the pilot, more frustration": {
+        "gain_above_zero": {
+          "sex and age only": 0.0,
+          "15 dB, 5:1": 0.009,
+          "25 dB, equal ears": 0.002,
+          "15 dB, equal ears": 0.009,
+          "25 dB, free ear weight": 0.01,
+          "each ear, 10 terms": 0.056,
+          "average and gap, 6 terms": 0.053,
+          "average and gap, 4 terms": 0.005,
+          "zero scores": 0.572
+        },
+        "gain_below_zero": {
+          "sex and age only": 1.0,
+          "15 dB, 5:1": 0.094,
+          "25 dB, equal ears": 0.19,
+          "15 dB, equal ears": 0.062,
+          "25 dB, free ear weight": 0.058,
+          "each ear, 10 terms": 0.004,
+          "average and gap, 6 terms": 0.013,
+          "average and gap, 4 terms": 0.092,
+          "zero scores": 0.0
+        },
+        "mean_gain": {
+          "sex and age only": -0.025510481023953844,
+          "15 dB, 5:1": -0.000884041887038117,
+          "25 dB, equal ears": -0.0011869701133732668,
+          "15 dB, equal ears": -0.0005223972704330883,
+          "25 dB, free ear weight": -0.00022676444771897245,
+          "each ear, 10 terms": 0.0004726554876735948,
+          "average and gap, 6 terms": 0.00031096863055244815,
+          "average and gap, 4 terms": -0.0009322940444731997,
+          "zero scores": 0.0011444312900868025
+        },
+        "main_test_passes": 0.489,
+        "main_test_failed_fits": 0,
+        "claim": 0.04,
+        "share_kept_is_shown": 1.0,
+        "typical_share_kept": 0.9893854681471048,
+        "typical_width_of_its_interval": 0.1961606868833073
+      },
+      "as in the pilot, less frustration": {
+        "gain_above_zero": {
+          "sex and age only": 0.002,
+          "15 dB, 5:1": 0.396,
+          "25 dB, equal ears": 0.466,
+          "15 dB, equal ears": 0.647,
+          "25 dB, free ear weight": 0.948,
+          "each ear, 10 terms": 0.684,
+          "average and gap, 6 terms": 0.951,
+          "average and gap, 4 terms": 0.739,
+          "zero scores": 0.004
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.088,
+          "15 dB, 5:1": 0.0,
+          "25 dB, equal ears": 0.0,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.0,
+          "zero scores": 0.078
+        },
+        "mean_gain": {
+          "sex and age only": -0.002592975144893953,
+          "15 dB, 5:1": 0.002565509864214808,
+          "25 dB, equal ears": 0.0020955463572424476,
+          "15 dB, equal ears": 0.0031051023739946913,
+          "25 dB, free ear weight": 0.0018773779561218843,
+          "each ear, 10 terms": 0.0023086764886700983,
+          "average and gap, 6 terms": 0.004090410008690783,
+          "average and gap, 4 terms": 0.0038647291836092154,
+          "zero scores": -0.00021940173892678405
+        },
+        "main_test_passes": 0.409,
+        "main_test_failed_fits": 0,
+        "claim": 0.396,
+        "share_kept_is_shown": 0.539,
+        "typical_share_kept": 0.5563926546044892,
+        "typical_width_of_its_interval": 2.0771467699926136
       },
       "gradual from 10 dB, 5:1": {
-        "share_of_runs_with_a_gain": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.179,
-          "25 dB, equal ears": 0.278,
-          "15 dB, equal ears": 0.22,
-          "each ear, 10 terms": 0.532,
-          "average and gap, 6 terms": 0.551,
-          "average and gap, 4 terms": 0.214
+          "15 dB, 5:1": 0.088,
+          "25 dB, equal ears": 0.019,
+          "15 dB, equal ears": 0.139,
+          "25 dB, free ear weight": 0.221,
+          "each ear, 10 terms": 0.756,
+          "average and gap, 6 terms": 0.43,
+          "average and gap, 4 terms": 0.105,
+          "zero scores": 0.368
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.974,
+          "15 dB, 5:1": 0.003,
+          "25 dB, equal ears": 0.03,
+          "15 dB, equal ears": 0.002,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.002,
+          "zero scores": 0.001
         },
         "mean_gain": {
-          "sex and age only": -0.014595880430389759,
-          "15 dB, 5:1": 0.0010394009815125318,
-          "25 dB, equal ears": 0.0010841580632519631,
-          "15 dB, equal ears": 0.001327216227308881,
-          "each ear, 10 terms": 0.00215267966312597,
-          "average and gap, 6 terms": 0.0024204442874713647,
-          "average and gap, 4 terms": 0.0012088180129318764
+          "sex and age only": -0.015343933645232156,
+          "15 dB, 5:1": 0.0009615805980976711,
+          "25 dB, equal ears": -0.00010893810721953785,
+          "15 dB, equal ears": 0.0011392140586042336,
+          "25 dB, free ear weight": 0.0006103402645659961,
+          "each ear, 10 terms": 0.0026401227552988005,
+          "average and gap, 6 terms": 0.0021500722502126577,
+          "average and gap, 4 terms": 0.0009892062977227025,
+          "zero scores": 0.0008363709618284586
         },
-        "main_test_passes": 0.668,
-        "main_test_and_chosen_gain": 0.405,
-        "best_formula": {
-          "25 dB, 5:1": 0.168,
-          "15 dB, 5:1": 0.225,
-          "25 dB, equal ears": 0.293,
-          "15 dB, equal ears": 0.314
-        }
-      },
-      "the same at 70% strength": {
-        "share_of_runs_with_a_gain": {
-          "sex and age only": 0.007,
-          "15 dB, 5:1": 0.257,
-          "25 dB, equal ears": 0.296,
-          "15 dB, equal ears": 0.331,
-          "each ear, 10 terms": 0.339,
-          "average and gap, 6 terms": 0.45,
-          "average and gap, 4 terms": 0.306
-        },
-        "mean_gain": {
-          "sex and age only": -0.005011217624335803,
-          "15 dB, 5:1": 0.0010629708905701858,
-          "25 dB, equal ears": 0.0008496230781322885,
-          "15 dB, equal ears": 0.0013774600193282734,
-          "each ear, 10 terms": 0.0010660764018775267,
-          "average and gap, 6 terms": 0.0015420219719812468,
-          "average and gap, 4 terms": 0.0014023795455289085
-        },
-        "main_test_passes": 0.417,
-        "main_test_and_chosen_gain": 0.217,
-        "best_formula": {
-          "25 dB, 5:1": 0.119,
-          "15 dB, 5:1": 0.278,
-          "25 dB, equal ears": 0.204,
-          "15 dB, equal ears": 0.399
-        }
+        "main_test_passes": 0.665,
+        "main_test_failed_fits": 0,
+        "claim": 0.323,
+        "share_kept_is_shown": 0.998,
+        "typical_share_kept": 0.8771306858714392,
+        "typical_width_of_its_interval": 0.36363473619339404
       },
       "gradual from 10 dB, equal ears": {
-        "share_of_runs_with_a_gain": {
+        "gain_above_zero": {
           "sex and age only": 0.0,
-          "15 dB, 5:1": 0.268,
-          "25 dB, equal ears": 0.378,
-          "15 dB, equal ears": 0.404,
-          "each ear, 10 terms": 0.514,
-          "average and gap, 6 terms": 0.592,
-          "average and gap, 4 terms": 0.335
+          "15 dB, 5:1": 0.144,
+          "25 dB, equal ears": 0.18,
+          "15 dB, equal ears": 0.386,
+          "25 dB, free ear weight": 0.314,
+          "each ear, 10 terms": 0.65,
+          "average and gap, 6 terms": 0.713,
+          "average and gap, 4 terms": 0.306,
+          "zero scores": 0.253
+        },
+        "gain_below_zero": {
+          "sex and age only": 0.921,
+          "15 dB, 5:1": 0.001,
+          "25 dB, equal ears": 0.001,
+          "15 dB, equal ears": 0.0,
+          "25 dB, free ear weight": 0.0,
+          "each ear, 10 terms": 0.0,
+          "average and gap, 6 terms": 0.0,
+          "average and gap, 4 terms": 0.001,
+          "zero scores": 0.002
         },
         "mean_gain": {
-          "sex and age only": -0.013179767525656376,
-          "15 dB, 5:1": 0.0015224759834323225,
-          "25 dB, equal ears": 0.0012679394420857348,
-          "15 dB, equal ears": 0.0020407228641920565,
-          "each ear, 10 terms": 0.0020660332929023353,
-          "average and gap, 6 terms": 0.002648509900489988,
-          "average and gap, 4 terms": 0.002010664650259403
+          "sex and age only": -0.013531309079016075,
+          "15 dB, 5:1": 0.0012729155317016776,
+          "25 dB, equal ears": 0.0011308273015965785,
+          "15 dB, equal ears": 0.002185541477620271,
+          "25 dB, free ear weight": 0.0007619542034281914,
+          "each ear, 10 terms": 0.0023529372738404397,
+          "average and gap, 6 terms": 0.0029445754876906835,
+          "average and gap, 4 terms": 0.002172505873543717,
+          "zero scores": 0.000667611665948253
         },
-        "main_test_passes": 0.596,
-        "main_test_and_chosen_gain": 0.381,
-        "best_formula": {
-          "25 dB, 5:1": 0.051,
-          "15 dB, 5:1": 0.219,
-          "25 dB, equal ears": 0.233,
-          "15 dB, equal ears": 0.497
-        }
+        "main_test_passes": 0.562,
+        "main_test_failed_fits": 0,
+        "claim": 0.439,
+        "share_kept_is_shown": 0.999,
+        "typical_share_kept": 0.8207933541379171,
+        "typical_width_of_its_interval": 0.4289150786791197
+      }
+    }
+  },
+  "invented_pilots": {
+    "hearing has no effect": {
+      "odds_ratio_main": {
+        "typical": 1.0627876660352833,
+        "from": 0.869622289024182,
+        "to": 1.3015634274427106
+      },
+      "odds_ratio_adjusted": {
+        "typical": 0.981274196632073,
+        "from": 0.7537778834745019,
+        "to": 1.2556772175640072
+      },
+      "gain_of_the_score": {
+        "typical": -0.00013770514628156435,
+        "from": -0.0005692106015725798,
+        "to": 0.0003525272143691607
+      },
+      "challenger_gain": {
+        "typical": -3.512257957382484e-05,
+        "from": -0.000408851100438188,
+        "to": 0.00030727980898568187
+      }
+    },
+    "25 dB, 5:1": {
+      "odds_ratio_main": {
+        "typical": 1.0894579285070687,
+        "from": 0.8821884884108145,
+        "to": 1.368245840284543
+      },
+      "odds_ratio_adjusted": {
+        "typical": 0.9982164112296424,
+        "from": 0.7284989931019115,
+        "to": 1.3030117561044872
+      },
+      "gain_of_the_score": {
+        "typical": 0.004016094163107588,
+        "from": 0.002211421758461334,
+        "to": 0.005812843455153013
+      },
+      "challenger_gain": {
+        "typical": -0.0003319533591467226,
+        "from": -0.001073311848075116,
+        "to": 0.0003014188525120334
+      }
+    },
+    "25 dB, 5:1, and high tones": {
+      "odds_ratio_main": {
+        "typical": 1.3658561596026864,
+        "from": 1.1048515409590067,
+        "to": 1.6565734033598536
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.0158653607408379,
+        "from": 0.7768547278011348,
+        "to": 1.2676654145941675
+      },
+      "gain_of_the_score": {
+        "typical": 0.0038870702782464106,
+        "from": 0.002181797306099075,
+        "to": 0.005536022315623836
+      },
+      "challenger_gain": {
+        "typical": 0.00014772665247860217,
+        "from": -0.0006080907176773387,
+        "to": 0.0009234159307518593
+      }
+    },
+    "25 dB, equal ears": {
+      "odds_ratio_main": {
+        "typical": 1.0937304185903138,
+        "from": 0.917740056061768,
+        "to": 1.3567238491308162
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.0120850014135059,
+        "from": 0.7989346052230102,
+        "to": 1.3281145697868604
+      },
+      "gain_of_the_score": {
+        "typical": 0.004098816533926998,
+        "from": 0.0023883393725892405,
+        "to": 0.006280685260744423
+      },
+      "challenger_gain": {
+        "typical": 2.7932627890457502e-05,
+        "from": -0.0007294460606181791,
+        "to": 0.000769096869503096
+      }
+    },
+    "15 dB, 5:1": {
+      "odds_ratio_main": {
+        "typical": 1.510319783554186,
+        "from": 1.27138386397317,
+        "to": 1.7691741992727863
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.4272658068919497,
+        "from": 1.1543746523881924,
+        "to": 1.7983559890815568
+      },
+      "gain_of_the_score": {
+        "typical": 0.003372957993634101,
+        "from": 0.001981992872233065,
+        "to": 0.004846500047777357
+      },
+      "challenger_gain": {
+        "typical": 0.0009044198811601856,
+        "from": 0.00021299166844497601,
+        "to": 0.0017461589472751574
+      }
+    },
+    "15 dB, equal ears": {
+      "odds_ratio_main": {
+        "typical": 1.5169859474769878,
+        "from": 1.22354905445316,
+        "to": 1.8569022890503804
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.416647125241799,
+        "from": 1.0976323787222189,
+        "to": 1.8543850114855842
+      },
+      "gain_of_the_score": {
+        "typical": 0.003838250988540057,
+        "from": 0.002300407864731654,
+        "to": 0.0055870276311865315
+      },
+      "challenger_gain": {
+        "typical": 0.000719858852563474,
+        "from": -0.0001974674688156229,
+        "to": 0.00170869796455895
+      }
+    },
+    "as in the pilot": {
+      "odds_ratio_main": {
+        "typical": 1.5525740394548069,
+        "from": 1.3030537571074339,
+        "to": 1.8608534759659592
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.2521782180160712,
+        "from": 0.985051021598953,
+        "to": 1.6166203763311435
+      },
+      "gain_of_the_score": {
+        "typical": 0.004000339042362659,
+        "from": 0.0024915547994022063,
+        "to": 0.005677385133037749
+      },
+      "challenger_gain": {
+        "typical": 0.000618515342384711,
+        "from": -0.00024560403801994235,
+        "to": 0.0015871521492374226
+      }
+    },
+    "as in the pilot, half the effect": {
+      "odds_ratio_main": {
+        "typical": 1.292100511273253,
+        "from": 1.043430955699606,
+        "to": 1.5577021455988378
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.110692926809648,
+        "from": 0.8261279099360418,
+        "to": 1.416010171402503
+      },
+      "gain_of_the_score": {
+        "typical": 0.0009401452235755039,
+        "from": 0.00014119805608799816,
+        "to": 0.0019687100652438488
+      },
+      "challenger_gain": {
+        "typical": 0.0001600720090564931,
+        "from": -0.0004189935839698202,
+        "to": 0.000725738160880238
+      }
+    },
+    "gradual from 10 dB, 5:1": {
+      "odds_ratio_main": {
+        "typical": 1.7282716994772913,
+        "from": 1.3527906929664681,
+        "to": 2.0957501753197083
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.427461406292879,
+        "from": 1.1191148788344527,
+        "to": 1.8034358458474984
+      },
+      "gain_of_the_score": {
+        "typical": 0.0036327609772796345,
+        "from": 0.001957993123420674,
+        "to": 0.005448818138350055
+      },
+      "challenger_gain": {
+        "typical": 0.0010661192848935176,
+        "from": 4.040488214146697e-05,
+        "to": 0.0021346802968700046
+      }
+    },
+    "gradual from 10 dB, equal ears": {
+      "odds_ratio_main": {
+        "typical": 1.7113628879990483,
+        "from": 1.4205531941968046,
+        "to": 2.1414646462093616
+      },
+      "odds_ratio_adjusted": {
+        "typical": 1.4222028935767315,
+        "from": 1.1258317403549816,
+        "to": 1.9453903501974752
+      },
+      "gain_of_the_score": {
+        "typical": 0.003766471114093539,
+        "from": 0.002073851216515544,
+        "to": 0.005658527272665754
+      },
+      "challenger_gain": {
+        "typical": 0.0010509219032672843,
+        "from": 0.00015083234873078944,
+        "to": 0.002315749351455025
       }
     }
   },
   "pilot": {
-    "first_split": {
-      "sex and age only": {
-        "gain": -0.004330111678542927,
-        "error": 0.0011979990803481072,
-        "from_zero_scores": -0.0008891692469805156
+    "splits": 20,
+    "average": {
+      "all": {
+        "sex and age only": -0.004187477867755605,
+        "15 dB, 5:1": 0.00020949980066753814,
+        "25 dB, equal ears": -0.0001449153261991814,
+        "15 dB, equal ears": 0.0007227261503339993,
+        "25 dB, free ear weight": 8.572157822094514e-05,
+        "each ear, 10 terms": 0.000854914662931984,
+        "average and gap, 6 terms": 0.0004644473949674113,
+        "average and gap, 4 terms": 0.000633102701445165,
+        "no predictors": -0.006023476090476068
       },
-      "15 dB, 5:1": {
-        "gain": 0.00016430050110033224,
-        "error": 0.0003567391722925334,
-        "from_zero_scores": 0.0005796101178687037
+      "zero scores": {
+        "sex and age only": -0.0008930117857077752,
+        "15 dB, 5:1": 0.0005650269693154175,
+        "25 dB, equal ears": -5.82531271899896e-06,
+        "15 dB, equal ears": 0.000679532967352712,
+        "25 dB, free ear weight": 1.3051282627433195e-06,
+        "each ear, 10 terms": 0.00046398499649966953,
+        "average and gap, 6 terms": 0.0006216287641618112,
+        "average and gap, 4 terms": 0.0006260069023631903,
+        "no predictors": -0.0011238939386012696
       },
-      "25 dB, equal ears": {
-        "gain": -0.0001833701974598081,
-        "error": 0.00030016230983123394,
-        "from_zero_scores": -1.3237275338013357e-05
-      },
-      "15 dB, equal ears": {
-        "gain": 0.0007902129575127479,
-        "error": 0.00038275952431519395,
-        "from_zero_scores": 0.0007812363617525643
-      },
-      "each ear, 10 terms": {
-        "gain": 0.0008622113057109256,
-        "error": 0.0005235196325245802,
-        "from_zero_scores": 0.0005438106972216945
-      },
-      "average and gap, 6 terms": {
-        "gain": 0.0005581507266021359,
-        "error": 0.0003556981252377569,
-        "from_zero_scores": 0.0006721740261764214
-      },
-      "average and gap, 4 terms": {
-        "gain": 0.0005653539575324417,
-        "error": 0.00035015042333677316,
-        "from_zero_scores": 0.0006405883457841224
-      },
-      "loss_of_the_formula": 0.08293041509728877
+      "other scores": {
+        "sex and age only": -0.0032944660820478284,
+        "15 dB, 5:1": -0.0003555271686478794,
+        "25 dB, equal ears": -0.00013909001348018252,
+        "15 dB, equal ears": 4.319318298128767e-05,
+        "25 dB, free ear weight": 8.441644995820179e-05,
+        "each ear, 10 terms": 0.0003909296664323143,
+        "average and gap, 6 terms": -0.0001571813691944001,
+        "average and gap, 4 terms": 7.095799081974785e-06,
+        "no predictors": -0.004899582151874799
+      }
     },
-    "mean_gain_over_splits": {
-      "sex and age only": -0.004179919199534484,
-      "15 dB, 5:1": 0.00019528399197955794,
-      "25 dB, equal ears": -0.00017099725061162338,
-      "15 dB, equal ears": 0.0007607481592303149,
-      "each ear, 10 terms": 0.0008378604922979035,
-      "average and gap, 6 terms": 0.0004533295133622958,
-      "average and gap, 4 terms": 0.0006287845608028158
-    },
-    "range_over_splits": {
+    "range": {
       "sex and age only": [
-        -0.0044607088409337236,
-        -0.0038884475982885977
+        -0.004506421057090352,
+        -0.003916422608782781
       ],
       "15 dB, 5:1": [
-        -0.00014266935645541447,
-        0.00037414910805038326
+        -9.144040395980497e-05,
+        0.0005918359117920796
       ],
       "25 dB, equal ears": [
-        -0.0005182021354186539,
-        6.566150721175255e-05
+        -0.00032122668636051343,
+        6.0294298442585846e-05
       ],
       "15 dB, equal ears": [
-        0.00036501088235227217,
-        0.0010327641626585952
+        0.0004632940362261373,
+        0.0011539266192278003
+      ],
+      "25 dB, free ear weight": [
+        2.3850565801228986e-05,
+        0.00018258585716374236
       ],
       "each ear, 10 terms": [
-        0.0006064686331473801,
-        0.0010653011040332742
+        0.0005517232635945016,
+        0.0012272469372839906
       ],
       "average and gap, 6 terms": [
-        0.00013211144276022851,
-        0.0006754061269137233
+        2.8186783673623124e-05,
+        0.0007939397303778219
       ],
       "average and gap, 4 terms": [
-        0.00026770326352013117,
-        0.0008824181175241875
+        0.0002281067824816406,
+        0.0010229036200519583
+      ],
+      "no predictors": [
+        -0.006358899540518462,
+        -0.0056655823654141995
       ]
     },
-    "splits": 20
+    "average_share_kept": 0.9001601769725025,
+    "first_split": {
+      "gains": {
+        "all": {
+          "sex and age only": {
+            "gain": -0.004075213805978468,
+            "low": -0.00668395508561773,
+            "high": -0.0014664725263392065
+          },
+          "15 dB, 5:1": {
+            "gain": 0.0002214677097054987,
+            "low": -0.0005391114268786754,
+            "high": 0.0009820468462896728
+          },
+          "25 dB, equal ears": {
+            "gain": -4.014483132470353e-05,
+            "low": -0.0006476846900087152,
+            "high": 0.0005673950273593082
+          },
+          "15 dB, equal ears": {
+            "gain": 0.0008647555819342399,
+            "low": 3.9496616074401105e-06,
+            "high": 0.0017255615022610396
+          },
+          "25 dB, free ear weight": {
+            "gain": 0.00011268605265845995,
+            "low": -0.00012998110468008785,
+            "high": 0.0003553532099970077
+          },
+          "each ear, 10 terms": {
+            "gain": 0.000932949487274921,
+            "low": -0.00021888404877761652,
+            "high": 0.0020847830233274587
+          },
+          "average and gap, 6 terms": {
+            "gain": 0.0005575551603192453,
+            "low": -0.0002397543676406445,
+            "high": 0.0013548646882791352
+          },
+          "average and gap, 4 terms": {
+            "gain": 0.0007652542913973514,
+            "low": -8.979338734279663e-06,
+            "high": 0.0015394879215289824
+          },
+          "no predictors": {
+            "gain": -0.005890569396551219,
+            "low": -0.00889963259574468,
+            "high": -0.0028815061973577567
+          }
+        },
+        "zero scores": {
+          "sex and age only": {
+            "gain": -0.0008825383857763269,
+            "low": -0.0016695979306971392,
+            "high": -9.547884085551442e-05
+          },
+          "15 dB, 5:1": {
+            "gain": 0.0005091222456123228,
+            "low": -0.00014331575726752286,
+            "high": 0.0011615602484921685
+          },
+          "25 dB, equal ears": {
+            "gain": -1.3043512924560942e-05,
+            "low": -4.5661821115503406e-05,
+            "high": 1.9574795266381522e-05
+          },
+          "15 dB, equal ears": {
+            "gain": 0.000712697257334238,
+            "low": 0.00017269801164745968,
+            "high": 0.0012526965030210163
+          },
+          "25 dB, free ear weight": {
+            "gain": 1.272723040519007e-06,
+            "low": -6.884949254054449e-06,
+            "high": 9.430395335092463e-06
+          },
+          "each ear, 10 terms": {
+            "gain": 0.0004907020582203465,
+            "low": -0.00014646700824659823,
+            "high": 0.0011278711246872912
+          },
+          "average and gap, 6 terms": {
+            "gain": 0.0006226178434592661,
+            "low": -6.17996482200618e-06,
+            "high": 0.0012514156517405384
+          },
+          "average and gap, 4 terms": {
+            "gain": 0.0006233523688243066,
+            "low": 9.393117314728222e-05,
+            "high": 0.0011527735645013308
+          },
+          "no predictors": {
+            "gain": -0.001105625031999755,
+            "low": -0.0018056509177851502,
+            "high": -0.0004055991462143597
+          }
+        },
+        "other scores": {
+          "sex and age only": {
+            "gain": -0.003192675420202141,
+            "low": -0.005859432024522649,
+            "high": -0.0005259188158816333
+          },
+          "15 dB, 5:1": {
+            "gain": -0.00028765453590682384,
+            "low": -0.0009153294055727064,
+            "high": 0.0003400203337590587
+          },
+          "25 dB, equal ears": {
+            "gain": -2.710131840014263e-05,
+            "low": -0.000639253564227956,
+            "high": 0.0005850509274276708
+          },
+          "15 dB, equal ears": {
+            "gain": 0.00015205832460000234,
+            "low": -0.0003597314078141123,
+            "high": 0.0006638480570141169
+          },
+          "25 dB, free ear weight": {
+            "gain": 0.00011141332961794097,
+            "low": -0.0001299069186295006,
+            "high": 0.00035273357786538254
+          },
+          "each ear, 10 terms": {
+            "gain": 0.0004422474290545739,
+            "low": -0.0002006144821925332,
+            "high": 0.0010851093403016808
+          },
+          "average and gap, 6 terms": {
+            "gain": -6.506268314002089e-05,
+            "low": -0.0006275573698062694,
+            "high": 0.0004974320035262277
+          },
+          "average and gap, 4 terms": {
+            "gain": 0.00014190192257304495,
+            "low": -0.0005071271826676803,
+            "high": 0.0007909310278137701
+          },
+          "no predictors": {
+            "gain": -0.00478494436455146,
+            "low": -0.008077033820443606,
+            "high": -0.001492854908659314
+          }
+        }
+      },
+      "kept": [
+        0.8796496945184786,
+        0.6327189168170141,
+        1.0605476721978302
+      ],
+      "error_of_the_score": 0.08329084522841718
+    }
   }
 }

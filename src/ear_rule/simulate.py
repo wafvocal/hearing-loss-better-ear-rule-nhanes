@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 from ear_rule import ear_weight
-from ear_rule.hearing import impairment
+from ear_rule.hearing import LOW_FENCE, impairment
 from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.starting_level import high_tone_curves
 
@@ -29,8 +29,15 @@ def _start(level: float) -> Curve:
     ]
 
 
-def _score(better: Floats, worse: Floats, share: float) -> Floats:
-    return ((1 - share) * impairment(better) + share * impairment(worse)) / 10
+def _score(better: Floats, worse: Floats, share: float, start: float = LOW_FENCE) -> Floats:
+    return ((1 - share) * impairment(better, start) + share * impairment(worse, start)) / 10
+
+
+def _score_and_rise(better: Floats, worse: Floats, share: float) -> list[Floats]:
+    """Return the score curve and a straight rise from 10 to 25 dB, where the score is zero."""
+    rise = [np.clip(ear, 10.0, LOW_FENCE) - 10 for ear in (better, worse)]
+    line = ((1 - share) * rise[0] + share * rise[1]) / 10
+    return [*ear_weight.score_curve(better, worse, share), line]
 
 
 # How frustration may rise with hearing loss. Every shape keeps the ears at the chosen share.
@@ -42,7 +49,11 @@ SHAPES: dict[str, Curve] = {
     "plain dB": _start(-20.0),
     "starts at 15 dB": _start(15.0),
     "starts at 35 dB": _start(35.0),
+    "straight line from 15 dB": lambda b, w, s: [_score(b, w, s, 15.0)],
+    "score curve from 15 dB": lambda b, w, s: ear_weight.score_curve(b, w, s, 15.0),
+    "score curve and a rise from 10 dB": _score_and_rise,
 }
+EAR_WEIGHT_SHAPES = tuple(SHAPES)[:7]  # the shapes used to check the ear-weight test
 
 
 @dataclass(frozen=True)

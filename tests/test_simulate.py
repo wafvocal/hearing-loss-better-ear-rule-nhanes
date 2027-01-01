@@ -11,7 +11,7 @@ from test_ear_weight import answers, group
 @pytest.mark.parametrize("shape", list(s.SHAPES))
 def test_every_shape_gives_the_better_ear_five_times_the_effect(shape: str) -> None:
     """Near the rule share, a small change in the better ear counts five times as much."""
-    if shape in ("square root", "score curve"):
+    if shape == "square root" or shape.startswith("score curve"):
         pytest.skip("these curve the two-ear score, so the ratio holds for slopes only")
     low, high = np.array([40.0]), np.array([41.0])
     base = s.SHAPES[shape](low, low, 1 / 6)

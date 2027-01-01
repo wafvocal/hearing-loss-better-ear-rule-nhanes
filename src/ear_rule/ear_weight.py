@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from ear_rule.hearing import impairment
+from ear_rule.hearing import LOW_FENCE, impairment
 from ear_rule.ordinal import Design, Fit, Floats, fit_ordinal
 from ear_rule.surveys import OLDEST_AGE, Survey
 
@@ -22,9 +22,11 @@ SCORE_KNOTS = (2.5, 10.0, 30.0)  # AMA points at which the score curve changes s
 EAR_BANDS = ((10.0, 20.0), (20.0, 30.0), (30.0, 45.0), (45.0, 120.0))  # dB, shape check
 
 
-def score_curve(better: Floats, worse: Floats, share: float) -> list[Floats]:
+def score_curve(
+    better: Floats, worse: Floats, share: float, start: float = LOW_FENCE
+) -> list[Floats]:
     """Return the two-ear impairment score as a straight-segment curve, in units of 10 points."""
-    score = (1 - share) * impairment(better) + share * impairment(worse)
+    score = (1 - share) * impairment(better, start) + share * impairment(worse, start)
     return [score / 10, *(np.maximum(score - knot, 0) / 10 for knot in SCORE_KNOTS)]
 
 
