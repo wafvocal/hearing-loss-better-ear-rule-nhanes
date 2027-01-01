@@ -27,6 +27,8 @@ def group(seed: int, survey: Survey = YOUNGER, people: int = 6000) -> e.Group:
             "better": ears.min(axis=1),
             "worse": ears.max(axis=1),
             "included": rng.random(people) > 0.05,
+            "high_better": ears.min(axis=1) * 1.2,
+            "high_worse": ears.max(axis=1) * 1.2 + rng.uniform(0, 20, people),
             "device_or_unknown": rng.random(people) < 0.03,
             "tinnitus": (rng.random(people) < 0.15).astype(float),
         }
@@ -125,7 +127,14 @@ BASE = e.Findings(UP, UP, UP, FLAT, 0.5, FLAT)
         ({"without_devices": FLAT}, e.Conclusion.MORE_UNCONFIRMED),
         ({"everyone": DOWN, "with_tinnitus": DOWN}, e.Conclusion.WORSE_EAR_COUNTS_LESS),
         ({"everyone": DOWN, "with_tinnitus": FLAT}, e.Conclusion.INCONCLUSIVE),
-        ({"everyone": FLAT, "against_large_share": DOWN}, e.Conclusion.FITS_RULE),
+        (
+            {"everyone": FLAT, "against_large_share": DOWN},
+            e.Conclusion.LARGE_SHARE_RULED_OUT,
+        ),
+        (  # the adjusted test also rejects one sixth, so 5:1 is not supported
+            {"everyone": FLAT, "with_tinnitus": DOWN, "against_large_share": DOWN},
+            e.Conclusion.INCONCLUSIVE,
+        ),
         ({"everyone": FLAT}, e.Conclusion.INCONCLUSIVE),
         ({"everyone": FLAT, "score": DOWN}, e.Conclusion.INCONCLUSIVE),
     ],

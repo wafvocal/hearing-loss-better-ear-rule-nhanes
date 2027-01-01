@@ -52,6 +52,16 @@
       0.99
     ]
   },
+  "shares_allowed_adjusted_for_tinnitus": {
+    "score": [
+      0.16,
+      0.99
+    ],
+    "shape": [
+      0.06,
+      0.99
+    ]
+  },
   "t_leaving_one_person_out": [
     1.7894170469111856,
     2.6380985330005022

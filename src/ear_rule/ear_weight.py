@@ -171,7 +171,7 @@ class Conclusion(StrEnum):
     WORSE_EAR_COUNTS_MORE = "worse ear counts for more"
     MORE_UNCONFIRMED = "more, but tinnitus or device users could explain it"
     WORSE_EAR_COUNTS_LESS = "worse ear counts for less"
-    FITS_RULE = "consistent with 5:1"
+    LARGE_SHARE_RULED_OUT = "0.35 ruled out, 5:1 allowed"
     INCONCLUSIVE = "inconclusive"
 
 
@@ -204,20 +204,24 @@ def conclude(found: Findings) -> Conclusion:
         return Conclusion.MORE_UNCONFIRMED
     if found.everyone.below and found.with_tinnitus.below:
         return Conclusion.WORSE_EAR_COUNTS_LESS
-    if found.against_large_share.below:
-        return Conclusion.FITS_RULE
+    if found.against_large_share.below and not found.with_tinnitus.below:
+        return Conclusion.LARGE_SHARE_RULED_OUT
     return Conclusion.INCONCLUSIVE
 
 
 def shares_kept(
-    groups: Sequence[Group], levels: Sequence[Floats], grid: Floats, test: Test = "score"
+    groups: Sequence[Group],
+    levels: Sequence[Floats],
+    grid: Floats,
+    test: Test = "score",
+    extra: Sequence[str] = (),
 ) -> list[float]:
     """Return the worse-ear shares that the data allow at 95% confidence."""
     kept = []
     for share in grid:
         found = pool(
             [
-                g.estimate(y, test=test, share=float(share))
+                g.estimate(y, test=test, share=float(share), extra=extra)
                 for g, y in zip(groups, levels, strict=True)
             ]
         )

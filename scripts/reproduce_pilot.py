@@ -39,6 +39,7 @@ def main() -> None:
         "t_jackknife": {},
         "t_by_cutoff": {},
         "shares_allowed": {},
+        "shares_allowed_adjusted_for_tinnitus": {},
     }
     for test in ("score", "shape"):
         terms = ear_weight.model_terms(table, surveys.PILOT, test)
@@ -56,6 +57,8 @@ def main() -> None:
         ]
         kept = ear_weight.shares_kept([group], [level], GRID, test)
         result["shares_allowed"][test] = [min(kept), max(kept)]
+        kept = ear_weight.shares_kept([group], [level], GRID, test, ("tinnitus",))
+        result["shares_allowed_adjusted_for_tinnitus"][test] = [min(kept), max(kept)]
     terms = ear_weight.model_terms(table, surveys.PILOT)
     worst = np.argsort(np.where(include, -table["worse"].to_numpy(float), np.inf))
     leaving_one_out = []
