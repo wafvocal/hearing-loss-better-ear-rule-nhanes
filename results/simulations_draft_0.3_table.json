@@ -1,0 +1,382 @@
+{
+  "runs": 1000,
+  "first_seed": 2027,
+  "worlds": [
+    {
+      "shape": "straight line",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 201,
+        "inconclusive": 654,
+        "more, but tinnitus or device users could explain it": 17,
+        "surveys differ": 59,
+        "test: everyone": 26,
+        "test: score": 48,
+        "test: score below": 38,
+        "test: with_tinnitus": 22,
+        "test: without_devices": 24,
+        "worse ear counts for less": 61,
+        "worse ear counts for more": 8
+      }
+    },
+    {
+      "shape": "square root",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 120,
+        "inconclusive": 752,
+        "more, but tinnitus or device users could explain it": 31,
+        "surveys differ": 59,
+        "test: everyone": 52,
+        "test: score": 43,
+        "test: score below": 35,
+        "test: with_tinnitus": 52,
+        "test: without_devices": 49,
+        "worse ear counts for less": 21,
+        "worse ear counts for more": 17
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 31,
+        "inconclusive": 840,
+        "more, but tinnitus or device users could explain it": 21,
+        "surveys differ": 63,
+        "test: everyone": 32,
+        "test: score": 36,
+        "test: score below": 30,
+        "test: with_tinnitus": 32,
+        "test: without_devices": 30,
+        "worse ear counts for less": 36,
+        "worse ear counts for more": 9
+      }
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 123,
+        "inconclusive": 767,
+        "more, but tinnitus or device users could explain it": 16,
+        "surveys differ": 57,
+        "test: everyone": 30,
+        "test: score": 0,
+        "test: score below": 303,
+        "test: with_tinnitus": 32,
+        "test: without_devices": 32,
+        "worse ear counts for less": 23,
+        "worse ear counts for more": 14
+      }
+    },
+    {
+      "shape": "plain dB",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 192,
+        "inconclusive": 685,
+        "more, but tinnitus or device users could explain it": 24,
+        "surveys differ": 60,
+        "test: everyone": 51,
+        "test: score": 6,
+        "test: score below": 131,
+        "test: with_tinnitus": 48,
+        "test: without_devices": 64,
+        "worse ear counts for less": 15,
+        "worse ear counts for more": 24
+      }
+    },
+    {
+      "shape": "starts at 15 dB",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 263,
+        "inconclusive": 615,
+        "more, but tinnitus or device users could explain it": 17,
+        "surveys differ": 62,
+        "test: everyone": 24,
+        "test: score": 6,
+        "test: score below": 162,
+        "test: with_tinnitus": 22,
+        "test: without_devices": 27,
+        "worse ear counts for less": 39,
+        "worse ear counts for more": 4
+      }
+    },
+    {
+      "shape": "starts at 35 dB",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 149,
+        "inconclusive": 722,
+        "more, but tinnitus or device users could explain it": 16,
+        "surveys differ": 64,
+        "test: everyone": 32,
+        "test: score": 301,
+        "test: score below": 3,
+        "test: with_tinnitus": 33,
+        "test: without_devices": 28,
+        "worse ear counts for less": 37,
+        "worse ear counts for more": 12
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": true,
+      "counts": {
+        "consistent with 5:1": 41,
+        "inconclusive": 830,
+        "more, but tinnitus or device users could explain it": 22,
+        "surveys differ": 53,
+        "test: everyone": 38,
+        "test: score": 55,
+        "test: score below": 44,
+        "test: with_tinnitus": 39,
+        "test: without_devices": 36,
+        "worse ear counts for less": 39,
+        "worse ear counts for more": 15
+      }
+    },
+    {
+      "shape": "straight line",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 202,
+        "inconclusive": 664,
+        "more, but tinnitus or device users could explain it": 39,
+        "surveys differ": 61,
+        "test: everyone": 59,
+        "test: score": 32,
+        "test: score below": 31,
+        "test: with_tinnitus": 35,
+        "test: without_devices": 33,
+        "worse ear counts for less": 23,
+        "worse ear counts for more": 11
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 23,
+        "inconclusive": 832,
+        "more, but tinnitus or device users could explain it": 68,
+        "surveys differ": 57,
+        "test: everyone": 81,
+        "test: score": 38,
+        "test: score below": 25,
+        "test: with_tinnitus": 45,
+        "test: without_devices": 33,
+        "worse ear counts for less": 12,
+        "worse ear counts for more": 8
+      }
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 108,
+        "inconclusive": 763,
+        "more, but tinnitus or device users could explain it": 50,
+        "surveys differ": 57,
+        "test: everyone": 70,
+        "test: score": 3,
+        "test: score below": 225,
+        "test: with_tinnitus": 40,
+        "test: without_devices": 40,
+        "worse ear counts for less": 12,
+        "worse ear counts for more": 10
+      }
+    },
+    {
+      "shape": "straight line",
+      "share": 0.35,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 39,
+        "inconclusive": 660,
+        "more, but tinnitus or device users could explain it": 175,
+        "surveys differ": 63,
+        "test: everyone": 254,
+        "test: score": 590,
+        "test: score below": 0,
+        "test: with_tinnitus": 181,
+        "test: without_devices": 91,
+        "worse ear counts for less": 2,
+        "worse ear counts for more": 61
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.35,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 26,
+        "inconclusive": 726,
+        "more, but tinnitus or device users could explain it": 131,
+        "surveys differ": 69,
+        "test: everyone": 194,
+        "test: score": 271,
+        "test: score below": 1,
+        "test: with_tinnitus": 137,
+        "test: without_devices": 107,
+        "worse ear counts for less": 1,
+        "worse ear counts for more": 47
+      }
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.35,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 32,
+        "inconclusive": 663,
+        "more, but tinnitus or device users could explain it": 128,
+        "surveys differ": 96,
+        "test: everyone": 237,
+        "test: score": 24,
+        "test: score below": 42,
+        "test: with_tinnitus": 149,
+        "test: without_devices": 191,
+        "worse ear counts for less": 3,
+        "worse ear counts for more": 78
+      }
+    },
+    {
+      "shape": "straight line",
+      "share": 0.5,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 2,
+        "inconclusive": 476,
+        "more, but tinnitus or device users could explain it": 305,
+        "surveys differ": 63,
+        "test: everyone": 487,
+        "test: score": 919,
+        "test: score below": 0,
+        "test: with_tinnitus": 397,
+        "test: without_devices": 199,
+        "worse ear counts for less": 1,
+        "worse ear counts for more": 153
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.5,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 11,
+        "inconclusive": 624,
+        "more, but tinnitus or device users could explain it": 185,
+        "surveys differ": 63,
+        "test: everyone": 323,
+        "test: score": 435,
+        "test: score below": 1,
+        "test: with_tinnitus": 231,
+        "test: without_devices": 196,
+        "worse ear counts for less": 2,
+        "worse ear counts for more": 115
+      }
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.5,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 7,
+        "inconclusive": 483,
+        "more, but tinnitus or device users could explain it": 169,
+        "surveys differ": 108,
+        "test: everyone": 466,
+        "test: score": 136,
+        "test: score below": 4,
+        "test: with_tinnitus": 344,
+        "test: without_devices": 424,
+        "worse ear counts for less": 1,
+        "worse ear counts for more": 232
+      }
+    },
+    {
+      "shape": "straight line",
+      "share": 0.75,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 1,
+        "inconclusive": 250,
+        "more, but tinnitus or device users could explain it": 395,
+        "surveys differ": 60,
+        "test: everyone": 735,
+        "test: score": 997,
+        "test: score below": 0,
+        "test: with_tinnitus": 646,
+        "test: without_devices": 328,
+        "worse ear counts for more": 294
+      }
+    },
+    {
+      "shape": "score curve",
+      "share": 0.75,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "consistent with 5:1": 6,
+        "inconclusive": 499,
+        "more, but tinnitus or device users could explain it": 242,
+        "surveys differ": 53,
+        "test: everyone": 471,
+        "test: score": 668,
+        "test: score below": 1,
+        "test: with_tinnitus": 365,
+        "test: without_devices": 288,
+        "worse ear counts for more": 200
+      }
+    },
+    {
+      "shape": "ear curve",
+      "share": 0.75,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "counts": {
+        "inconclusive": 156,
+        "more, but tinnitus or device users could explain it": 164,
+        "surveys differ": 134,
+        "test: everyone": 821,
+        "test: score": 507,
+        "test: score below": 0,
+        "test: with_tinnitus": 714,
+        "test: without_devices": 779,
+        "worse ear counts for more": 546
+      }
+    }
+  ]
+}
