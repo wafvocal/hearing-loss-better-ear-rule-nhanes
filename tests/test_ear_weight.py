@@ -6,6 +6,7 @@ from itertools import product
 import numpy as np
 import pandas as pd
 import pytest
+from scipy import stats
 
 from ear_rule import ear_weight as e
 from ear_rule.hearing import ama_score, impairment
@@ -98,12 +99,15 @@ def test_pooling_weights_by_precision() -> None:
     pooled = e.pool([e.Estimate(1.0, 1.0, 15), e.Estimate(4.0, 0.5, 25)])
     assert pooled.value == pytest.approx((1 * 1 + 4 * 4) / 5)
     assert pooled.error == pytest.approx(5**-0.5)
-    assert pooled.freedom == 40
+    assert pooled.freedom == pytest.approx(25 / (1 / 15 + 16 / 25))  # Welch-Satterthwaite
 
 
 def test_difference_between_equal_surveys_is_nil() -> None:
     one = e.Estimate(1.0, 0.5, 15)
     assert e.difference_p(one, one) == pytest.approx(1.0)
+    a, b = np.random.default_rng(1).normal(0, [1, 3], (12, 2)).T
+    means = [e.Estimate(x.mean(), x.std(ddof=1) / 12**0.5, 11) for x in (a, b)]
+    assert e.difference_p(*means) == pytest.approx(stats.ttest_ind(a, b, equal_var=False).pvalue)
     assert e.difference_p(one, e.Estimate(5.0, 0.5, 25)) < 0.001
 
 

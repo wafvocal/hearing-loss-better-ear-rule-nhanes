@@ -67,7 +67,7 @@ class Estimate:
 
     value: float
     error: float
-    freedom: int
+    freedom: float
 
     @property
     def t(self) -> float:
@@ -100,20 +100,25 @@ def worse_ear_estimate(fit: Fit, design: Design) -> Estimate:
 
 
 def pool(estimates: Sequence[Estimate]) -> Estimate:
-    """Return the inverse-variance average, adding the degrees of freedom."""
+    """Return the inverse-variance average, with Welch-Satterthwaite degrees of freedom."""
     precision = np.array([1 / e.error**2 for e in estimates])
     values = np.array([e.value for e in estimates])
+    freedom = np.array([e.freedom for e in estimates])
     return Estimate(
         float(precision @ values / precision.sum()),
         float(precision.sum() ** -0.5),
-        sum(e.freedom for e in estimates),
+        float(precision.sum() ** 2 / (precision**2 / freedom).sum()),
     )
 
 
 def difference_p(first: Estimate, second: Estimate) -> float:
     """Return the two-sided p value for a difference between two surveys."""
-    t = (first.value - second.value) / np.hypot(first.error, second.error)
-    return float(2 * stats.t.sf(abs(t), first.freedom + second.freedom))
+    variances = first.error**2, second.error**2
+    freedom = sum(variances) ** 2 / (
+        variances[0] ** 2 / first.freedom + variances[1] ** 2 / second.freedom
+    )
+    t = (first.value - second.value) / sum(variances) ** 0.5
+    return float(2 * stats.t.sf(abs(t), freedom))
 
 
 @dataclass(frozen=True)
