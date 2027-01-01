@@ -19,19 +19,36 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Question on how well the score predicts frustration, with a pilot trial and simulations
 - Question on when surveys can tell one scoring formula from another
 - Build plan with work stages, acceptance checks and extensions
-- Page of earlier studies, with six added, including a 1998 proposal to change both the start and the ear weight
+- Page of earlier studies, with seven added, including a 1998 proposal to change both the start and the ear weight
+- Third review, which checks draft 0.5 for its statistics, hearing science, code and figures
+- Simulated setting that matches the pilot on both questions, with versions at half the effect and with more or less frustration overall
+- Check of how often random error in high-tone hearing weakens the adjusted version
+- Simulation of picking a formula on a later survey and by cross-validation, with the regret of each pick
+- Interval for the share of the challenger's improvement that the score keeps
+- Counts of people at each step in all three surveys, in one results file
+- Five more studies of difficulty below 25 dB, and one on repeat testing
 
 ### Changed
 
+- Ear weight is now reported as a range of allowed weights, and its test and decision table are gone
+- Prediction simulations now score the models trained on the real pilot, where they used to train on invented answers
+- Decision tables now refer to the whole interval, and each says which survey and version it means
+- Conclusions of the main test now speak of a link that remains after adjustment, where they used to name a cause
+- Code review and a full rehearsal now come before the plan is tagged
 - Main test now lets the AMA score follow a curve
-- Conclusions about the ear weight now rest on a test that allows any starting level
-- Main question is now whether frustration begins below 25 dB, and the ear weight is second
+- Ear weights are now estimated with a model that allows any starting level
+- Main question is now whether frustration begins below 25 dB, in place of the ear weight
 - Plan now asks what the score misses, in three questions, with the zero-score test still the main one
 - Combined surveys now use Welch-Satterthwaite degrees of freedom
 - Ruling out a worse-ear share of 0.35 is now reported as that alone, where it used to read as support for 5:1
 
 ### Fixed
 
+- Claim that prediction favors equal ears under a true 5:1 rule, which came from high-tone hearing in the simulated setting
+- Chance of a prediction claim, given as 43% and now 29%
+- Effect described as half the pilot's, which was 72% of it
+- Prediction check, which counted a missing answer as "never" and skipped a stratum with one sampling unit; no quoted figure was affected
+- Descriptions of two earlier studies, and the stated purpose of the 1979 formula
 - Pilot intervals, which were too narrow
 - Data loader, which a renamed file could have bypassed
 - Two rows of the decision table that could give a confident wrong conclusion

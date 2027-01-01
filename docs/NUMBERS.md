@@ -21,15 +21,21 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Main error rate | 2.5%, one-sided | Convention | Equals a two-sided 5% test | `ear_weight.ALPHA` |
 | Error rate for survey differences | 5%, two-sided | Convention | | `ear_weight.DIFFERENCE_ALPHA` |
 | Degrees of freedom | 17, 15 and 25 | Data | Sampling units minus strata in 2011-12, 2015-16 and 2017-2020; Welch-Satterthwaite when surveys are combined | `ordinal.Design` |
-| Bends in the challenger model | 10, 20, 30 and 45 dB | Chosen | The same bands as the ear-weight test | `check_prediction_design.BANDS` |
+| Bends in the challenger model | 10, 20, 30 and 45 dB | Chosen | The same bands as the flexible ear-weight model | `check_prediction_design.BANDS` |
 | Groups for cross-validation | 5, of whole sampling units | Convention | Keeps people from one sampling unit on one side of each split | `check_prediction_design.FOLDS` |
 | Formulas compared | 25 or 15 dB start, with a worse-ear share of 1/6 or 1/2 | Chosen | The rule, the start proposed in 1998 and 2013, and equal ears | `check_prediction_design.FORMULAS` |
+| Formulas compared on the pilot | Starts of 10, 15, 20, 25 and 30 dB with worse-ear shares of 0.10, 1/6, 0.20, 0.25, 0.35 and 0.50 | Chosen | Covers the published proposals and values on either side | Built in stage 4 |
+| Ways to form the groups | 20, with stored seeds | Chosen | Shows how much the pilot gains depend on the grouping | `check_prediction_design.pilot_trial` |
+| Setting that matches the pilot | The score's own curve and a straight rise from 10 to 25 dB, with ears at 5:1, tinnitus and high tones | Chosen | Invented pilots from this setting resemble the real one on both questions | `check_prediction_design.AS_IN_PILOT` |
+| Half the effect | Every hearing effect of that setting multiplied by 0.5 | Chosen | The pilot suggested the question, so its effect may be too large | `simulate.World.strength` |
+| Shift in overall frustration | 0.4 log odds up or down | Assumed | Checks whether a change between surveys alters the prediction test | `check_prediction_design.WORLDS` |
+| Random error in high tones | 5 dB in each ear's average | Assumed | Checks how far measurement error weakens the adjusted version | `run_starting_level.HIGH_TONE_ERROR` |
 | Spread between sampling units | 0.2 log odds | Assumed | Used only for invented answers | `simulate.UNIT_SPREAD` |
-| First simulation seeds | 2027, 60000 and 80000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
+| First simulation seeds | 2027, 60000, 80000 and 90000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
 
 ## Figures
 
-Every figure quoted in the plan and reviews comes from one of these files. Each can be rebuilt with the command shown.
+Every figure quoted in the plan comes from one of these files, and each can be rebuilt with the command shown. A few figures in the reviews describe checks that were run once, and those say so.
 
 | File | Holds | Command |
 |---|---|---|
@@ -39,5 +45,8 @@ Every figure quoted in the plan and reviews comes from one of these files. Each 
 | `results/simulations_draft_0.3_table.json` | The same for the decision table in draft 0.3 | Code as of commit `c6100e5`, with 1,000 runs |
 | `results/starting_level.json` | Pilot and simulation results of the main test | `uv run python scripts/run_starting_level.py 1000` |
 | `results/starting_level_first_check.json` | First check of a start below 25 dB, quoted in the second review | Code as of commit `c6100e5`, with 400 runs |
-| `results/prediction_design.json` | Pilot trial and simulations of the prediction question and of telling formulas apart | `uv run python scripts/check_prediction_design.py 1000` |
+| `results/prediction_design.json` | Pilot trial, simulations of the prediction question, and invented pilots beside the real one | `uv run python scripts/check_prediction_design.py 1000` |
+| `results/formula_recovery.json` | How often picking the best predictor finds the true formula, and the regret | `uv run python scripts/check_formula_recovery.py 1000` |
+| `results/sample_counts.json` | Counts of people at each step in all three surveys, and weighted pilot shares | `uv run python scripts/count_sample.py` |
+| `results/prediction_design_draft_0.5.json` | The simulations quoted in draft 0.5, kept as evidence for the change | Code as of commit `8160dc3`, with 1,000 runs |
 | `docs/data_files.json` | Checksums and sources of the nine survey files | `uv run python scripts/download_data.py` |
