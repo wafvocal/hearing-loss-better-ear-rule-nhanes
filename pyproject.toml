@@ -23,7 +23,9 @@ dev = [
     "pre-commit>=3.7",
     "pytest>=8.2",
     "pytest-cov>=5.0",
+    "pytest-xdist>=3.9.0",
     "ruff>=0.6",
+    "scipy-stubs>=1.17.1.5",
     "statsmodels>=0.15.0",
 ]
 
@@ -46,9 +48,14 @@ strict = true
 packages = ["ear_rule"]
 mypy_path = "src"
 
+[[tool.mypy.overrides]]
+module = "pyreadstat.*"
+ignore_missing_imports = true
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-addopts = "-ra --strict-markers --cov=ear_rule --cov-branch --cov-report=term-missing"
+pythonpath = ["tests"]
+addopts = "-ra -n 4 --strict-markers --cov=ear_rule --cov-branch --cov-report=term-missing"
 
 [tool.coverage.report]
 fail_under = 90
