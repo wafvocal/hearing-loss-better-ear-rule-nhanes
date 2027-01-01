@@ -1,16 +1,16 @@
 # Analysis plan: what does the AMA hearing score miss about frustration?
 
-Draft 0.5, 2 January 2027, with one main question, two supporting questions, and awaiting approval.
+Draft 0.6, 2 January 2027, with one main question, two supporting questions, and awaiting approval.
 
 ## Why it matters
 
-The American Medical Association (AMA) formula gives a hearing impairment of zero to anyone whose ears both average 25 dB or better. In the 2011-12 National Health and Nutrition Examination Survey (NHANES), 87% of adults aged 20 to 69 belonged to this group. So did 75% of the adults who were ever frustrated in conversation because of their hearing. If frustration already rises with hearing loss inside this group, the formula misses part of what people report.
+The American Medical Association (AMA) formula gives a hearing impairment of zero to anyone whose ears both average 25 dB or better. In the 2011-12 National Health and Nutrition Examination Survey (NHANES), 87% of adults aged 20 to 69 belonged to this group. The score does separate people: 58% of adults with a score above zero are ever frustrated in conversation because of their hearing, compared with 25% of those at zero. Even so, the group at zero is large enough to hold 75% of all frustrated adults. If frustration also rises with hearing loss inside this group, the formula misses part of what people report.
 
 US federal workers' compensation uses this formula for hearing loss in both ears. The [claims manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB and multiplies by 1.5 to get a percentage. It then multiplies the better ear's percentage by five, adds the worse ear's, and divides by six. When an award for one ear alone would be larger, [that award is paid](https://www.dol.gov/sites/dolgov/files/ecab/decisions/2019/Dec/18-0752.pdf).
 
-Other systems have moved the limit for normal hearing. An expert group [proposed lowering it from 25 to 20 dB](https://doi.org/10.2471/BLT.19.230367) for the World Health Organization (WHO) grades, and noted that people between 15 and 20 dB may have problems.
+Other systems have moved the limit for normal hearing. An expert group [proposed lowering it from 25 to 20 dB](https://doi.org/10.2471/BLT.19.230367) for the World Health Organization (WHO) grades.
 
-The formula was written to rate impairment, and this project compares it with frustration, which is closer to handicap. A [1981 report](https://www.asha.org/policy/RP1981-00022/) from the American Speech-Language-Hearing Association separates the two. A mismatch here would show that the score describes frustration poorly. It would leave open whether the score serves its stated purpose.
+The 1979 formula behind this score was [published to estimate hearing handicap](https://pubmed.ncbi.nlm.nih.gov/430800/), meaning trouble understanding everyday speech, and the AMA guide uses it to rate impairment. Frustration is a reaction to hearing trouble and covers only part of handicap. A mismatch here would show that the score describes frustration poorly, and would leave open how well it describes speech understanding.
 
 ## Research questions
 
@@ -19,12 +19,12 @@ The project asks what a widely used hearing score leaves out when it is compared
 | Question | Method | What an answer can show |
 |---|---|---|
 | 1. Do adults with worse hearing report more frustration even when the score is zero for both ears? | Survey-weighted ordinal regression with a conclusion fixed in advance | Whether the score misses frustration below its 25 dB starting level |
-| 2. How much better can frustration be predicted from both ears' hearing levels than from the score, and for which people? | A model trained on 2011-12 and scored once on 2015-16 | How much useful information the score discards, for the models compared |
-| 3. Can surveys like these tell one scoring formula from another, including the 5:1 ear weight? | Simulations with a known answer, and a test of the ear weight | When good prediction does and does not reveal the right formula |
+| 2. How much better does a model that keeps both ears' hearing levels predict frustration than the score does, and for which people? | Models trained on 2011-12 and scored once on 2015-16 | How much better one fixed model predicts this frustration answer from the score's own four tones |
+| 3. Can surveys like these tell one scoring formula from another? | Simulations with a known answer, and 30 formulas compared on the pilot | When good prediction does and does not reveal the right formula |
 
-The first question carries the main conclusion, and the second is tested only if the first one passes. This order limits false claims about prediction, which appeared in at most 1% of simulated runs when the score was right or hearing had no effect. The third describes the limits of the data, and its ear-weight conclusion supports the other two.
+The first question carries the main conclusion, and a claim on the second is allowed only if the first one passes. The third describes the limits of the data. The ear weight that gave the repository its name is reported as the range of weights the data allow.
 
-The questions changed twice on 2 January 2027, after the pilot and before any confirmation answer was opened. The start of frustration replaced the ear weight as the main question, because simulations showed that the ear-weight test detects a heavier worse ear in only 4% to 55% of runs. The prediction question was then added after a first trial on the pilot, whose results are shown below. Only the confirmation surveys can therefore test questions 1 and 2.
+The questions changed three times on 2 January 2027, after the pilot and before any confirmation answer was opened. The start of frustration replaced the ear weight as the main question, because simulations showed that the ear-weight test detects a heavier worse ear in only 4% to 55% of runs. The prediction question was added after a first trial on the pilot, whose results are shown below. The ear-weight test then became a description, after a [third review](reviews/2027-01-02-third-review.md). Only the confirmation surveys can therefore test questions 1 and 2.
 
 ## What earlier studies found
 
@@ -32,12 +32,12 @@ General hearing difficulty below 25 dB is already established, and so are most p
 
 | Topic | Closest earlier work | What this project adds |
 |---|---|---|
-| Difficulty below 25 dB | [de Gruy 2023](https://doi.org/10.1055/a-2095-7002) found a best cutoff of 15 dB in two of the same surveys | A test of frustration among adults the score sets at zero, with tinnitus and high-tone hearing held constant |
+| Difficulty below 25 dB | [Lutman 1987](https://doi.org/10.3109/03005368709077774) found little evidence for a level where disability and handicap begin, and [de Gruy 2023](https://doi.org/10.1055/a-2095-7002) found a best cutoff of 15 dB in two of the same surveys | A test of frustration among adults the score sets at zero, with tinnitus and high-tone hearing held constant |
 | Lower start with the 5:1 weight | [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) found better agreement at 15 dB, and [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) supported 25 dB | The same comparison in a national sample, on people left out of the fit |
 | Changing the start and the weight together | [Kryter 1998](https://pubmed.ncbi.nlm.nih.gov/9564677/) proposed 15 dB and one quarter for the worse ear | A check of whether survey data could recover such a pair if it were true |
-| Predicting difficulty from both ears | [Corthals 1997](https://doi.org/10.3109/01050399709048009) fitted separate weights for each ear and tone | Ordered predictions scored on a later survey, split by whether the score is zero |
+| Predicting difficulty from both ears | [Corthals 1997](https://doi.org/10.3109/01050399709048009) fitted separate weights for each ear and tone, and [Lee 2026](https://doi.org/10.1371/journal.pone.0350685) compared ways to combine the ears | Scoring on a later survey, split by whether the score is zero |
 
-Studies disagree about the worse ear, which is a reason to report a range. [Phaneuf 1985](https://doi.org/10.1002/ajim.4700070410) found that judged disability followed the worse ear more closely, while Corthals 1997 concluded that existing weights overstate it. The project is a replication and extension in a new setting, and it makes no claim to be first.
+Lutman 1987 is the strongest support for the main question, and Dobie 2011 is the strongest challenge to it. Studies also disagree about the worse ear. [Phaneuf 1985](https://doi.org/10.1002/ajim.4700070410) found that judged disability followed the worse ear more closely, while Corthals 1997 concluded that existing weights are likely to overstate it. Among the abstracts read, none related the NHANES frustration question to hearing level below 25 dB. The project is a replication and extension in a new setting, and it makes no claim to be first.
 
 ## Pilot results
 
@@ -50,7 +50,7 @@ The pilot explored the 2011-12 survey, ages 20 to 69, and shaped every choice in
 | Above 15, up to 20 dB | 507 | 35% | 14% |
 | Above 20, up to 25 dB | 278 | 38% | 13% |
 
-The main test turns this pattern into one number, the change in the odds of more frequent frustration for each 10 dB of two-ear hearing loss.
+People with higher hearing levels are also older, so the main test holds age and sex constant. It turns the pattern into one number, the change in the odds of more frequent frustration for each 10 dB of two-ear hearing loss.
 
 | Pilot estimate | Odds ratio per 10 dB (95% interval) |
 |---|---|
@@ -58,29 +58,16 @@ The main test turns this pattern into one number, the change in the odds of more
 | Also without hearing-device users | 1.63 (1.35 to 1.97) |
 | Also adjusted for tinnitus and hearing at 4 to 8 kHz | 1.27 (0.99 to 1.62) |
 
-Under the decision table below, the pilot shows that the formula misses frustration and leaves the cause open. The adjusted estimate has a test statistic of 2.04, where 2.11 is needed. The odds ratio also grows along the scale, from 1.58 for ever being frustrated to 5.06 for always being frustrated, so the single number hides a stronger link with frequent frustration. Only 32 people in this group answered "always", which makes the last figure uncertain.
+Under the decision table below, the pilot shows that the formula misses frustration, and it leaves open whether tinnitus and high-tone hearing account for the link. The adjusted estimate has a test statistic of 2.04, where 2.11 is needed. The odds ratio also grows along the scale, from 1.58 for ever being frustrated to 5.06 for always being frustrated, so the single number hides a stronger link with frequent frustration. Only 32 people in this group answered "always", which makes the last figure uncertain.
 
-Adults with a score of zero also make up most of the frustration in the pilot. Of the 3,337, 790 report some frustration and 269 report it at least half the time. Starting the formula at 15 dB would give 785 of them a score above zero, including 238 of the 790.
-
-The ear-weight pilot gives a weaker result, where a value of 2.11 is needed to pass.
-
-| Pilot test statistic for the ear weight | Score test | Flexible test |
-|---|---|---|
-| All respondents (3,835) | 2.20 | 1.12 |
-| Without hearing-device users | 2.27 | 0.63 |
-| Adjusted for tinnitus | 1.82 | 0.65 |
-| Adjusted for tinnitus and ear infections | 1.34 | 0.61 |
-| Without possible cross-hearing | 4.25 | 1.30 |
-
-The pilot allows worse-ear shares from 0.18 to 0.99 in the score test and from 0.08 to 0.99 in the flexible test. With tinnitus held constant, both ranges include the formula's own 0.17. Leaving out a single person moves the first value in the table between 1.79 and 2.64.
+Adults with a score of zero also make up most of the frustration in the pilot. Of the 3,337, 790 report some frustration and 269 report it at least half the time. Starting the formula at 15 dB would give 785 of them a score above zero. Of those 785, 30% are ever frustrated, compared with 22% of the 2,552 who would stay at zero.
 
 ## Hypotheses
 
 1. Among adults aged 20 to 69 with an AMA score of zero, more frequent frustration goes with worse hearing at the formula's own tones.
-2. In the 2015-16 survey, a model that keeps both ears' hearing levels predicts frustration better than the AMA score does.
-3. The worse ear deserves more than one sixth of the weight, whatever the starting level and shape of the effect.
+2. In the 2015-16 survey, a model trained on the pilot that keeps both ears' hearing levels predicts frustration better than one that uses the AMA score.
 
-The main conclusion rests on the 2015-16 survey alone. For the first hypothesis, the 2017-2020 survey covers ages 70 and over and gets its own conclusion from the same table. The two are kept apart because age, survey period, equipment and question order all differ between them, so a combined number would describe neither group.
+Both conclusions rest on the 2015-16 survey alone. For the first hypothesis, the 2017-2020 survey covers ages 70 and over and gets its own conclusion from the same table. The two are kept apart because age, survey period, equipment and question order all differ between them, so a combined number would describe neither group.
 
 ## Data
 
@@ -92,7 +79,9 @@ All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which m
 | 2015-16 | 20 to 69 | 4,582 | 4,286 | Confirmation |
 | 2017-March 2020 | 70 and over | 1,493 | 1,287 | Confirmation |
 
-The confirmation data are independent of the pilot only in part, because Choi and colleagues already published on the 2015-16 frustration answers. The direction of that result was therefore partly predictable. The 2017-2020 survey covers adults aged 70 and over, an age group new to this project.
+The outcome is one question: how often hearing causes frustration "when talking to members of your family or to friends". It has five answers: never, seldom, about half the time, usually and always. "Ever frustrated" counts everyone who chose anything but never, and most of them chose seldom. Conversation at work falls outside the question, and the repeatability of this single answer is unknown.
+
+The confirmation data are independent of the pilot only in part. Choi and colleagues published on the 2015-16 frustration answers, and two papers by Humes report frustration answers from these surveys, including 2017-2020. Those two stay unread until the answers open. The direction of the main result was therefore partly predictable.
 
 Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. Some planning scripts loaded whole questionnaire files, so the frustration, noise and whisper answers were in memory while their values stayed unexamined. One temporary file joined them to hearing levels; only the general ratings were tabulated from it, and it has been deleted. The data are public, so this statement rests on the project's own record.
 
@@ -113,7 +102,7 @@ The rules below were fixed after the pilot and before the confirmation answers a
 | Age 80 and over | Recorded as 80 by the survey, so this group gets its own term |
 | Subgroups | The full survey file is kept and the subgroup flagged, which keeps the variance correct |
 
-The frustration question has identical wording in all three surveys and sits in different places. In 2015-16 it closely follows an instruction to answer for the better ear and without a hearing aid, given to everyone who rated their hearing below excellent. In 2017-2020 it follows the questions about hearing devices. The earlier instruction could lower the worse-ear share, which is one reason the surveys are compared before they are combined.
+The frustration question has identical wording in all three surveys and sits in different places. In 2011-12 and 2015-16 it follows an instruction to answer for the better ear and without a hearing aid, which people who rated their hearing as excellent skipped. In 2017-2020 it follows the questions about hearing devices.
 
 ## The first question: frustration at a score of zero
 
@@ -130,40 +119,43 @@ The main test uses only adults whose ears both average 25 dB or better. The form
 | Threshold | One-sided 2.5%, with 15 degrees of freedom in 2015-16 and 25 in 2017-2020 |
 | Variance | Linearized for the survey design, and checked against a stratified jackknife and the R `survey` package |
 
-The conclusion is fixed in advance for every outcome. Each survey takes the first row that applies.
+A test "passes" when its estimate is above zero by more than this threshold allows. That is the same as a two-sided 95% interval that lies wholly above zero. The conclusion is fixed in advance for every outcome, and each survey takes the first row that applies.
 
 | Result | Conclusion |
 |---|---|
 | The main model fails to fit | Reported as a failed fit, and no replacement model is chosen |
-| The main test passes, and so does the adjusted version | Frustration begins to rise below 25 dB, beyond what tinnitus and high-tone hearing explain |
-| The main test passes alone | The formula misses frustration among adults it scores as zero, and the cause stays open |
-| The main test points the other way | Frustration falls as hearing worsens, reported as an unexpected result |
-| The upper limit of the odds ratio is below 1.25 per 10 dB | Any effect below 25 dB is small or absent |
+| The main test passes, and so does the adjusted version | Frustration rises with hearing loss below 25 dB, and the link remains with tinnitus and high-tone hearing held constant |
+| The main test passes, and the adjusted version falls short or fails to fit | The formula misses frustration among adults it scores as zero, and tinnitus or high-tone hearing may account for the link |
+| The whole interval of the main test is below zero | Frustration falls as hearing worsens, reported as an unexpected result |
+| The upper limit of the odds ratio is below 1.25 per 10 dB | Any link below 25 dB is small or absent |
 | Any other result | Inconclusive, reported with the interval |
 
 The limit of 1.25 is a judgment made for this project, with no published standard behind it. In a group where 25% are ever frustrated, that odds ratio would raise the share to 29% for a 10 dB difference in hearing.
 
 Simulations with invented answers show how often each conclusion is reached. They use the real hearing levels and survey design, with 1,000 runs per row. All columns but the last describe the 2015-16 survey.
 
-| What raises frustration | Typical adjusted odds ratio | Begins below 25 dB | Cause open | Small or absent | Inconclusive | Ages 70 and over: begins below 25 dB |
+| What raises frustration | Typical adjusted odds ratio | Rises below 25 dB, and remains after adjustment | Before adjustment only | Small or absent | Inconclusive | Ages 70 and over: remains after adjustment |
 |---|---|---|---|---|---|---|
 | Tinnitus only, with hearing loss counting from 25 dB | 1.00 | 2% | 9% | 26% | 63% | 2% |
 | Tinnitus only, with hearing loss counting from 35 dB | 1.00 | 2% | 11% | 21% | 65% | 2% |
 | Tinnitus and 4 to 8 kHz hearing only | 1.00 | 3% | 75% | 0% | 22% | 4% |
-| Hearing loss from 15 dB, and tinnitus | 1.13 | 17% | 29% | 3% | 51% | 13% |
+| The same, with 5 dB of random error in the recorded high tones | 1.03 | 6% | 74% | 0% | 20% | 3% |
+| Hearing loss from 15 dB, and tinnitus | 1.43 | 72% | 26% | 0% | 2% | 51% |
 | Hearing loss from 10 dB, and tinnitus | 1.57 | 90% | 10% | 0% | 0% | 53% |
 | Hearing loss from 10 dB, 4 to 8 kHz hearing, and tinnitus | 1.42 | 74% | 26% | 0% | 0% | 38% |
 | The same, with an effect that grows along the scale | 1.43 | 71% | 29% | 0% | 0% | 35% |
-| The same at 70% strength, as in the pilot | 1.27 | 46% | 50% | 0% | 5% | 20% |
-| The same at 50% strength | 1.18 | 26% | 56% | 0% | 18% | 11% |
+| Setting that matches the pilot | 1.25 | 37% | 62% | 0% | 1% | 20% |
+| The same with every hearing effect halved | 1.11 | 13% | 53% | 1% | 34% | 9% |
 
-The false alarm rate stays low in every setting where hearing at the formula's tones has no effect below 25 dB. The test then names that hearing as a cause in 2% to 3% of runs in 2015-16. At ages 70 and over, the rate is 2% to 4%. The main test alone would pass far more often there, because tinnitus and high-tone loss also raise frustration, and this is why the adjusted version decides the cause.
+The test rarely reports a remaining link when tinnitus and high tones explain all of it. The formula's tones have no effect below 25 dB in the first three settings. This false alarm appears there in 2% to 3% of runs in 2015-16, and in 2% to 4% at ages 70 and over. Those rates assume that tinnitus and high-tone hearing are recorded without error. Adding 5 dB of random error to the recorded high tones raises the 2015-16 rate from 3% to 6%.
 
-The chance of naming a cause is close to even. With an effect the size of the pilot's, the main test passes in 95% of runs and the adjusted version in 46%. If the true effect is half the pilot's, which is possible because the pilot suggested the question, these rates fall to 81% and 26%. The study is thus likely to show that the formula misses frustration if it does, and it may leave the cause open. When there is no effect, most runs end as inconclusive, because one survey is too small to rule out a modest effect. Older adults were given the effect seen at ages 20 to 69, so their figures are less certain.
+The study is likely to show that the formula misses frustration, if it does, and less likely to settle the role of tinnitus and high tones. In the setting that matches the pilot, the main test passes in 99% of runs and the adjusted version in 37%. The true effect may be smaller, because the pilot suggested the question. With every hearing effect halved, the rates are 66% and 13%. When there is no effect, most runs end as inconclusive, because one survey is too small to rule out a modest effect.
+
+The matching setting combines the score's own curve, a straight rise from 10 to 25 dB with ears at 5:1, tinnitus and high tones. Pilots invented from it resemble the real one on both questions, as a table in the next section shows.
 
 ## The second question: prediction
 
-The second test asks whether keeping both ears' hearing levels predicts frustration better than the single score does. Every model is trained on the 2011-12 pilot, stored, and then scored once on the 2015-16 survey. The later survey takes no part in the training, so its result is a fair test of models that the pilot helped to choose.
+The second test asks whether a model that keeps both ears' hearing levels predicts frustration better than one that uses the single score. Every model is trained on the 2011-12 pilot, stored, and then scored once on the 2015-16 survey. The later survey takes no part in the training, so its result is a fair test of models that the pilot helped to choose.
 
 | Part | Choice |
 |---|---|
@@ -174,149 +166,163 @@ The second test asks whether keeping both ears' hearing levels predicts frustrat
 | Prediction | The chance of each of the five answers, from a survey-weighted proportional-odds model |
 | Error measure | Ranked probability score, the average squared gap between predicted and actual answers over the four cutoffs of the scale; lower is better |
 | Gain | The reference's error minus the challenger's for the same person, averaged with survey weights |
-| Threshold | One-sided 2.5% with 15 degrees of freedom, with the standard error taken from sampling units |
+| Interval | 95%, from sampling units within strata and the t distribution with 15 degrees of freedom |
 
-The challenger was chosen by simulation from three versions. It found a real gain most often in the three settings with a gradual rise, and a four-term version did slightly better in the two settings that start at 15 dB. In the pilot it ranked below both others, so the choice works against a flattering result.
+The challenger was chosen by simulation from three versions. It finds a real gain more often than a four-term version, and a ten-term version overtakes it only in settings with a stronger effect. Its bends match those of the gradual settings, which favors it slightly there. In the pilot it ranked below both other versions, so the choice works against a flattering result.
+
+The first row that applies gives the conclusion.
 
 | Result in 2015-16 | Conclusion |
 |---|---|
-| A model fails to fit, or a prediction is invalid | Reported as a failure, and no replacement is chosen |
-| Question 1 passes and the gain is above zero | Keeping both ears' levels predicts frustration better than the score does |
-| The gain is above zero and question 1 fails | The gain is shown as a description, without a claim |
-| The gain is below zero | The score predicts better than the more detailed model |
-| Any other result | Inconclusive, reported with the range of gains the data allow |
+| A stored file fails its checksum, or a predicted chance is missing, outside 0 to 1, or out of order | Reported as a failure, and no replacement is chosen |
+| The whole interval is below zero | This trained challenger predicts worse than the score, which says nothing about the information in the hearing levels |
+| The whole interval is above zero, and the main test of question 1 passes in 2015-16 | The challenger predicts frustration better than the score does |
+| The whole interval is above zero, and that test falls short or fails to fit | The gain is shown as a description, without a claim |
+| Any other result | Inconclusive, reported with the interval |
 
-Each gain is then split into the part from people with a score of zero and the part from everyone else. The two parts add up to the total exactly, and the code checks this. Every ear weight gives the people in the first group a score of zero, so a gain among them must come from something else.
+Question 1 can pass beside an inconclusive or negative gain without contradiction, because the score can miss a link that is too weak to improve prediction. A claimed gain would leave its cause open, since the challenger differs from the score in its starting level, ear weight and shape together.
 
-The size of a gain is reported as the share of hearing's predictive value that the score keeps. This compares the score's improvement over sex and age alone with the challenger's, and it is shown only when the challenger's improvement is clearly above zero. In the first pilot trial the score kept 90% of it.
+Each gain is also split into the part from people with a score of zero and the part from everyone else. The two parts add up to the total exactly. Each part is shown with its interval and without a conclusion.
 
-| Model in the pilot trial | Gain over the AMA score (x 100,000) | Range over 20 ways to form the groups |
-|---|---|---|
-| Sex and age, without hearing | -418 | -446 to -389 |
-| 25 dB start, equal ears | -17 | -52 to 7 |
-| 15 dB start, 5:1 | 20 | -14 to 37 |
-| Average of both ears and their gap, six terms (the challenger) | 45 | 13 to 68 |
-| The same with four terms | 63 | 27 to 88 |
-| 15 dB start, equal ears | 76 | 37 to 103 |
-| Each ear separately, ten terms | 84 | 61 to 107 |
+The size of a gain is reported as the share of the challenger's improvement that the score keeps. This divides the score's improvement over sex and age alone by the challenger's. Its interval comes from Fieller's method, and it is shown only when the challenger's improvement has an interval above zero.
 
-These pilot figures come from five-fold cross-validation that keeps each sampling unit in one fold, and the score's own error is 0.083. They are exploratory, because they were seen before this plan was final. The gains are about 1% of the error or less, and the challenger's first estimate, 0.00056 with a standard error of 0.00036, is compatible with no gain.
+| Model in the pilot trial | Gain over the AMA score (x 100,000) | Range over 20 ways to form the groups | From people with a score of zero | From everyone else |
+|---|---|---|---|---|
+| No information about the person | -602 | -636 to -567 | -112 | -490 |
+| Sex and age, without hearing | -419 | -451 to -392 | -89 | -329 |
+| 25 dB start, equal ears | -14 | -32 to 6 | -1 | -14 |
+| 25 dB start, any weight for the worse ear | 9 | 2 to 18 | 0 | 8 |
+| 15 dB start, 5:1 | 21 | -9 to 59 | 57 | -36 |
+| Average of both ears and their gap, six terms (the challenger) | 46 | 3 to 79 | 62 | -16 |
+| The same with four terms | 63 | 23 to 102 | 63 | 1 |
+| 15 dB start, equal ears | 72 | 46 to 115 | 68 | 4 |
+| Each ear separately, ten terms | 85 | 55 to 123 | 46 | 39 |
 
-Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain.
+The trial shows where the score loses accuracy. Compared with knowing nothing about a person, sex, age and the score together remove 602 units of error, and the challenger removes 46 more. That extra comes from people with a score of zero (62), while everyone else adds a small loss (-16). Keeping the 25 dB start and letting the worse ear take any weight gains 9, which suggests that the starting level costs the score more than the ear weight does.
 
-| What raises frustration | Challenger beats the score | Question 1 passes too | Formula starting at 15 dB beats the score |
+These figures come from five-fold cross-validation that keeps each sampling unit in one fold, and the score's own error is 0.083. They are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 56 (-24 to 135), which is compatible with no gain. The score keeps 90% of the challenger's improvement on average, and 88% in the first grouping, with an interval from 63% to 106%.
+
+Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain. They use the models trained on the real pilot answers and invent only the later survey.
+
+| What raises frustration | Gain above zero | Claim, with question 1 passing too | Gain below zero |
 |---|---|---|---|
-| Tinnitus only, with no effect of hearing | 3% | 1% | 6% |
-| Score as written: 25 dB, 5:1 | 0% | 0% | 0% |
-| Start at 15 dB, 5:1 | 19% | 13% | 20% |
-| Start at 25 dB, equal ears | 2% | 0% | 0% |
-| Start at 15 dB, equal ears | 21% | 14% | 4% |
-| Gradual rise from 10 dB, 5:1, with high tones | 71% | 71% | 27% |
-| The same at 70% strength, as in the pilot | 43% | 43% | 20% |
-| Gradual rise from 10 dB, equal ears, with high tones | 65% | 65% | 18% |
+| Tinnitus only, with no effect of hearing | 0% | 0% | 9% |
+| Score as written: 25 dB, 5:1 | 0% | 0% | 56% |
+| Score as written, and high tones | 2% | 2% | 3% |
+| Start at 25 dB, equal ears | 0% | 0% | 10% |
+| Start at 15 dB, 5:1 | 75% | 74% | 0% |
+| Start at 15 dB, equal ears | 60% | 59% | 0% |
+| Setting that matches the pilot | 29% | 29% | 0% |
+| The same with every hearing effect halved | 4% | 4% | 1% |
+| The same, with more frustration overall in 2015-16 | 58% | 58% | 0% |
+| The same, with less frustration overall in 2015-16 | 8% | 8% | 0% |
+| Gradual rise from 10 dB, 5:1, with high tones | 70% | 70% | 0% |
+| Gradual rise from 10 dB, equal ears, with high tones | 65% | 65% | 0% |
 
-The test almost never reports a gain that is absent, and it often misses a gain that is there. With an effect the size of the pilot's, the challenger wins in 43% of runs, so an inconclusive result is slightly more likely than a claim. If frustration truly started at 15 dB, the rate would be 19%. The range of possible gains is therefore the expected product of this question.
+A claim is unlikely to be false, and a real gain is often missed. In the first four settings, where the formula's tones have no effect below 25 dB, it appears in at most 2% of runs. The requirement that question 1 passes adds little to this, because a trained model with six terms predicts slightly worse than the score when it has nothing to add. For the same reason the whole interval falls below zero in 56% of runs when the score is right.
 
-The 2017-2020 survey is scored with the same stored models as a description only. Its adults are all older than those the models learned from, and in simulations the challenger appeared to win in 19% of runs where hearing had no effect at all.
+The most realistic chance of a claim is about 29%, so an inconclusive result is the likeliest ending. With every hearing effect halved, it falls to 4%. The 29% comes from the setting that matches the pilot, and it moves to 8% or 58% if adults in 2015-16 report less or more frustration overall. The share the score keeps could be shown in nearly all of those runs, with an interval typically 44 points wide. The range of possible gains is therefore the expected product of this question.
+
+Four pilot figures were used to judge how realistic a setting is. Each row below shows the average over 200 pilots invented from that setting.
+
+| Setting | Odds ratio, main test | Odds ratio, adjusted | The score's gain over sex and age (x 100,000) | The challenger's gain over the score (x 100,000) |
+|---|---|---|---|---|
+| Real pilot | 1.63 | 1.27 | 419 | 46 |
+| 25 dB, 5:1, and high tones | 1.37 | 1.02 | 389 | 15 |
+| 15 dB, equal ears | 1.52 | 1.42 | 384 | 72 |
+| Gradual rise from 10 dB, 5:1, with high tones | 1.73 | 1.43 | 363 | 107 |
+| Setting that matches the pilot | 1.55 | 1.25 | 400 | 62 |
+
+The 2017-2020 survey is scored with the same stored models as a description only. Its adults are all older than those the models learned from, and in simulations the challenger appeared to win in all 1,000 runs where hearing had no effect at all.
 
 ## The third question: telling formulas apart
 
-A formula can predict well and still be the wrong one, so this question measures both things at once. Invented answers are drawn from a known formula, every candidate is fitted, and the run records which one predicts best. Two results are reported for each setting: how often the right formula is picked, and the regret, which is the error added by picking another. The first is shown here, and the regret is added when the tested code is built.
+A formula can predict well and still be the wrong one, so this question measures both things at once. Invented answers for two surveys are drawn from a known formula, and four candidates are trained on the first. They are then compared in two ways: by their error on the later survey, and by cross-validation within the first, which is how the pilot comparison works. The regret is the expected error of the picked formula, under the true chances, minus that of the best candidate.
 
-| True formula | Picks 25 dB, 5:1 | Picks 15 dB, 5:1 | Picks 25 dB, equal ears | Picks 15 dB, equal ears |
-|---|---|---|---|---|
-| 25 dB, 5:1 | 78% | 3% | 9% | 10% |
-| 15 dB, 5:1 | 10% | 76% | 1% | 13% |
-| 25 dB, equal ears | 16% | 2% | 47% | 35% |
-| 15 dB, equal ears | 5% | 12% | 17% | 66% |
-| Gradual from 10 dB, 5:1 | 2% | 34% | 2% | 62% |
-| The same at 70% strength | 6% | 37% | 4% | 53% |
-| Gradual from 10 dB, equal ears | 1% | 14% | 3% | 82% |
+| Truth | Picks 25 dB, 5:1 | Picks 15 dB, 5:1 | Picks 25 dB, equal ears | Picks 15 dB, equal ears | Picks equal ears by cross-validation | Regret (x 100,000) |
+|---|---|---|---|---|---|---|
+| 25 dB, 5:1 | 77% | 4% | 9% | 10% | 34% | 6 |
+| 15 dB, 5:1 | 0% | 69% | 0% | 31% | 43% | 3 |
+| 25 dB, equal ears | 17% | 1% | 50% | 32% | 82% | 5 |
+| 15 dB, equal ears | 1% | 11% | 1% | 86% | 98% | 5 |
+| Setting that matches the pilot, 5:1 | 7% | 36% | 1% | 56% | 80% | 7 |
+| The same without an effect of high tones | 18% | 64% | 1% | 18% | 38% | 8 |
+| Gradual from 10 dB, 5:1, with high tones | 2% | 33% | 1% | 64% | 85% | 5 |
+| The same without an effect of high tones | 4% | 76% | 0% | 20% | 30% | 6 |
 
-When one of the four formulas is the truth, the picked formula has the right start in 63% to 89% of runs and the right weight in 81% to 86%. The exact pair is found less often, in 47% to 78%. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
+When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The leading formula is within one standard error of the next in 45% to 75% of them, so the lead is often narrow. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
 
-The last three rows show how good prediction can mislead. Frustration there rises gradually from 10 dB, so none of the four formulas is right. With ears that truly count 5:1, the pick gives them equal weight in 64% of runs at full strength and 57% at the pilot's strength. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
+The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 57% of runs. With the effect of high tones taken out, the rate is 18%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 80% and 38% of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
+
+A wrong pick costs little accuracy, which is why prediction reveals so little about the formula. The average regret is 3 to 8 units when picking on the later survey and 3 to 17 by cross-validation. The score itself adds 419 units to sex and age in the pilot.
 
 On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 30 dB with worse-ear shares of 0.10, 1/6, 0.20, 0.25, 0.35 and 0.50. The result is one exploratory figure of prediction error beside how much each formula changes people's scores. Only 475 of the 3,835 pilot adults have ears with unequal scores, so changing the weight alone leaves 88% of scores as they are. Lowering the start at the same slope also lowers the level where a score reaches 100, from 92 to 82 dB, and a second version keeps that level fixed.
 
-### The ear-weight test
+## The ear weight, reported as a range
 
-The ear-weight test asks whether the worse ear deserves more weight than the formula gives it. Two models answer two different questions, and only the first one decides the conclusion about the weight.
+The study reports which weights for the worse ear the two confirmation surveys allow, and it draws no conclusion for or against 5:1. In 1,000 simulated runs per setting, the earlier test detected a heavier worse ear in only 4% to 55%. The pilot allows worse-ear shares from 0.08 to 0.99, which includes the formula's own 0.17.
 
-| Test | What it assumes | What it can show |
-|---|---|---|
-| Flexible test | The two ears count 5:1 at every level, with straight segments that bend at 10, 20, 30 and 45 dB | The weight differs from 5:1 |
-| Score test | The two ears count 5:1 and impairment starts at 25 dB, with any curve after that | The formula misses information in the worse ear, for whatever reason |
+The range comes from the flexible model in [ear_weight.py](../src/ear_rule/ear_weight.py), with tinnitus held constant. That model lets impairment start at any level and lets the two-ear score follow a curve. A share stays in the range when the data fit it at 95% confidence. Each survey gets its own range, followed by one for both together and the difference between them.
 
-Both use the outcome, adjustments and threshold of the main test, for all adults in the analysis group. Each adds the two-ear score as segments that change slope at 2.5, 10 and 30 points. The tested term is the worse ear's level above 10 dB in the flexible test and its own impairment score in the score test.
+## Details fixed in advance
 
-The two survey estimates are always shown beside each other, with their difference and its interval. Their precision-weighted average decides the conclusion, with Welch-Satterthwaite degrees of freedom. This average summarizes one shared effect, if there is one, and it describes no single national population.
+These smaller choices could each move a result slightly, so they are settled here before the answers open.
 
-The first row that applies gives the conclusion, and all rows use the flexible test.
-
-| Result | Conclusion |
+| Part | Choice |
 |---|---|
-| The two surveys differ from each other (two-sided 5%) | Each survey is reported alone |
-| The worse-ear term is above zero for everyone, after adjusting for tinnitus, and also without hearing-device users | The worse ear counts for more than the one sixth the formula gives it |
-| It is above zero for everyone but fails one of those two checks | The worse ear may count for more, and tinnitus or device users could explain the result |
-| It is below zero, before and after adjusting for tinnitus | The worse ear counts for less than one sixth |
-| After adjusting for tinnitus, a worse-ear share of 0.35 is ruled out and one sixth is allowed | The data speak against a share of 0.35, and the full range of allowed shares is shown |
-| Any other result | Inconclusive, reported with the range of shares the data allow |
-
-Simulations with 1,000 runs per row show how often each conclusion is reached when tinnitus adds to frustration.
-
-| True worse-ear share | How frustration rises | Counts for more | More, unconfirmed | Counts for less | 0.35 ruled out | Surveys differ | Inconclusive |
-|---|---|---|---|---|---|---|---|
-| 0.17 (5:1) | Straight line in the AMA score | 1% | 4% | 2% | 18% | 6% | 69% |
-| 0.17 (5:1) | Curve in the AMA score | 1% | 7% | 1% | 1% | 6% | 85% |
-| 0.17 (5:1) | Curve that starts at 10 dB | 1% | 5% | 1% | 9% | 6% | 79% |
-| 0.35 | Straight line in the AMA score | 6% | 17% | 0% | 4% | 6% | 66% |
-| 0.35 | Curve in the AMA score | 4% | 13% | 0% | 2% | 7% | 73% |
-| 0.35 | Curve that starts at 10 dB | 8% | 13% | 0% | 3% | 9% | 67% |
-| 0.50 | Straight line in the AMA score | 15% | 31% | 0% | 0% | 6% | 48% |
-| 0.50 | Curve in the AMA score | 11% | 19% | 0% | 1% | 6% | 63% |
-| 0.50 | Curve that starts at 10 dB | 23% | 17% | 0% | 1% | 11% | 48% |
-| 0.75 | Straight line in the AMA score | 29% | 40% | 0% | 0% | 6% | 26% |
-| 0.75 | Curve in the AMA score | 20% | 24% | 0% | 1% | 5% | 50% |
-| 0.75 | Curve that starts at 10 dB | 55% | 16% | 0% | 0% | 13% | 16% |
-
-An inconclusive ending is the most common result in all but two of the 20 settings tested, and each wrong firm conclusion appeared in at most 6% of runs. The expected product of this test is a range of allowed shares. Older adults were given the effect seen at ages 20 to 69, so the true figures may differ.
-
-Earlier drafts gave the decision to weaker tests, and the [second review](reviews/2027-01-02-second-review.md) shows how those failed.
+| People without tinnitus or high-tone data | Left out of the adjusted version only: 4 in 2015-16 and 3 in 2017-2020 |
+| High-tone bands that hold nobody | Dropped from the adjusted version |
+| Which variance decides | The linearized one; the jackknife and R results are reported beside it |
+| Age when scoring 2017-2020 | Held at 69, the oldest age in the training data |
+| Calibration | At each cutoff, people are divided into five equal groups by predicted chance, and the predicted and reported shares are shown |
+| Age groups and ear differences | 20 to 39, 40 to 59 and 60 to 69; under 5 dB, 5 to under 15 dB, and 15 dB or more |
+| Formulas scored on 2015-16 | The four in the table above; the 30 are compared on the pilot only |
+| Prediction "with hearing alone" | The same models without sex and age |
+| Cross-validation | Five folds of whole sampling units, repeated with 20 stored seeds |
+| Ties between formulas | The formula listed first is picked |
+| Change in people's scores | The weighted share of adults whose score moves by 5 points or more |
+| Weights for exclusion | A survey-weighted logistic model of having a complete test, using sex, age, age squared, hearing-device use and tinnitus |
+| Leaving out one person | The main test of question 1 in 2015-16, with each person left out in turn |
+| Starting levels | 0, 10, 15, 20 and 25 dB for the average of both ears, with bends at 30 and 45 dB, compared by weighted deviance in each survey |
 
 ## Method
 
 1. Check the data on loading: one row per person in every file, matched records counted, and each step from tested to analyzed reported with its count.
 2. Build the whole report on the pilot, with invented answers standing in for the confirmation surveys, so that opening them only changes the numbers.
-3. Train the prediction models on the pilot and store them with a checksum in the repository.
-4. Tag this plan `plan-v1.0` in the public repository before the confirmation answers are opened. The data loader refuses those answers until the recorded plan matches the file.
-5. Run question 1 in each survey, then question 2 on 2015-16, then the ear-weight test, each once, and read the conclusions from the tables.
-6. Repeat question 1 without device users, without possible cross-hearing and without people whose answers came from someone else. Repeat it with exclusion weights, at each cutoff of the frustration scale, and leaving out one person at a time.
-7. Repeat question 2 with hearing alone, at each cutoff of the scale, and with the other formulas. Check calibration at each cutoff, and show results by age group and by difference between the ears with their counts.
-8. Draw the frustration curve from 0 to 60 dB and compare starting levels of 0, 10, 15, 20 and 25 dB by how well each fits.
+3. Train the prediction models on the pilot and store them in the repository.
+4. Have the code reviewed independently and rehearse the full run on invented answers. Remove from this plan anything that lacks tested code.
+5. Tag this plan `plan-v1.0` and record the lock file. The data loader refuses the confirmation answers until the plan, models, code, packages and data files all match it.
+6. Run question 1 in each survey, then question 2 on 2015-16, each once, and read the conclusions from the tables.
+7. Repeat question 1 without device users, without possible cross-hearing and without people whose answers came from someone else. Repeat it with exclusion weights, at each cutoff of the frustration scale, and leaving out one person at a time.
+8. Repeat question 2 with hearing alone, at each cutoff of the scale, and with the other formulas. Check calibration, show results by age group and by difference between the ears, and describe how the stored models do on 2017-2020.
+9. Report the range of ear weights, draw the frustration curve from 0 to 60 dB, and compare starting levels.
 
-Steps 6 to 8 are checks and descriptions, and they leave the conclusions unchanged. The questions on hearing in noise, whispering and general hearing are described beside frustration without a test. Any change after the tag is logged with its date and reason.
+Steps 7 to 9 are checks and descriptions, and they leave the conclusions unchanged. The questions on hearing in noise, whispering and general hearing are described beside frustration without a test.
+
+Every analysis in the tagged plan is carried out and reported. Any change after the tag is logged in `docs/DEVIATIONS.md` with its date and reason. If a code error is found after the answers open, the report shows the first result beside the corrected one.
+
+The study will still have a finding if neither test passes. The headline would then be the range of odds ratios and prediction gains that the data rule out.
 
 ## Limitations
 
-The main test can show that frustration rises with hearing loss below 25 dB, and it cannot place the exact level where the rise begins. Step 8 describes that level, and its answer depends on the model.
+The main test can show that frustration rises with hearing loss below 25 dB, while the exact level where the rise begins stays open. Step 9 describes that level, and its answer depends on the model.
 
 The main conclusion is partly predictable from work that others have published. General hearing difficulty below 25 dB was already published for the 2015-16 survey, and frustration is likely to follow it. The adjusted version is the harder test, and the pilot fell just short of passing it.
 
-Reported frustration depends on more than hearing, and a survey taken at one time shows association only. Tinnitus and high-tone loss may share a cause with hearing loss at the formula's tones, so adjusting for them could remove part of a real effect. Hearing in noise, attention and mood were left out of the model and could explain part of the link.
+Reported frustration depends on more than hearing, and a survey taken at one time shows association only. Tinnitus and high-tone loss may share a cause with hearing loss at the formula's tones, so adjusting for them could remove part of a real effect. Noise exposure, hearing in noise, attention and mood were left out of the model and could explain part of the link.
 
-Small errors in the hearing test matter more below 25 dB, where people differ by only a few decibels. Random error of this kind usually weakens the link. Background noise during testing could raise the recorded levels of some people.
+Small errors in the hearing test matter more below 25 dB, where people differ by only a few decibels. Random error in the tested term usually weakens the link. Random error in tinnitus or high-tone hearing works the other way, because the adjustment then removes too little. Background noise during testing could raise the recorded levels of some people.
 
-The hearing test has other limits that affect both questions. NHANES tests without masking, which can understate loss in the worse ear, and 45% of required retests were missing across the three surveys. Conductive loss stays unidentified, because NHANES lacks a bone-conduction test. The two confirmation surveys used different audiometers.
+The hearing test has other limits that affect every question. NHANES tests without masking, which can understate loss in the worse ear, and 45% of required retests were missing across the three surveys. Conductive loss stays unidentified, because NHANES lacks a bone-conduction test. The two confirmation surveys used different audiometers.
 
 The prediction results apply to the models compared here, and another model could use the same measurements better or worse. Their intervals treat the stored models as fixed, so they describe how those models perform on new people and leave out the uncertainty from training on one survey. A better prediction of frustration would be no evidence, by itself, for changing a compensation rule.
 
-The ear weight is tangled with the level where impairment starts and with the shape of the effect, and the two ears are strongly correlated. This limits the ear-weight test to large differences; 4:1 and 5:1 will look alike. In the two surveys of adults aged 20 to 69, only 23 people had a worse ear at 80 dB or more and a better ear under 35 dB.
+Older people tend to report less handicap for the same hearing loss ([Lutman 1987](https://doi.org/10.3109/03005368709077774)). The simulations gave adults aged 70 and over the effect seen at ages 20 to 69, so the chances shown for them may be too high.
 
 The results describe US adults and may differ for the Philippines. They can inform debate about the formula, while setting a compensation rule needs evidence on impairment and on policy.
 
 ## Code behind these numbers
 
-Question 1 is in [starting_level.py](../src/ear_rule/starting_level.py) and the ear-weight test in [ear_weight.py](../src/ear_rule/ear_weight.py). The prediction figures come from [check_prediction_design.py](../scripts/check_prediction_design.py), which the tested package code will replace before the plan is tagged. [NUMBERS.md](NUMBERS.md) links every setting and figure to its source, and the [pilot](../pilot/) folder keeps the first exploratory scripts. With 1,000 runs per setting, a rate near 5% is uncertain by about 1.4 points either way.
+The code for question 1 is in [starting_level.py](../src/ear_rule/starting_level.py). The prediction figures come from [check_prediction_design.py](../scripts/check_prediction_design.py) and the formula table from [check_formula_recovery.py](../scripts/check_formula_recovery.py). Tested package code will replace both scripts, and every simulation quoted here is run again with it before the tag. [NUMBERS.md](NUMBERS.md) links every setting and figure to its source, and the [pilot](../pilot/) folder keeps the first exploratory scripts. With 1,000 runs per setting, a rate near 5% is uncertain by about 1.4 points either way, and a rate near 50% by about 3 points.
 
-The reviews in [docs/reviews](reviews/) list what changed between drafts and why. [BUILD_PLAN.md](BUILD_PLAN.md) gives the work stages and the extensions planned after the core study.
+The reviews in [docs/reviews](reviews/) list what changed between drafts and why. [BUILD_PLAN.md](BUILD_PLAN.md) gives the work stages, what the lock covers, and the extensions planned after the core study.
