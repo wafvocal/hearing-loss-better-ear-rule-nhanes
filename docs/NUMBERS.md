@@ -21,8 +21,11 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Main error rate | 2.5%, one-sided | Convention | Equals a two-sided 5% test | `ear_weight.ALPHA` |
 | Error rate for survey differences | 5%, two-sided | Convention | | `ear_weight.DIFFERENCE_ALPHA` |
 | Degrees of freedom | 17, 15 and 25 | Data | Sampling units minus strata in 2011-12, 2015-16 and 2017-2020; Welch-Satterthwaite when surveys are combined | `ordinal.Design` |
+| Bends in the challenger model | 10, 20, 30 and 45 dB | Chosen | The same bands as the ear-weight test | `check_prediction_design.BANDS` |
+| Groups for cross-validation | 5, of whole sampling units | Convention | Keeps people from one sampling unit on one side of each split | `check_prediction_design.FOLDS` |
+| Formulas compared | 25 or 15 dB start, with a worse-ear share of 1/6 or 1/2 | Chosen | The rule, the start proposed in 1998 and 2013, and equal ears | `check_prediction_design.FORMULAS` |
 | Spread between sampling units | 0.2 log odds | Assumed | Used only for invented answers | `simulate.UNIT_SPREAD` |
-| First simulation seeds | 2027 and 60000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
+| First simulation seeds | 2027, 60000 and 80000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
 
 ## Figures
 
@@ -36,4 +39,5 @@ Every figure quoted in the plan and reviews comes from one of these files. Each 
 | `results/simulations_draft_0.3_table.json` | The same for the decision table in draft 0.3 | Code as of commit `c6100e5`, with 1,000 runs |
 | `results/starting_level.json` | Pilot and simulation results of the main test | `uv run python scripts/run_starting_level.py 1000` |
 | `results/starting_level_first_check.json` | First check of a start below 25 dB, quoted in the second review | Code as of commit `c6100e5`, with 400 runs |
+| `results/prediction_design.json` | Pilot trial and simulations of the prediction question and of telling formulas apart | `uv run python scripts/check_prediction_design.py 1000` |
 | `docs/data_files.json` | Checksums and sources of the nine survey files | `uv run python scripts/download_data.py` |

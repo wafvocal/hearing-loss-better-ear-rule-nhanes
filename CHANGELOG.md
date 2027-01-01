@@ -16,12 +16,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Second review, which rechecks the first and adds new findings
 - Test of whether frustration begins below 25 dB, with its own decision table and simulations
 - Hearing at 4 to 8 kHz for each ear
+- Question on how well the score predicts frustration, with a pilot trial and simulations
+- Question on when surveys can tell one scoring formula from another
+- Build plan with work stages, acceptance checks and extensions
+- Page of earlier studies, with six added, including a 1998 proposal to change both the start and the ear weight
 
 ### Changed
 
 - Main test now lets the AMA score follow a curve
 - Conclusions about the ear weight now rest on a test that allows any starting level
 - Main question is now whether frustration begins below 25 dB, and the ear weight is second
+- Plan now asks what the score misses, in three questions, with the zero-score test still the main one
 - Combined surveys now use Welch-Satterthwaite degrees of freedom
 - Ruling out a worse-ear share of 0.35 is now reported as that alone, where it used to read as support for 5:1
 
