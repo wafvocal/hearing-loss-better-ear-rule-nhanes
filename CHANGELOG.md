@@ -26,7 +26,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Simulation of picking a formula on a later survey and by cross-validation, with the regret of each pick
 - Interval for the share of the challenger's improvement that the score keeps
 - Counts of people at each step in all three surveys, in one results file
-- Five more studies of difficulty below 25 dB, and one on repeat testing
+- Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
 
 ### Changed
 

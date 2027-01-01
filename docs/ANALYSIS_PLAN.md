@@ -24,7 +24,7 @@ The project asks what a widely used hearing score leaves out when it is compared
 
 The first question carries the main conclusion, and a claim on the second is allowed only if the first one passes. The third describes the limits of the data. The ear weight that gave the repository its name is reported as the range of weights the data allow.
 
-The questions changed three times on 2 January 2027, after the pilot and before any confirmation answer was opened. The start of frustration replaced the ear weight as the main question, because simulations showed that the ear-weight test detects a heavier worse ear in only 4% to 55% of runs. The prediction question was added after a first trial on the pilot, whose results are shown below. The ear-weight test then became a description, after a [third review](reviews/2027-01-02-third-review.md). Only the confirmation surveys can therefore test questions 1 and 2.
+The questions changed three times on 2 January 2027, after the pilot and before any confirmation answer was opened. The start of frustration replaced the ear weight as the main question, because simulations showed that the ear-weight test detects a heavier worse ear in only 5% to 55% of runs. The prediction question was added after a first trial on the pilot, whose results are shown below. The ear-weight test then became a description, after a [third review](reviews/2027-01-02-third-review.md). Only the confirmation surveys can therefore test questions 1 and 2.
 
 ## What earlier studies found
 
@@ -260,9 +260,9 @@ On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 3
 
 ## The ear weight, reported as a range
 
-The study reports which weights for the worse ear the two confirmation surveys allow, and it draws no conclusion for or against 5:1. In 1,000 simulated runs per setting, the earlier test detected a heavier worse ear in only 4% to 55%. The pilot allows worse-ear shares from 0.08 to 0.99, which includes the formula's own 0.17.
+The study reports which weights for the worse ear the two confirmation surveys allow, and it draws no conclusion for or against 5:1. In 1,000 simulated runs per setting, the earlier test detected a heavier worse ear in only 5% to 55%. With tinnitus held constant, the pilot allows worse-ear shares from 0.06 to 0.99, which includes the formula's own 0.17.
 
-The range comes from the flexible model in [ear_weight.py](../src/ear_rule/ear_weight.py), with tinnitus held constant. That model lets impairment start at any level and lets the two-ear score follow a curve. A share stays in the range when the data fit it at 95% confidence. Each survey gets its own range, followed by one for both together and the difference between them.
+The range comes from the flexible model in [ear_weight.py](../src/ear_rule/ear_weight.py), again with tinnitus held constant. That model lets impairment start at any level and lets the two-ear score follow a curve. A share stays in the range when the data fit it at 95% confidence. Each survey gets its own range, followed by one for both together and the difference between them.
 
 ## Details fixed in advance
 
