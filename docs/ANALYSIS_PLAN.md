@@ -18,14 +18,14 @@ The first half can be tested well with the data available. The second half is ha
 
 ## What earlier studies found
 
-Earlier studies already link the worse ear to reported difficulty, and two of them tested the 5:1 weight directly. All were read as abstracts except von Gablenz 2018, which is open access, and the report will cite only what the abstracts state.
+Earlier studies already link the worse ear to reported difficulty, and two of them tested the 5:1 weight directly. All were read as abstracts except von Gablenz 2018, which is open access, and the report will cite only what the abstracts state for the rest.
 
 | Study | Sample | Finding that matters here |
 |---|---|---|
 | [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) | 1,001 audiology patients | Weights from 3:1 to 9:1 performed similarly and none beat 5:1; the results also fit the 25 dB starting level |
 | [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) | 154 Australian veterans with questionnaires | No grounds to change 5:1; agreement improved when impairment started at 15 dB, in a version the author considers unsuitable for compensation |
 | [Lutman 1987](https://doi.org/10.3109/03005368709077774) | 1,691 UK adults | A 4:1 average correlated best; locating sounds and, to a lesser extent, handicap tracked the worse ear more closely than the better one |
-| [John 2012](https://doi.org/10.4103/1463-1741.93321) | 204 US clinic patients | Six impairment formulas correlated weakly with a handicap questionnaire, with no significant difference among them |
+| [John 2012](https://doi.org/10.4103/1463-1741.93321) | 204 adults with sensorineural loss | Six impairment formulas correlated weakly with a handicap questionnaire, with no significant difference among them |
 | [Okamoto 2005](https://doi.org/10.1111/j.1365-2273.2004.00904.x) | 919 adults in Japan | At 1 kHz, the worse ear identified reported difficulty better than the better ear did |
 | [Noble 2004](https://doi.org/10.1080/14992020400050015) | 153 people, 50 with uneven loss | People with uneven loss reported more disability, especially in locating sounds |
 | [von Gablenz 2018](https://doi.org/10.1177/2331216518784837) | 1,711 adults in Germany without hearing aids | Self-ratings were modeled with both hearing level and the difference between ears |
@@ -63,7 +63,7 @@ Under the decision table, the pilot would support only the narrower conclusion t
 ## Hypotheses
 
 1. The primary hypothesis is that the worse ear adds information about frustration beyond the AMA score, in the direction of a larger worse-ear share.
-2. The secondary hypothesis is that the worse ear also adds information for hearing in noise and for the general hearing rating. These two tests use the Holm correction.
+2. The secondary hypothesis is that the worse ear also adds information for hearing in noise and for the general hearing rating. These two tests use the Holm correction. The noise question was reworded in 2017-2020, so its test uses 2015-16 alone (15 degrees of freedom) and the later survey is described separately. General ratings in both surveys were seen during planning, so that test is weaker evidence.
 
 The whisper question will be described beside frustration for the same people. It tells respondents to answer for the better ear, so a smaller worse-ear share is expected there. Because it also differs in setting, wording and answer format, a small share would support the method only in part.
 
@@ -79,7 +79,7 @@ All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which m
 
 The confirmation data are independent of the pilot only in part, because Choi and colleagues already published on the 2015-16 frustration answers. The direction of that result was therefore partly predictable. The 2017-2020 survey covers adults aged 70 and over, an age group new to this project.
 
-Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. The frustration, noise and whisper answers remain unread. One temporary file joined them to hearing levels; only the general ratings were tabulated from it, and it has been deleted. The data are public, so this statement rests on the project's own record.
+Some confirmation data were seen during planning: hearing levels, hearing-device answers, general hearing ratings by ear difference, and whether the frustration answer was missing. Some planning scripts loaded whole questionnaire files, so the frustration, noise and whisper answers were in memory while their values stayed unexamined. One temporary file joined them to hearing levels; only the general ratings were tabulated from it, and it has been deleted. The data are public, so this statement rests on the project's own record.
 
 ## Measurement rules
 
