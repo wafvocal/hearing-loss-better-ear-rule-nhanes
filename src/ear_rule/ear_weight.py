@@ -1,0 +1,216 @@
+"""The tests of the ear weight, as the analysis plan defines them."""
+
+from collections.abc import Sequence
+from dataclasses import dataclass
+from enum import StrEnum
+from typing import Literal
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+from ear_rule.hearing import impairment
+from ear_rule.ordinal import Design, Fit, Floats, fit_ordinal
+from ear_rule.surveys import Survey
+
+Test = Literal["score", "shape"]
+RULE_SHARE = 1 / 6  # the worse ear's share in the AMA formula
+LARGE_SHARE = 0.35  # a share this large must be ruled out before the data support 5:1
+ALPHA = 0.025  # one-sided
+DIFFERENCE_ALPHA = 0.05  # two-sided, for a difference between the surveys
+SCORE_KNOTS = (2.5, 10.0, 30.0)  # AMA points at which the score curve changes slope
+EAR_BANDS = ((10.0, 20.0), (20.0, 30.0), (30.0, 45.0), (45.0, 120.0))  # dB, shape check
+
+
+def score_curve(better: Floats, worse: Floats, share: float) -> list[Floats]:
+    """Return the two-ear impairment score as a straight-segment curve, in units of 10 points."""
+    score = (1 - share) * impairment(better) + share * impairment(worse)
+    return [score / 10, *(np.maximum(score - knot, 0) / 10 for knot in SCORE_KNOTS)]
+
+
+def ear_curve(better: Floats, worse: Floats, share: float) -> list[Floats]:
+    """Return one free curve within each ear, holding the two ears at the given share."""
+    terms = []
+    for low, high in EAR_BANDS:
+        in_better, in_worse = (np.clip(v, low, high) - low for v in (better, worse))
+        terms.append(((1 - share) * in_better + share * in_worse) / 10)
+    return terms
+
+
+def model_terms(
+    table: pd.DataFrame,
+    survey: Survey,
+    test: Test = "score",
+    share: float = RULE_SHARE,
+    extra: Sequence[str] = (),
+) -> Floats:
+    """Return the model columns, ending with the worse-ear term that is tested."""
+    better, worse = table["better"].to_numpy(float), table["worse"].to_numpy(float)
+    decades = (table["age"].to_numpy(float) - 45) / 10
+    terms = [table[name].to_numpy(float) for name in ("male", *extra)] + [decades]
+    if survey.age_squared:
+        terms.append(decades**2)
+    terms += score_curve(better, worse, share)
+    if test == "shape":
+        terms += ear_curve(better, worse, share)
+        terms.append(np.maximum(worse - EAR_BANDS[0][0], 0) / 10)
+    else:
+        terms.append(impairment(worse) / 10)
+    return np.column_stack(terms)
+
+
+@dataclass(frozen=True)
+class Estimate:
+    """One coefficient with its standard error and design degrees of freedom."""
+
+    value: float
+    error: float
+    freedom: int
+
+    @property
+    def t(self) -> float:
+        """Return the value divided by its standard error."""
+        return self.value / self.error
+
+    @property
+    def limit(self) -> float:
+        """Return the one-sided 2.5% limit of the t distribution."""
+        return float(stats.t.ppf(1 - ALPHA, self.freedom))
+
+    @property
+    def above(self) -> bool:
+        """Return True if the value is above zero beyond the limit."""
+        return self.t > self.limit
+
+    @property
+    def below(self) -> bool:
+        """Return True if the value is below zero beyond the limit."""
+        return self.t < -self.limit
+
+
+def worse_ear_estimate(fit: Fit, design: Design) -> Estimate:
+    """Return the tested worse-ear coefficient of one fitted survey."""
+    return Estimate(
+        float(fit.beta[-1]),
+        float(np.sqrt(fit.covariance[-1, -1])),
+        design.degrees_of_freedom(),
+    )
+
+
+def pool(estimates: Sequence[Estimate]) -> Estimate:
+    """Return the inverse-variance average, adding the degrees of freedom."""
+    precision = np.array([1 / e.error**2 for e in estimates])
+    values = np.array([e.value for e in estimates])
+    return Estimate(
+        float(precision @ values / precision.sum()),
+        float(precision.sum() ** -0.5),
+        sum(e.freedom for e in estimates),
+    )
+
+
+def difference_p(first: Estimate, second: Estimate) -> float:
+    """Return the two-sided p value for a difference between two surveys."""
+    t = (first.value - second.value) / np.hypot(first.error, second.error)
+    return float(2 * stats.t.sf(abs(t), first.freedom + second.freedom))
+
+
+@dataclass(frozen=True)
+class Group:
+    """One survey prepared for testing, with one row per examined person."""
+
+    table: pd.DataFrame
+    survey: Survey
+    design: Design
+
+    @classmethod
+    def prepare(cls, table: pd.DataFrame, survey: Survey) -> "Group":
+        """Return the survey table with its design."""
+        return cls(table, survey, Design.from_table(table))
+
+    def estimate(
+        self,
+        level: Floats,
+        test: Test = "score",
+        share: float = RULE_SHARE,
+        extra: Sequence[str] = (),
+        drop: Sequence[str] = (),
+    ) -> Estimate:
+        """Fit one version of the test, leaving out people flagged in the ``drop`` columns."""
+        include = self.table["included"].to_numpy(bool)
+        for flag in drop:
+            include = include & ~self.table[flag].to_numpy(bool)
+        terms = model_terms(self.table, self.survey, test, share, extra)
+        return worse_ear_estimate(fit_ordinal(terms, level, self.design, include), self.design)
+
+
+@dataclass(frozen=True)
+class Findings:
+    """The results that decide the conclusion."""
+
+    everyone: Estimate
+    without_devices: Estimate
+    with_tinnitus: Estimate
+    shape: Estimate
+    against_large_share: Estimate
+    surveys_differ_p: float
+
+
+class Conclusion(StrEnum):
+    """The seven conclusions of the decision table, in the order they are checked."""
+
+    SURVEYS_DIFFER = "surveys differ"
+    WORSE_EAR_COUNTS_MORE = "worse ear counts for more"
+    FORMULA_MISSES = "formula misses information in the worse ear"
+    DEPENDS_ON_DEVICES = "depends on device users"
+    WORSE_EAR_COUNTS_LESS = "worse ear counts for less"
+    FITS_RULE = "consistent with 5:1"
+    INCONCLUSIVE = "inconclusive"
+
+
+def evaluate(groups: Sequence[Group], levels: Sequence[Floats]) -> Findings:
+    """Run every test the decision table needs on two surveys."""
+    pairs = list(zip(groups, levels, strict=True))
+    each = [g.estimate(y) for g, y in pairs]
+    return Findings(
+        everyone=pool(each),
+        without_devices=pool([g.estimate(y, drop=("device",)) for g, y in pairs]),
+        with_tinnitus=pool([g.estimate(y, extra=("tinnitus",)) for g, y in pairs]),
+        shape=pool([g.estimate(y, test="shape") for g, y in pairs]),
+        against_large_share=pool([g.estimate(y, share=LARGE_SHARE) for g, y in pairs]),
+        surveys_differ_p=difference_p(each[0], each[1]),
+    )
+
+
+def conclude(found: Findings) -> Conclusion:  # noqa: PLR0911  (one return per table row)
+    """Return the first row of the decision table that applies."""
+    passes, passes_without = found.everyone.above, found.without_devices.above
+    if found.surveys_differ_p < DIFFERENCE_ALPHA:
+        return Conclusion.SURVEYS_DIFFER
+    if passes and passes_without:
+        if found.with_tinnitus.above and found.shape.above:
+            return Conclusion.WORSE_EAR_COUNTS_MORE
+        return Conclusion.FORMULA_MISSES
+    if passes or passes_without:
+        return Conclusion.DEPENDS_ON_DEVICES
+    if found.everyone.below:
+        return Conclusion.WORSE_EAR_COUNTS_LESS
+    if found.against_large_share.below:
+        return Conclusion.FITS_RULE
+    return Conclusion.INCONCLUSIVE
+
+
+def shares_kept(
+    groups: Sequence[Group], levels: Sequence[Floats], grid: Floats, test: Test = "score"
+) -> list[float]:
+    """Return the worse-ear shares that the data allow at 95% confidence."""
+    kept = []
+    for share in grid:
+        found = pool(
+            [
+                g.estimate(y, test=test, share=float(share))
+                for g, y in zip(groups, levels, strict=True)
+            ]
+        )
+        if not (found.above or found.below):
+            kept.append(round(float(share), 4))
+    return kept
