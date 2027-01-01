@@ -15,6 +15,7 @@ import pandas as pd
 from ear_rule import ear_weight
 from ear_rule.hearing import impairment
 from ear_rule.ordinal import Floats, fit_ordinal
+from ear_rule.starting_level import high_tone_curves
 
 UNIT_SPREAD = 0.2  # assumed spread of the sampling-unit effect, in log odds
 OLDEST_PILOT_AGE = 69.0  # ages above this take the pilot's effect at 69
@@ -52,17 +53,25 @@ class World:
     share: float
     tinnitus: bool = False  # tinnitus adds frustration, as much as in the pilot
     by_cutoff: bool = False  # the effect differs by cutoff of the scale, as in the pilot
+    high_tones: bool = False  # hearing at 4 to 8 kHz adds frustration, as much as in the pilot
+    strength: float = 1.0  # size of every hearing effect, as a multiple of the pilot's
+
+
+def hearing_columns(table: pd.DataFrame, world: World) -> list[Floats]:
+    """Return the hearing columns of a world, always the last ones in its model."""
+    ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
+    high = list(high_tone_curves(table.fillna(0)).T) if world.high_tones else []
+    return [*SHAPES[world.shape](*ears, world.share), *high]
 
 
 def model_columns(table: pd.DataFrame, world: World) -> Floats:
     """Return the model columns of a world: sex, age, tinnitus if asked, and hearing."""
     decades = (np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45) / 10
-    ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
     # the three people with an unknown tinnitus answer are simulated as having none
     extra = [table["tinnitus"].fillna(0).to_numpy(float)] if world.tinnitus else []
     male = table["male"].to_numpy(float)
     columns: Floats = np.column_stack(
-        [male, decades, decades**2, *extra, *SHAPES[world.shape](*ears, world.share)]
+        [male, decades, decades**2, *extra, *hearing_columns(table, world)]
     )
     return columns
 
@@ -71,6 +80,9 @@ def log_odds(world: World, pilot: ear_weight.Group, level: Floats, table: pd.Dat
     """Return the log odds of exceeding each cutoff, one column per cutoff."""
     include = pilot.table["included"].to_numpy(bool)
     x, target = model_columns(pilot.table, world), model_columns(table, world)
+    hearing = x.shape[1] - len(hearing_columns(table.iloc[:1], world))
+    usual = x[include, hearing:].mean(axis=0)
+    target[:, hearing:] = usual + world.strength * (target[:, hearing:] - usual)
     cutoffs = np.unique(level[np.isfinite(level)])[:-1]
     if not world.by_cutoff:
         fit = fit_ordinal(x, level, pilot.design, include)
