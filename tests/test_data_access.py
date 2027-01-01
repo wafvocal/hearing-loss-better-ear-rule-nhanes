@@ -8,14 +8,24 @@ import pytest
 
 from ear_rule import data_access as da
 
-ANSWERS = pd.DataFrame(
-    {"SEQN": [1.0, 2.0], "AUQ054": [1.0, 3.0], "AUQ060": [1.0, 2.0], "AUQ110": [5.0, 2.0]}
-)
+FIRST_RESPONDENT = {"AUQ_G": 62161.0, "AUQ_I": 83732.0, "P_AUQ": 109263.0, "renamed": 83732.0}
+
+
+def fake_file(path: Path, **_: str) -> pd.DataFrame:
+    first = FIRST_RESPONDENT[path.stem]
+    return pd.DataFrame(
+        {
+            "SEQN": [first, first + 1],
+            "AUQ054": [1.0, 3.0],
+            "AUQ060": [1.0, 2.0],
+            "AUQ110": [5.0, 2.0],
+        }
+    )
 
 
 @pytest.fixture
 def docs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.setattr(da.pd, "read_sas", lambda *_, **__: ANSWERS.copy())
+    monkeypatch.setattr(da.pd, "read_sas", fake_file)
     (tmp_path / "ANALYSIS_PLAN.md").write_text("final plan\n", encoding="utf-8")
     return tmp_path
 
@@ -25,7 +35,7 @@ def record_plan(docs: Path) -> None:
     (docs / "plan_lock.json").write_text(json.dumps({"plan_sha256": digest}), encoding="utf-8")
 
 
-@pytest.mark.parametrize("name", ["AUQ_I.xpt", "P_AUQ.xpt", "auq_i.XPT"])
+@pytest.mark.parametrize("name", ["AUQ_I.xpt", "P_AUQ.xpt", "renamed.xpt"])
 def test_confirmation_answers_are_removed_while_the_plan_is_a_draft(docs: Path, name: str) -> None:
     assert list(da.load_questionnaire(Path(name), docs)) == ["SEQN", "AUQ054"]
 

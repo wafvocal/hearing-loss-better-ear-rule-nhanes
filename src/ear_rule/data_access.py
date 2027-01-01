@@ -15,8 +15,9 @@ import pandas as pd
 
 # Hearing questions that test the hypotheses: better-ear items, noise (two wordings), frustration.
 CLOSED_COLUMNS = frozenset({"AUQ060", "AUQ070", "AUQ080", "AUQ090", "AUQ100", "AUQ101", "AUQ110"})
-# Questionnaire files of the two confirmation surveys: 2015-16 and 2017-March 2020.
-CONFIRMATION_FILES = frozenset({"AUQ_I", "P_AUQ"})
+# Respondent numbers of the 2011-12 pilot survey (DEMO_G). Any other respondent is treated as
+# confirmation data, so a renamed or copied file stays closed as well.
+PILOT_RESPONDENTS = (62161, 71916)
 
 
 class PlanLockError(RuntimeError):
@@ -43,6 +44,6 @@ def answers_are_open(docs: Path) -> bool:
 def load_questionnaire(path: Path, docs: Path) -> pd.DataFrame:
     """Return one questionnaire file, leaving out closed columns while the plan is a draft."""
     table = pd.read_sas(path, format="xport")
-    if path.stem.upper() in CONFIRMATION_FILES and not answers_are_open(docs):
+    if not table["SEQN"].between(*PILOT_RESPONDENTS).all() and not answers_are_open(docs):
         return table.drop(columns=[c for c in table.columns if c in CLOSED_COLUMNS])
     return table
