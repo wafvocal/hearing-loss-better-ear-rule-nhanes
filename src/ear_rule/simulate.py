@@ -54,7 +54,8 @@ class World:
     by_cutoff: bool = False  # the effect differs by cutoff of the scale, as in the pilot
 
 
-def _columns(table: pd.DataFrame, world: World) -> Floats:
+def model_columns(table: pd.DataFrame, world: World) -> Floats:
+    """Return the model columns of a world: sex, age, tinnitus if asked, and hearing."""
     decades = (np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45) / 10
     ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
     # the three people with an unknown tinnitus answer are simulated as having none
@@ -69,7 +70,7 @@ def _columns(table: pd.DataFrame, world: World) -> Floats:
 def log_odds(world: World, pilot: ear_weight.Group, level: Floats, table: pd.DataFrame) -> Floats:
     """Return the log odds of exceeding each cutoff, one column per cutoff."""
     include = pilot.table["included"].to_numpy(bool)
-    x, target = _columns(pilot.table, world), _columns(table, world)
+    x, target = model_columns(pilot.table, world), model_columns(table, world)
     cutoffs = np.unique(level[np.isfinite(level)])[:-1]
     if not world.by_cutoff:
         fit = fit_ordinal(x, level, pilot.design, include)

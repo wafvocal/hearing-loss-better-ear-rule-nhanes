@@ -12,15 +12,15 @@
     "score": {
       "all respondents": 2.197537296032051,
       "without device users": 2.269715390254052,
-      "adjusted for tinnitus": 1.8183916815483379,
-      "adjusted for tinnitus and infections": 1.4850296181001381,
+      "adjusted for tinnitus": 1.8185809460960471,
+      "adjusted for tinnitus and infections": 1.3445912409581573,
       "without possible cross-hearing": 4.250146841267187
     },
     "shape": {
       "all respondents": 1.120913486908924,
       "without device users": 0.6283695990148102,
-      "adjusted for tinnitus": 0.6451293536947051,
-      "adjusted for tinnitus and infections": 0.3064439651114815,
+      "adjusted for tinnitus": 0.6451773646880896,
+      "adjusted for tinnitus and infections": 0.6056562096128714,
       "without possible cross-hearing": 1.2968155284798661
     }
   },
@@ -56,5 +56,14 @@
     1.7894170469111856,
     2.6380985330005022
   ],
+  "deviance_with_ears_at_5_to_1": {
+    "straight line": 9144.06747003866,
+    "square root": 9054.017457195197,
+    "score curve": 9034.639475588823,
+    "ear curve": 8988.176792585435,
+    "plain dB": 9028.033132440994,
+    "starts at 15 dB": 9071.215546383572,
+    "starts at 35 dB": 9234.502528524517
+  },
   "t_equal_weights": 2.938542256480498
 }
