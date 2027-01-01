@@ -4,6 +4,7 @@ These exploratory scripts produced the pilot and simulation figures in the analy
 
 | Script | Produces | Example arguments |
 |---|---|---|
+| `sample_counts.py` | Sample sizes, missing retests and large ear gaps in each survey | none |
 | `pilot_shares.py` | Worse-ear share for four outcomes, 2011-12 | `ama` |
 | `interval_check.py` | Corrected intervals for the pilot shares, 2011-12 | none |
 | `bias_checks.py` | Effect of the 25 dB cutoff and of measurement error | `floor` or `sim` |
