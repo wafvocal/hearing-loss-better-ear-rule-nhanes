@@ -94,6 +94,24 @@ Power was simulated with the real hearing levels and survey design. Each figure 
 | 0.35 | 50% | 28% |
 | 0.49 | 93% | 44% |
 
+## How the result will be read
+
+The conclusion is fixed in advance for every outcome. The first row that applies gives the conclusion, and "passes" means the primary test meets its threshold.
+
+| Result | Conclusion |
+|---|---|
+| The two surveys differ from each other (two-sided 5%) | Each survey is reported alone, and no national conclusion is drawn |
+| The test passes with and without hearing-device users, after adjusting for tinnitus, and in the shape check | The worse ear counts for more than the one sixth the formula gives it |
+| The test passes with and without device users but fails the tinnitus adjustment or the shape check | The formula misses information in the worse ear; the weight, the starting level or ear disease could explain it |
+| The test passes only with device users, or only without them | The result depends on device users and is unconfirmed |
+| The worse-ear coefficient is below zero (one-sided 2.5%) | The worse ear counts for less than one sixth |
+| The test fails, and a worse-ear share of 0.35 is ruled out | The data are consistent with 5:1, and a share of 0.35 or more is unlikely |
+| Any other result | Inconclusive, reported with the range of shares the data allow |
+
+The shape check repeats the test while letting frustration rise in any pattern within each ear, so that a different starting level can no longer pass for a different weight. Its power is lower, at 32% to 77% for a share of 0.49. Its false positives stayed between 3% and 10% in eight of nine simulated settings and reached 16% in the ninth.
+
+Support for 5:1 is harder to obtain than evidence against it. If 5:1 is true, the study would rule out a share of 0.35 in 64% of runs for a straight-line effect and 24% for a curved one. A failed test alone will therefore be called inconclusive.
+
 ## Method
 
 1. Commit the analysis plan to the public repository and tag it `plan-v1.0` before opening the confirmation answers. The plan declares the pilot and prior publications.
