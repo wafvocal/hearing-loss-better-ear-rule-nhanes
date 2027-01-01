@@ -53,6 +53,9 @@ def block(task: tuple[int, int, int]) -> tuple[int, dict[str, int]]:
 
 def main(runs: int, size: int = 50) -> None:
     """Share the runs among processes and add up the counts."""
+    if runs < size or runs % size:
+        msg = f"The number of runs must be a multiple of {size}, so that every run is counted."
+        raise ValueError(msg)
     tasks = [(i, part, size) for part in range(runs // size) for i in range(len(WORLDS))]
     totals: list[dict[str, int]] = [{} for _ in WORLDS]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
