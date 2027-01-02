@@ -2,7 +2,9 @@
 
 import json
 import shutil
+from collections.abc import Callable
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -38,7 +40,8 @@ def test_both_versions_agree_on_the_invented_surveys(
     stored = tmp_path / "sample_counts.json"
     stored.write_text(json.dumps(count_sample.main()), encoding="utf-8")
     found = audit_counts.audit(stored, project.data, project.docs)
-    assert found == {"figures_that_agree": 80, "figures_still_closed": 6}
+    assert found["figures_that_agree"] == 224
+    assert found["figures_still_closed"] == 6
 
 
 def test_a_changed_level_in_a_copy_is_caught(
@@ -92,6 +95,33 @@ def test_an_error_in_the_package_is_caught(
     assert figure in disputed(project.data, project.docs)
 
 
+@pytest.mark.parametrize(
+    ("column", "spoil"),
+    [
+        ("male", lambda t: 1 - t["male"]),
+        ("stratum", lambda t: t["unit"]),
+        ("tinnitus", lambda t: t["tinnitus"].shift(1)),
+        ("high_worse", lambda t: t["high_better"]),
+        ("weight", lambda t: t["weight"].sample(frac=1, random_state=1)),
+        ("device_or_unknown", lambda t: t["device_or_unknown"] & False),
+    ],
+)
+def test_an_error_in_a_model_value_is_caught(
+    project: Project,
+    monkeypatch: pytest.MonkeyPatch,
+    column: str,
+    spoil: Callable[[pd.DataFrame], pd.Series],
+) -> None:
+    original = surveys.load_survey
+
+    def spoiled(*arguments: Any) -> pd.DataFrame:
+        table = original(*arguments)
+        return table.assign(**{column: spoil(table).to_numpy()})
+
+    monkeypatch.setattr(surveys, "load_survey", spoiled)
+    assert "total_by_respondent" in disputed(project.data, project.docs)
+
+
 def test_a_difference_stops_the_audit(
     project: Project, tmp_path: Path
 ) -> None:
@@ -130,4 +160,4 @@ def test_the_real_counts_agree_with_the_stored_ones() -> None:
     found = audit_counts.audit(
         RESULTS / "sample_counts.json", REAL, audit_counts.DOCS
     )
-    assert found["figures_that_agree"] == 80
+    assert found["figures_that_agree"] == 224

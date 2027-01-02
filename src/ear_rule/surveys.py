@@ -111,7 +111,8 @@ def load_survey(
     Examined people outside the group stay in the table, because the
     survey design needs them for a correct variance. The hearing file
     lists everyone due a test, so ``eligible`` counts them and
-    ``tested`` marks those with at least one level on record. Outcome
+    ``tested`` marks those whose record holds any entry, which can be
+    the code for a level that was not obtained. Outcome
     columns are added only on request and pass the plan lock.
     """
     files = read_files(survey, data, docs, outcomes)

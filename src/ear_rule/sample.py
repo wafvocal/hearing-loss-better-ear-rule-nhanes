@@ -24,7 +24,7 @@ STEPS: Mapping[str, tuple[str, str]] = {
         "In the study's age range",
         "Ages outside 20 to 69, or under 70 in 2017-2020",
     ),
-    "tested": ("With a hearing test", "People with a blank hearing record"),
+    "tested": ("With a hearing record", "People with a blank hearing record"),
     "both_ears_complete": (
         "Both ears complete at 0.5, 1, 2 and 3 kHz",
         "People with at least one of the eight levels missing",

@@ -10,17 +10,22 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from ear_rule import hearing, sample, surveys
+from ear_rule import hearing, sample, starting_level, surveys
 from ear_rule.data_access import read_columns
 from ear_rule.hearing import LOW_FENCE, impairment
 from ear_rule.runs import record
 from run_simulations import DATA, DOCS, ROOT
 
 ALL = (surveys.PILOT, *surveys.CONFIRMATION)
+MODEL_INPUTS = (
+    *("weight", "stratum", "unit", "age", "male"),
+    *("better", "worse", "high_better", "high_worse"),
+    *("tinnitus", "infections", "device_or_unknown"),
+)
 PAGE = """# From the survey files to each analysis
 
 These tables show how many people each step keeps, with the share of the \
-step above in brackets. The frustration answers of the two later surveys \
+step above in parentheses. The frustration answers of the two later surveys \
 stay closed until the analysis plan is tagged, so their analysis counts \
 are marked as closed.
 
@@ -86,6 +91,39 @@ def count(survey: surveys.Survey) -> dict[str, int]:
             ).sum()
         ),
         **retests(survey, kept["respondent"]),
+    }
+
+
+def model_inputs(survey: surveys.Survey) -> dict[str, Any]:
+    """Return totals of every value the models use, in two groups.
+
+    The second total multiplies each value by the respondent number, so
+    it changes when a value is matched to the wrong person.
+    """
+    answers = (surveys.FRUSTRATION,) if survey is surveys.PILOT else ()
+    table = surveys.load_survey(survey, DATA, DOCS, answers)
+    values = table[
+        [c for c in MODEL_INPUTS if table[c].notna().any()]
+    ].astype(float)
+    if answers:
+        values["frustration"] = surveys.frustration_level(
+            table[surveys.FRUSTRATION]
+        )
+    groups = {
+        "both_ears_complete": table["included"],
+        "score_zero": starting_level.scores_zero(table),
+    }
+    return {
+        name: {
+            column: {
+                "total": float(values.loc[kept, column].sum()),
+                "total_by_respondent": float(
+                    (values[column] * table["respondent"])[kept].sum()
+                ),
+            }
+            for column in values
+        }
+        for name, kept in groups.items()
     }
 
 
@@ -158,6 +196,7 @@ def main() -> dict[str, Any]:
             )
             for s in ALL
         },
+        "model_inputs": {s.name: model_inputs(s) for s in ALL},
         "pilot_answers": pilot_answers(),
         "pilot_weighted_shares": weighted_shares(),
     }

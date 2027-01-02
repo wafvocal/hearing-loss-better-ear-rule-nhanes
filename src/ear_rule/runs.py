@@ -22,11 +22,12 @@ from typing import Any
 
 from ear_rule.data_files import changed_files
 
-PACKAGES = ("numpy", "pandas", "pyreadstat", "scipy")
+PACKAGES = ("duckdb", "numpy", "pandas", "pyreadstat", "scipy")
 # What decides a result, besides the data.
 CODE = (
     "src",
     "scripts",
+    "sql",
     "pyproject.toml",
     "uv.lock",
 )

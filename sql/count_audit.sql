@@ -1,12 +1,16 @@
 -- Counts the sample a second time, straight from the survey files.
 --
--- The package counts the same people in Python. This script was written
--- from the rules in docs/ANALYSIS_PLAN.md and shares no code with the
--- package, so an error in one version shows up as a difference.
+-- The package counts the same people in Python. These DuckDB queries
+-- apply the rules in docs/ANALYSIS_PLAN.md and docs/NUMBERS.md again, so
+-- a counting error in one version shows up as a difference. A rule that
+-- both versions misread would pass.
+--
+-- DuckDB lets a column defined in a SELECT be used later in the same
+-- SELECT, and several queries below rely on that.
 --
 -- scripts/audit_counts.py fills four tables before this script runs:
---   person (survey, id, status, weight, age)   one row per respondent
---   answer (survey, id, device, tinnitus, frustration)
+--   person (survey, id, status, weight, stratum, unit, age, sex)
+--   answer (survey, id, device, tinnitus, infections, frustration)
 --   listed (survey, id)                        people in the hearing file
 --   reading (survey, id, name, code)           one row per filled cell of
 --                                              the 28 columns in use
@@ -90,9 +94,15 @@ SELECT
     id,
     CASE WHEN count(low_tones) = 2 THEN min(low_tones) END AS better,
     CASE WHEN count(low_tones) = 2 THEN max(low_tones) END AS worse,
-    count(high_tones) = 2 AS high_tones_known,
-    least(greatest(1.5 * (better - 25), 0), 100) AS better_points,
-    least(greatest(1.5 * (worse - 25), 0), 100) AS worse_points,
+    CASE WHEN count(high_tones) = 2 THEN min(high_tones) END AS high_better,
+    CASE WHEN count(high_tones) = 2 THEN max(high_tones) END AS high_worse,
+    -- least() and greatest() skip NULL, so a missing level needs a CASE.
+    CASE WHEN better IS NOT NULL
+        THEN least(greatest(1.5 * (better - 25), 0), 100)
+    END AS better_points,
+    CASE WHEN worse IS NOT NULL
+        THEN least(greatest(1.5 * (worse - 25), 0), 100)
+    END AS worse_points,
     (5 * better_points + worse_points) / 6 AS ama_score
 FROM ear_level
 GROUP BY ALL;
@@ -131,6 +141,10 @@ SELECT
     p.survey,
     p.id,
     p.weight,
+    p.stratum,
+    p.unit,
+    p.age,
+    p.sex = 1 AS male,
     p.status = 2 AS examined,
     examined AND p.age BETWEEN s.youngest AND s.oldest AS in_age_range,
     in_age_range AND l.id IS NOT NULL AS due,
@@ -140,9 +154,14 @@ SELECT
     e.better,
     e.worse,
     e.better_points <> e.worse_points AS unequal,
-    e.high_tones_known,
+    e.high_better,
+    e.high_worse,
+    e.high_worse IS NOT NULL AS high_tones_known,
     coalesce(a.tinnitus IN (1, 2), false) AS tinnitus_known,
     coalesce(a.device = 1, false) AS device_user,
+    a.device IS DISTINCT FROM 2 AS device_or_unknown,
+    a.tinnitus = 1 AS tinnitus,
+    a.infections = 1 AS infections,
     t.required,
     t.absent,
     t.wide_gap,
@@ -201,6 +220,50 @@ SELECT
     sum(absent) FILTER (complete)::BIGINT AS retests_absent
 FROM study
 GROUP BY survey;
+
+-- Totals of every value the models use, in the whole analysis group and
+-- among people with a score of zero. The second total multiplies each
+-- value by the respondent number, so a value that belongs to someone
+-- else changes it even when the plain total stays the same.
+CREATE VIEW model_inputs AS
+WITH value AS (
+    UNPIVOT (
+        SELECT
+            survey,
+            id,
+            score_zero,
+            weight,
+            stratum::DOUBLE AS stratum,
+            unit::DOUBLE AS unit,
+            age::DOUBLE AS age,
+            male::INTEGER::DOUBLE AS male,
+            better,
+            worse,
+            high_better,
+            high_worse,
+            tinnitus::INTEGER::DOUBLE AS tinnitus,
+            infections::INTEGER::DOUBLE AS infections,
+            device_or_unknown::INTEGER::DOUBLE AS device_or_unknown,
+            frustration::DOUBLE AS frustration
+        FROM study
+        WHERE complete
+    )
+    ON COLUMNS(* EXCLUDE (survey, id, score_zero))
+    INTO NAME variable VALUE amount
+),
+grouped AS (
+    SELECT 'both_ears_complete' AS people, * FROM value
+    UNION ALL
+    SELECT 'score_zero' AS people, * FROM value WHERE score_zero
+)
+SELECT
+    survey,
+    people,
+    variable,
+    sum(amount) AS total,
+    sum(amount * id) AS total_by_respondent
+FROM grouped
+GROUP BY ALL;
 
 -- The pilot people with both ears complete and a frustration answer.
 CREATE VIEW answered AS

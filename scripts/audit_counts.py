@@ -1,9 +1,9 @@
 """Counts the sample again in SQL and compares the two versions.
 
-The SQL version reads the demographics and hearing files with pandas,
-where the package uses pyreadstat, and its settings are typed again from
-the analysis plan. The questionnaires pass through the package's lock,
-so the closed frustration answers stay closed here as well.
+The SQL version reads the pilot files and every demographics and hearing
+file with pandas, where the package uses pyreadstat. The questionnaires
+of the two later surveys pass through the package's lock instead, so
+their closed answers stay closed here as well.
 """
 
 import json
@@ -16,33 +16,45 @@ import duckdb
 import pandas as pd
 
 from ear_rule.data_access import read_columns
-from ear_rule.runs import record
+from ear_rule.runs import record, text_digest
 from run_simulations import DATA, DOCS, ROOT
 
 QUERIES = ROOT / "sql" / "count_audit.sql"
 # The files, weight and device question of each survey. Only the pilot's
 # frustration answers are open.
-SOURCES = {
+SOURCES: dict[str, tuple[str, str, str, str, str, str | None]] = {
     "2011-12": ("DEMO_G", "AUQ_G", "AUX_G", "WTMEC2YR", "AUQ146", "AUQ110"),
     "2015-16": ("DEMO_I", "AUQ_I", "AUX_I", "WTMEC2YR", "AUQ146", None),
     "2017-20": ("P_DEMO", "P_AUQ", "P_AUX", "WTMECPRP", "AUQ147", None),
 }
+# Survey values are 0 or far above this.
+SMALLEST_VALUE = 1e-70
 # First readings and retests at 0.5 to 8 kHz. The second reading at 1
 # kHz has the code 1K2 and stays out.
 READINGS = "AUX(U(500|1K1|[23468]K)|R(5C|1K1|[23468]K))[RL]"
 TABLES = """
 CREATE TABLE person (
-    survey TEXT, id INTEGER, status INTEGER, weight DOUBLE, age INTEGER
+    survey TEXT, id INTEGER, status INTEGER, weight DOUBLE,
+    stratum INTEGER, unit INTEGER, age INTEGER, sex INTEGER,
+    PRIMARY KEY (survey, id)
 );
 CREATE TABLE answer (
     survey TEXT, id INTEGER, device INTEGER, tinnitus INTEGER,
-    frustration INTEGER
+    infections INTEGER, frustration INTEGER,
+    PRIMARY KEY (survey, id)
 );
-CREATE TABLE listed (survey TEXT, id INTEGER);
-CREATE TABLE reading (survey TEXT, id INTEGER, name TEXT, code INTEGER);
+CREATE TABLE listed (
+    survey TEXT, id INTEGER, PRIMARY KEY (survey, id)
+);
+CREATE TABLE reading (
+    survey TEXT, id INTEGER, name TEXT, code INTEGER,
+    PRIMARY KEY (survey, id, name)
+);
 """
-# Largest difference allowed between two weighted shares.
-TOLERANCE = 1e-12
+# The columns that name one line of the model inputs.
+PLACES = ("survey", "people", "variable")
+# Largest relative difference allowed, for rounding in sums.
+TOLERANCE = 1e-10
 
 Figures = dict[str, float | None]
 
@@ -51,29 +63,43 @@ class CountsDisagreeError(RuntimeError):
     """Raised when the SQL counts differ from the stored ones."""
 
 
+def read_whole(path: Path) -> pd.DataFrame:
+    """Return every column of a file that holds no closed answer.
+
+    The pandas reader turns a zero into a tiny positive number, so
+    values that small become zero again.
+    """
+    table = pd.read_sas(path, format="xport", encoding="latin-1")
+    numbers = table.select_dtypes("number")
+    return numbers.mask(numbers.abs() < SMALLEST_VALUE, 0.0)
+
+
 def fill(db: duckdb.DuckDBPyConnection, data: Path, docs: Path) -> None:
     """Load the files of the three surveys into the four tables."""
     db.execute(TABLES)
     for survey, source in SOURCES.items():
         people, questions, tests, weight, device, frustration = source
-        for name, file in (("people", people), ("tests", tests)):
-            table = pd.read_sas(
-                data / f"{file}.xpt", format="xport", encoding="latin-1"
-            )
-            db.register(name, table)
-        asked = [device, "AUQ191", *([frustration] if frustration else [])]
+        infections = None if survey == "2017-20" else "AUQ136"
+        asked = [c for c in (device, "AUQ191", infections, frustration) if c]
+        db.register("people", read_whole(data / f"{people}.xpt"))
+        db.register("tests", read_whole(data / f"{tests}.xpt"))
+        path = data / f"{questions}.xpt"
         db.register(
-            "questions", read_columns(data / f"{questions}.xpt", asked, docs)
+            "questions",
+            read_whole(path)
+            if survey == "2011-12"
+            else read_columns(path, asked, docs),
         )
         db.execute(
             "INSERT INTO person "
-            f"SELECT ?, SEQN, RIDSTATR, {weight}, RIDAGEYR FROM people",
+            f"SELECT ?, SEQN, RIDSTATR, {weight}, SDMVSTRA, SDMVPSU, "
+            "RIDAGEYR, RIAGENDR FROM people",
             [survey],
         )
         db.execute(
             "INSERT INTO answer "
-            f"SELECT ?, SEQN, {device}, AUQ191, {frustration or 'NULL'} "
-            "FROM questions",
+            f"SELECT ?, SEQN, {device}, AUQ191, {infections or 'NULL'}, "
+            f"{frustration or 'NULL'} FROM questions",
             [survey],
         )
         db.execute("INSERT INTO listed SELECT ?, SEQN FROM tests", [survey])
@@ -101,6 +127,9 @@ def count_in_sql(data: Path, docs: Path) -> Figures:
                     else value
                     for name, value in row.items()
                 }
+        for row in db.table("model_inputs").df().to_dict("records"):
+            place = "/".join(row.pop(k) for k in PLACES)
+            figures |= {f"model_inputs/{place}/{k}": row[k] for k in row}
         for view in ("pilot_answers", "pilot_weighted_shares"):
             (row,) = db.table(view).df().to_dict("records")
             figures |= {f"{view}/{name}": n for name, n in row.items()}
@@ -132,9 +161,10 @@ def differences(python: Figures, sql: Figures) -> list[str]:
     return lines
 
 
-def audit(stored: Path, data: Path, docs: Path) -> dict[str, int]:
+def audit(stored: Path, data: Path, docs: Path) -> dict[str, int | str]:
     """Return how many figures agree, and raise if any differs."""
-    python = flatten(json.loads(stored.read_text(encoding="utf-8")))
+    text = stored.read_text(encoding="utf-8")
+    python = flatten(json.loads(text))
     disputed = differences(python, count_in_sql(data, docs))
     if disputed:
         raise CountsDisagreeError("\n".join(disputed))
@@ -142,12 +172,15 @@ def audit(stored: Path, data: Path, docs: Path) -> dict[str, int]:
     return {
         "figures_that_agree": len(python) - closed,
         "figures_still_closed": closed,
+        "audited_file_sha256": text_digest(text),
     }
 
 
 if __name__ == "__main__":
     with record("count_audit", ROOT) as run:
         found = audit(ROOT / "results" / "sample_counts.json", DATA, DOCS)
-        run.counts.update(found)
+        run.counts.update(
+            {k: n for k, n in found.items() if isinstance(n, int)}
+        )
         run.save("count_audit.json", found)
         print(found)
