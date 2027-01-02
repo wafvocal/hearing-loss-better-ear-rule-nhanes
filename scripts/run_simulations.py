@@ -1,4 +1,8 @@
-"""Runs every simulated world and writes results/simulations.json."""
+"""Simulates the earlier ear-weight test, for results/simulations.json.
+
+These simulations showed that the data cannot settle the ear weight,
+which is why the plan now reports a range of shares.
+"""
 
 import os
 

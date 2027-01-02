@@ -1,9 +1,8 @@
-"""Runs the ear-weight tests on the 2011-12 pilot."""
+"""Reproduces the ear-weight figures of the 2011-12 pilot."""
 
 import os
 
-# Several threads change the last digits.
-# One thread each, so parallel runs neither compete nor vary.
+# One thread, because several threads change the last digits.
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["OMP_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"

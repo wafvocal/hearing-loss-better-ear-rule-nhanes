@@ -1,4 +1,4 @@
-"""The ear-weight tests must find the truth in invented surveys."""
+"""The ear-weight models must recover the truth of invented surveys."""
 
 from dataclasses import replace
 from itertools import product
@@ -169,7 +169,7 @@ BASE = e.Findings(UP, UP, UP, FLAT, 0.5, FLAT)
             {"everyone": FLAT, "against_large_share": DOWN},
             e.Conclusion.LARGE_SHARE_RULED_OUT,
         ),
-        (  # the adjusted test also rejects one sixth, so 5:1 is not supported
+        (  # the adjusted test also rejects one sixth, so no row applies
             {
                 "everyone": FLAT,
                 "with_tinnitus": DOWN,

@@ -1,4 +1,10 @@
-"""The tests of the ear weight, as the analysis plan defines them."""
+"""The ear-weight models and the range of worse-ear shares they allow.
+
+The plan reports the range of shares the data allow. The decision table
+of an earlier ear-weight test is kept below, because its simulations
+are the evidence that led the plan to replace it; ruling out a share
+says nothing for or against 5:1.
+"""
 
 from collections.abc import Sequence
 from dataclasses import dataclass
@@ -15,7 +21,7 @@ from ear_rule.surveys import OLDEST_AGE, Survey
 
 Test = Literal["score", "shape"]
 RULE_SHARE = 1 / 6  # the worse ear's share in the AMA formula
-# A share this large must be ruled out before the data support 5:1.
+# The large share that the earlier ear-weight test tried to rule out.
 LARGE_SHARE = 0.35
 ALPHA = 0.025  # one-sided
 DIFFERENCE_ALPHA = 0.05  # two-sided, for a difference between the surveys
@@ -184,7 +190,7 @@ class Group:
 
 @dataclass(frozen=True)
 class Findings:
-    """The results that decide the conclusion about the ear weight.
+    """The results behind the earlier ear-weight test's conclusion.
 
     The first five come from the shape test, which allows any starting
     level and any curve. The last comes from the score test and answers
@@ -201,18 +207,18 @@ class Findings:
 
 
 class Conclusion(StrEnum):
-    """The rows of the decision table, in the order they are checked."""
+    """The rows of the earlier test's table, in the order checked."""
 
     SURVEYS_DIFFER = "surveys differ"
     WORSE_EAR_COUNTS_MORE = "worse ear counts for more"
     MORE_UNCONFIRMED = "more, but tinnitus or device users could explain it"
     WORSE_EAR_COUNTS_LESS = "worse ear counts for less"
-    LARGE_SHARE_RULED_OUT = "0.35 ruled out, 5:1 allowed"
+    LARGE_SHARE_RULED_OUT = "0.35 ruled out"
     INCONCLUSIVE = "inconclusive"
 
 
 def evaluate(groups: Sequence[Group], levels: Sequence[Floats]) -> Findings:
-    """Run every test the decision table needs on two surveys."""
+    """Run every test the earlier table needs on two surveys."""
     pairs = list(zip(groups, levels, strict=True))
     tinnitus, no_devices = ("tinnitus",), ("device_or_unknown",)
     each = [g.estimate(y, "shape") for g, y in pairs]
@@ -239,7 +245,7 @@ def evaluate(groups: Sequence[Group], levels: Sequence[Floats]) -> Findings:
 
 
 def conclude(found: Findings) -> Conclusion:
-    """Return the first row of the decision table that applies."""
+    """Return the first row of the earlier table that applies."""
     if found.surveys_differ_p < DIFFERENCE_ALPHA:
         return Conclusion.SURVEYS_DIFFER
     if found.everyone.above:
