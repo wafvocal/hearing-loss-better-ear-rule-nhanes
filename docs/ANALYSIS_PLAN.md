@@ -8,7 +8,7 @@ The American Medical Association (AMA) formula gives a hearing impairment of zer
 
 The score does separate people: 58% of adults with a score above zero are ever frustrated in conversation because of their hearing, compared with 25% of those at zero. Even so, the group at zero holds 75% of all frustrated adults (70% to 79%). A score with no link to frustration would leave 87% of them there, so part of that 75% reflects the size of the group alone. If frustration also rises with hearing loss inside this group, the formula misses part of what people report.
 
-US federal workers' compensation uses this formula for hearing loss in both ears. The [claims manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB and multiplies by 1.5 to get a percentage. It then multiplies the better ear's percentage by five, adds the worse ear's, and divides by six. The worse ear therefore counts for one sixth of the score, a share of 0.17, and this page calls that weighting 5:1. When an award for one ear alone would be larger, [that award is paid](https://www.dol.gov/sites/dolgov/files/ecab/decisions/2019/Dec/18-0752.pdf).
+US federal workers' compensation uses this formula for hearing loss in both ears. The [claims manual](https://www.dol.gov/agencies/owcp/FECA/regs/compliance/DFECfolio/FECA-PT3) averages each ear at 0.5, 1, 2 and 3 kHz, subtracts 25 dB and multiplies by 1.5 to get a percentage. It then multiplies the better ear's percentage by five, adds the worse ear's, and divides by six. The worse ear counts for one sixth of the score, a share of 0.17, and this page calls that weighting 5:1. When an award for one ear alone would be larger, [that award is paid](https://www.dol.gov/sites/dolgov/files/ecab/decisions/2019/Dec/18-0752.pdf).
 
 Other systems have moved the limit for normal hearing. An expert group [proposed lowering it from 25 to 20 dB](https://doi.org/10.2471/BLT.19.230367) for the World Health Organization (WHO) grades.
 
@@ -154,7 +154,7 @@ A test "passes" when its estimate is above zero by more than this threshold allo
 | The upper limit of the odds ratio is below 1.25 per 10 dB | Any link below 25 dB is small or absent |
 | Any other result | Inconclusive, reported with the interval |
 
-The 2015-16 main test is the primary test of the study. The adjusted version and question 2 open only if it passes, and each keeps its own 2.5% error rate. The chance of a false claim on at least one of them can therefore approach 5%. The conclusion for ages 70 and over is secondary and adds its own 2.5%.
+The 2015-16 main test is the primary test of the study. The adjusted version and question 2 open only if it passes, and each keeps its own 2.5% error rate. The chance of a false claim on at least one of them can approach 5%. The conclusion for ages 70 and over is secondary and adds its own 2.5%.
 
 The limit of 1.25 is a judgment made for this project, with no published standard behind it. In a group where 25% are ever frustrated, that odds ratio would raise the share to 29% for a 10 dB difference in hearing.
 
@@ -177,9 +177,9 @@ Simulations with invented answers show how often each conclusion is reached. The
 | Setting that matches the pilot | 1.25 | 37% | 62% | 0% | 1% | 20% |
 | The same with every hearing effect halved | 1.11 | 13% | 53% | 1% | 34% | 9% |
 
-Two kinds of error matter here. A false alarm reports a link that is absent, and a miss fails to report one that is present. The formula's tones have no effect below 25 dB in the first eight settings, so any link reported there as remaining after adjustment is a false alarm. That happens in 1% to 3% of the 2015-16 runs when tinnitus and high tones are recorded exactly, and in 5% to 7% when they are recorded with error. At ages 70 and over it happens in 2% to 5%.
+These simulations separate two kinds of error. A false alarm reports a link that is absent, and a miss fails to report one that is present. The formula's tones have no effect below 25 dB in the first eight settings, so any link reported there as remaining after adjustment is a false alarm. That happens in 1% to 3% of the 2015-16 runs when tinnitus and high tones are recorded exactly, and in 5% to 7% when they are recorded with error. At ages 70 and over it happens in 2% to 5%. In that older survey the adjusted version also failed to fit in up to 2.2% of the runs of a setting, which counts as falling short. It always fitted in 2015-16.
 
-The main test alone is a weaker guide to the cause. With no link of any kind, it passes in 2.5% of the 2015-16 runs, the rate it was designed for. It passes in 11% to 14% when only tinnitus matters, and in 77% to 80% when high tones matter too. A link found before adjustment therefore says that frustration rises with hearing level, and leaves the reason open.
+The main test alone is a weaker guide to the cause. With no link of any kind, it passes in 2.5% of the 2015-16 runs, the rate it was designed for. It passes in 11% to 14% when only tinnitus matters, and in 77% to 80% when high tones matter too. A link found before adjustment says that frustration rises with hearing level, and leaves the reason open.
 
 These rates also show how far to trust a positive result. Suppose a real remaining effect, as large as in the pilot, and no such effect were equally likely beforehand. A link that remains after adjustment would then be real about 93% of the time, or 86% with 5 dB of error in the high tones. A pass of the main test alone would point to the formula's own tones only 56% of the time. Causes that the survey did not measure, such as noise exposure, are outside all of these rates.
 
@@ -236,7 +236,7 @@ The size of a gain is reported as the share of the challenger's improvement that
 
 The trial shows where the score loses accuracy. Compared with knowing nothing about a person, sex, age and the score together remove 602 units of error, and the challenger removes 46 more. That extra comes from people with a score of zero (62), while everyone else adds a small loss (-16). Keeping the 25 dB start and letting the worse ear take any weight gains 9, less than the 21 gained from a 15 dB start at 5:1. The two choices interact, because equal ears lose 14 at a 25 dB start and add 51 at 15 dB. These differences are small and uncertain.
 
-These figures come from five-fold cross-validation. The people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 56 (-24 to 135), which is compatible with no gain. The score keeps 90% of the challenger's improvement on average, and 88% in the first grouping, with an interval from 63% to 106%.
+The figures in this table come from five-fold cross-validation, where the people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 56 (-24 to 135), which is compatible with no gain. The score keeps 90% of the challenger's improvement on average, and 88% in the first grouping, with an interval from 63% to 106%.
 
 Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain. They use the models trained on the real pilot answers and invent only the later survey.
 
@@ -252,22 +252,29 @@ Simulations with 1,000 runs per row show how often the 2015-16 test would report
 | The same with every hearing effect halved | 4% | 4% | 1% |
 | The same, with more frustration overall in 2015-16 | 58% | 58% | 0% |
 | The same, with less frustration overall in 2015-16 | 8% | 8% | 0% |
+| Score as written, and high tones, with more frustration overall in 2015-16 | 6% | 6% | 0% |
 | Gradual rise from 10 dB, 5:1, with high tones | 70% | 70% | 0% |
 | Gradual rise from 10 dB, equal ears, with high tones | 65% | 65% | 0% |
 
-A claim is unlikely to be false, and a real gain is often missed. In the first four settings, where the formula's tones have no effect below 25 dB, it appears in at most 2% of runs. The requirement that question 1 passes adds little to this, because a trained model with six terms predicts slightly worse than the score when it has nothing to add. For the same reason the whole interval falls below zero in 56% of runs when the score is right.
+The test seldom claims a gain that is absent, and it often misses one that is present. In the first four settings, where the formula's tones have no effect below 25 dB, a claim appears in at most 2% of runs. The rate rises to 6% if high tones matter and adults in 2015-16 also report more frustration overall. The requirement that question 1 passes adds little to this, because a trained model with six terms predicts slightly worse than the score when it has nothing to add. For the same reason the whole interval falls below zero in 56% of runs when the score is right.
 
-The most realistic chance of a claim is about 29%, so an inconclusive result is the likeliest ending. With every hearing effect halved, it falls to 4%. The 29% comes from the setting that matches the pilot, and it moves to 8% or 58% if adults in 2015-16 report less or more frustration overall. The share the score keeps could be shown in nearly all of those runs, with an interval typically 44 points wide. The range of possible gains is therefore the expected product of this question.
+The pilot leaves the chance of a claim wide open. Six settings give invented pilots compatible with the real one on all four figures in the next table, and their chance of a claim runs from 2% to 74%. The setting closest to the pilot on average gives 29%. That figure moves to 8% or 58% if adults in 2015-16 report less or more frustration overall, and to 4% with every hearing effect halved.
 
-Four pilot figures were used to judge how realistic a setting is. Each row below shows the average over 200 pilots invented from that setting.
+The share the score keeps could be shown in nearly all runs of the matching setting, with an interval typically 44 points wide. With every hearing effect halved, it could be shown in only 2% of runs. The range of possible gains is therefore the expected product of this question.
+
+Four pilot figures were used to judge how realistic a setting is. Each row below shows the average over 200 pilots invented from that setting, with the range that holds 95% of them. All six settings listed include the real pilot in all four ranges.
 
 | Setting | Odds ratio, main test | Odds ratio, adjusted | The score's gain over sex and age (x 100,000) | The challenger's gain over the score (x 100,000) |
 |---|---|---|---|---|
 | Real pilot | 1.63 | 1.27 | 419 | 46 |
-| 25 dB, 5:1, and high tones | 1.37 | 1.02 | 389 | 15 |
-| 15 dB, equal ears | 1.52 | 1.42 | 384 | 72 |
-| Gradual rise from 10 dB, 5:1, with high tones | 1.73 | 1.43 | 363 | 107 |
-| Setting that matches the pilot | 1.55 | 1.25 | 400 | 62 |
+| 25 dB, 5:1, and high tones | 1.37 (1.10 to 1.66) | 1.02 (0.78 to 1.27) | 389 (218 to 554) | 15 (-61 to 92) |
+| 15 dB, 5:1 | 1.51 (1.27 to 1.77) | 1.43 (1.15 to 1.80) | 337 (198 to 485) | 90 (21 to 175) |
+| 15 dB, equal ears | 1.52 (1.22 to 1.86) | 1.42 (1.10 to 1.85) | 384 (230 to 559) | 72 (-20 to 171) |
+| Gradual rise from 10 dB, 5:1, with high tones | 1.73 (1.35 to 2.10) | 1.43 (1.12 to 1.80) | 363 (196 to 545) | 107 (4 to 213) |
+| Gradual rise from 10 dB, equal ears, with high tones | 1.71 (1.42 to 2.14) | 1.42 (1.13 to 1.95) | 377 (207 to 566) | 105 (15 to 232) |
+| Setting that matches the pilot | 1.55 (1.30 to 1.86) | 1.25 (0.99 to 1.62) | 400 (249 to 568) | 62 (-25 to 159) |
+
+The first of these settings has no effect of the formula's own tones below 25 dB. The pilot therefore cannot rule out that tinnitus and high tones explain the whole link, although the real adjusted odds ratio of 1.27 lies at the edge of that range.
 
 The 2017-2020 survey is scored with the same stored models as a description only. Its adults are all older than those the models learned from, and in simulations the challenger appeared to win in all 1,000 runs where hearing had no effect at all.
 
@@ -286,11 +293,13 @@ A formula can predict well and still be the wrong one, so this question measures
 | Gradual from 10 dB, 5:1, with high tones | 2% | 33% | 1% | 64% | 85% | 5 |
 | The same without an effect of high tones | 4% | 76% | 0% | 20% | 30% | 6 |
 
-When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The leading formula is within one standard error of the next in 45% to 75% of them, so the lead is often narrow. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
+When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The reverse question matters more to a reader of the results: how likely is a pick to be right? If the four were equally likely beforehand, a pick of 15 dB with equal ears would be right about 54% of the time, and each of the other three about 81% to 83%.
+
+The leading formula is often only slightly ahead, within one standard error of the next in 45% to 75% of runs. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
 
 The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 57% of runs. With the effect of high tones taken out, the rate is 18%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 80% and 38% of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
 
-A wrong pick costs little accuracy, which is why prediction reveals so little about the formula. The average regret is 3 to 8 units when picking on the later survey and 3 to 17 by cross-validation. The score itself adds 419 units to sex and age in the pilot.
+The average cost of picking is small, and it hides a larger cost when the pick is wrong. The average regret over all runs is 3 to 8 units when picking on the later survey and 3 to 17 by cross-validation. In the runs where the pick was worse than the best of the four, it averages 11 to 36 units. That is the same order as the gains of 21 and 46 seen in the pilot.
 
 On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 30 dB with worse-ear shares of 0.10, 1/6, 0.20, 0.25, 0.35 and 0.50. The result is one exploratory figure of prediction error beside how much each formula changes people's scores. Only 475 of the 3,835 pilot adults have ears with unequal scores, so changing the weight alone leaves 88% of scores as they are. Lowering the start at the same slope also lowers the level where a score reaches 100, from 92 to 82 dB, and a second version keeps that level fixed.
 
@@ -359,6 +368,6 @@ The results describe US adults and may differ in other countries. They can infor
 
 ## Code behind these numbers
 
-The code for question 1 is in [starting_level.py](../src/ear_rule/starting_level.py). The prediction figures come from [check_prediction_design.py](../scripts/check_prediction_design.py) and the formula table from [check_formula_recovery.py](../scripts/check_formula_recovery.py). Tested package code will replace both scripts, and every simulation quoted here is run again with it before the tag. [NUMBERS.md](NUMBERS.md) links every setting and figure to its source, and the [pilot](../pilot/) folder keeps the first exploratory scripts. With 1,000 runs per setting, a rate near 5% is uncertain by about 1.4 points either way, and a rate near 50% by about 3 points.
+The code for question 1 is in [starting_level.py](../src/ear_rule/starting_level.py). The prediction figures come from [check_prediction_design.py](../scripts/check_prediction_design.py) and the formula table from [check_formula_recovery.py](../scripts/check_formula_recovery.py). Tested package code will replace both scripts, and every simulation quoted here is run again with it before the tag. [NUMBERS.md](NUMBERS.md) links every setting and figure to its source, and the [pilot](../pilot/) folder keeps the first exploratory scripts. With 1,000 runs per setting, a rate near 5% is uncertain by about 1.4 points either way, and a rate near 50% by about 3 points. The cross-validation rates rest on 200 runs each and are uncertain by 6 to 7 points.
 
 The reviews in [docs/reviews](reviews/) list what changed between drafts and why. [BUILD_PLAN.md](BUILD_PLAN.md) gives the work stages, what the lock covers, and the extensions planned after the core study.

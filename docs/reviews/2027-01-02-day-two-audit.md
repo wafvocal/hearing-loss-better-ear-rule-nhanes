@@ -27,6 +27,10 @@ The sample counts held up, and no test in the plan changed. The largest gaps wer
 | Weighted and unweighted shares were mixed | 30% and 22% were unweighted; with weights they are 36% and 23% | All shares in the pilot section are weighted |
 | Errors in the tinnitus answers were discussed and never simulated | With 20% of answers wrong and 5 dB of error in the high tones, the false alarm rate is 5%; with 8 dB of error alone it is 7% | Three settings are added |
 | The error rate across several tests was unstated | The adjusted version and question 2 each keep 2.5% | The plan names one primary test and states that the combined rate can approach 5% |
+| The 29% chance of a prediction claim was called the most realistic | Six settings are compatible with the pilot, and their chance of a claim runs from 2% to 74% | The plan gives the range and the intervals behind it |
+| The cost of a wrong formula pick was averaged over the right picks as well | The average is 3 to 8 units over all runs, and 11 to 36 when the pick was not the best | Both are given |
+| The chance that a formula pick is right was missing | A pick of 15 dB with equal ears would be right 54% of the time if the four formulas were equally likely | Added for all four |
+| The false claim rate of question 2 assumed equal overall frustration in both surveys | With more frustration in 2015-16 and high tones at work, it is 6% | The setting is added |
 
 ## Code
 
@@ -41,7 +45,7 @@ Sixteen errors were planted in copies of the code after the fixes, one at a time
 | An absent package discarded a finished run | Versions were looked up after the work was done | They are collected at the start |
 | Edits made during a run were missed | The code was compared with its commit at the start only | It is compared again at the end |
 | A failed file swap left a mix of old and new results | The second of three swaps was made to fail | Earlier files are put back |
-| Failed fits of the adjusted version were not reported | Half of them were made to fail, and the record showed no failures | They are stored for each setting |
+| Failed fits of the adjusted version were not reported | The stored simulations held 139 such failures in 28,000 survey runs, all at ages 70 and over and at most 2.2% in any setting | They are stored for each setting, and the plan states them. The conclusions already treated a failed fit as falling short, so no rate changed |
 | The simulation scripts had no tests and no type checks | Coverage measured the package only | Tests cover how runs are counted, and the scripts pass strict type checks |
 
 ## Writing
