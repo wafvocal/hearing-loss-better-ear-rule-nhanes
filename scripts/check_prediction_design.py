@@ -8,9 +8,7 @@ exploratory.
 """
 
 import itertools
-import json
 import os
-import sys
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
@@ -29,7 +27,7 @@ from ear_rule.hearing import LOW_FENCE, impairment
 from ear_rule.ordinal import Design, FitError, Floats, fit_ordinal
 from ear_rule.simulate import OLDEST_PILOT_AGE, World, draw, log_odds
 from ear_rule.starting_level import hearing_effect
-from run_simulations import DATA, RULE, prepare
+from run_simulations import RULE, prepare, save_runs
 
 FORMULAS = {  # start in dB and the worse ear's share
     "25 dB, 5:1": (25.0, RULE),
@@ -328,11 +326,8 @@ def like_pilot(task: tuple[str, int]) -> tuple[str, list[list[float]]]:
     return name, found
 
 
-def main(runs: int, pilot_runs: int = 200) -> None:
-    """Run the simulations and the pilot trial, then save both."""
-    if runs < BLOCK or runs % BLOCK or pilot_runs % PILOT_BLOCK:
-        msg = f"Use a multiple of {BLOCK} runs, so that every run is counted."
-        raise ValueError(msg)
+def main(runs: int, pilot_runs: int = 200) -> tuple[dict[str, Any], dict[str, int]]:
+    """Run the simulations and the pilot trial."""
     scored: dict[str, list[list[dict[str, Any]]]] = {name: [] for name in WORLDS}
     resembling: dict[str, list[list[float]]] = {n: [] for n, (_, s) in WORLDS.items() if s == 0}
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
@@ -369,9 +364,15 @@ def main(runs: int, pilot_runs: int = 200) -> None:
         },
         "pilot": pilot,
     }
-    out = DATA.parents[1] / "results" / "prediction_design.json"
-    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
+    finished = sum(len(found) for found in scored.values())
+    invented = sum(len(found) for found in resembling.values())
+    requested = runs * len(scored) + pilot_runs * len(resembling)
+    return result, {
+        "requested": requested,
+        "finished": finished + invented,
+        "failed": requested - finished - invented,
+    }
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)
+    save_runs("prediction_design", FIRST_SEED, BLOCK, main)

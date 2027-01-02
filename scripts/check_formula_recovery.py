@@ -5,9 +5,7 @@ on the invented pilot and compared in two ways: by their error on the invented 2
 by five-fold cross-validation within the pilot. Writes results/formula_recovery.json.
 """
 
-import json
 import os
-import sys
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
@@ -30,7 +28,7 @@ from check_prediction_design import (
 )
 from ear_rule.ordinal import FitError, Floats, fit_ordinal
 from ear_rule.simulate import UNIT_SPREAD, World, draw, log_odds
-from run_simulations import DATA, RULE
+from run_simulations import RULE, save_runs
 
 WORLDS = {
     "25 dB, 5:1": World("score curve", RULE, tinnitus=True),
@@ -135,26 +133,27 @@ def summary(runs: list[dict[str, Any] | None]) -> dict[str, Any]:
     }
 
 
-def main(runs: int) -> None:
-    """Run every setting and save the results."""
-    if runs < BLOCK or runs % BLOCK:
-        msg = f"The number of runs must be a multiple of {BLOCK}, so that every run is counted."
-        raise ValueError(msg)
+def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
+    """Run every setting."""
     collected: dict[str, list[dict[str, Any] | None]] = {name: [] for name in WORLDS}
     tasks = [(name, part) for part in range(runs // BLOCK) for name in WORLDS]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for name, results in pool.map(block, tasks):
             collected[name] += results
+    settings = {name: summary(found) for name, found in collected.items()}
     result = {
         "runs": runs,
         "first_seed": FIRST_SEED,
         "folds": FOLDS,
         "reference": REFERENCE,
-        "settings": {name: summary(found) for name, found in collected.items()},
+        "settings": settings,
     }
-    out = DATA.parents[1] / "results" / "formula_recovery.json"
-    out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8", newline="\n")
+    return result, {
+        "requested": runs * len(WORLDS),
+        "finished": sum(s["finished"] for s in settings.values()),
+        "failed": sum(s["failed"] for s in settings.values()),
+    }
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)
+    save_runs("formula_recovery", FIRST_SEED, BLOCK, main)

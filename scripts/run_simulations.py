@@ -4,15 +4,17 @@ import os
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
-import json
 import sys
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict
 from functools import cache
 from pathlib import Path
+from typing import Any
 
 from ear_rule import ear_weight, surveys
 from ear_rule.ordinal import Floats
+from ear_rule.runs import record
 from ear_rule.simulate import EAR_WEIGHT_SHAPES, World, run_world
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +28,8 @@ WORLDS = [
     *(World(shape, share, tinnitus=True) for share in (0.35, 0.5, 0.75) for shape in CURVES),
 ]
 FIRST_SEED = 2027
+BLOCK = 50
+FULL = 1000  # runs per setting behind every quoted figure; fewer runs count as a trial
 
 
 @cache
@@ -51,12 +55,31 @@ def block(task: tuple[int, int, int]) -> tuple[int, dict[str, int]]:
     return index, run_world(WORLDS[index], pilot, level, groups, runs, seed)
 
 
-def main(runs: int, size: int = 50) -> None:
-    """Share the runs among processes and add up the counts."""
+def save_runs(
+    name: str,
+    first_seed: int,
+    size: int,
+    simulate: Callable[[int], tuple[dict[str, Any], dict[str, int]]],
+) -> None:
+    """Run the number of simulations given on the command line, then save them with a record.
+
+    ``simulate`` returns the results, and how many runs were requested, finished and failed.
+    """
+    runs = int(sys.argv[1]) if len(sys.argv) > 1 else FULL
     if runs < size or runs % size:
         msg = f"The number of runs must be a multiple of {size}, so that every run is counted."
         raise ValueError(msg)
-    tasks = [(i, part, size) for part in range(runs // size) for i in range(len(WORLDS))]
+    settings = {"runs": runs, "first_seed": first_seed}
+    with record(name, ROOT, settings, trial=runs < FULL) as run:
+        result, run.counts = simulate(runs)
+        if run.counts["requested"] != run.counts["finished"] + run.counts["failed"]:
+            raise RuntimeError(run.counts)
+        run.save(f"{name}.json", result)
+
+
+def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
+    """Share the runs among processes and add up the counts."""
+    tasks = [(i, part, BLOCK) for part in range(runs // BLOCK) for i in range(len(WORLDS))]
     totals: list[dict[str, int]] = [{} for _ in WORLDS]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for index, counts in pool.map(block, tasks):
@@ -66,11 +89,10 @@ def main(runs: int, size: int = 50) -> None:
         {**asdict(world), "counts": dict(sorted(total.items()))}
         for world, total in zip(WORLDS, totals, strict=True)
     ]
-    out = ROOT / "results" / "simulations.json"
-    out.parent.mkdir(exist_ok=True)
-    text = json.dumps({"runs": runs, "first_seed": FIRST_SEED, "worlds": worlds}, indent=2)
-    out.write_text(text + "\n", encoding="utf-8", newline="\n")
+    ended = [sum(total.get(c.value, 0) for c in ear_weight.Conclusion) for total in totals]
+    counts = {"requested": runs * len(WORLDS), "finished": sum(ended), "failed": 0}
+    return {"runs": runs, "first_seed": FIRST_SEED, "worlds": worlds}, counts
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)
+    save_runs("simulations", FIRST_SEED, BLOCK, main)

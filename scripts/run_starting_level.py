@@ -4,9 +4,7 @@ Writes results/starting_level.json. Each world is run the same number of times, 
 in one conclusion per survey, including a failed fit.
 """
 
-import json
 import os
-import sys
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
@@ -22,7 +20,7 @@ from ear_rule.ear_weight import Estimate
 from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
-from run_simulations import DATA, RULE, prepare
+from run_simulations import RULE, prepare, save_runs
 
 MATCHED = World("score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True)
 WORLDS = (  # the first three have no effect of the formula's tones below 25 dB
@@ -144,11 +142,8 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
     return result
 
 
-def main(runs: int) -> None:
-    """Run the pilot and the simulations, then save both."""
-    if runs < BLOCK or runs % BLOCK:
-        msg = f"The number of runs must be a multiple of {BLOCK}, so that every run is counted."
-        raise ValueError(msg)
+def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
+    """Run the pilot and the simulations."""
     pilot, level, groups = prepare()
     totals: list[list[dict[str, float]]] = [[defaultdict(float) for _ in groups] for _ in WORLDS]
     tasks = [(i, part) for part in range(runs // BLOCK) for i in range(len(WORLDS))]
@@ -158,6 +153,7 @@ def main(runs: int) -> None:
                 for name, value in count.items():
                     total[name] += value
     simulated = []
+    failed = 0
     for index, (world, by_survey) in enumerate(zip(WORLDS, totals, strict=True)):
         for survey, total in zip(surveys.CONFIRMATION, by_survey, strict=True):
             ended = sum(total.get(c.value, 0) for c in starting_level.Conclusion)
@@ -168,6 +164,7 @@ def main(runs: int) -> None:
                 for name in ("main", "adjusted")
             }
             counts = {name: int(value) for name, value in sorted(total.items())}
+            failed += counts.get(starting_level.Conclusion.FAILED.value, 0)
             entry = {
                 "survey": survey.name,
                 **asdict(world),
@@ -182,10 +179,13 @@ def main(runs: int) -> None:
         "first_seed": FIRST_SEED,
         "simulated": simulated,
     }
-    text = json.dumps(result, indent=2, default=float)
-    out = DATA.parents[1] / "results" / "starting_level.json"
-    out.write_text(text + "\n", encoding="utf-8", newline="\n")
+    requested = runs * len(WORLDS) * len(groups)
+    return result, {
+        "requested": requested,
+        "finished": requested - failed,
+        "failed": failed,
+    }
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1000)
+    save_runs("starting_level", FIRST_SEED, BLOCK, main)

@@ -1,6 +1,5 @@
 """Runs the plan's tests on the 2011-12 pilot and writes results/pilot.json."""
 
-import json
 from pathlib import Path
 from typing import Any
 
@@ -8,6 +7,7 @@ import numpy as np
 
 from ear_rule import ear_weight, surveys
 from ear_rule.ordinal import Fit, fit_ordinal, jackknife_covariance
+from ear_rule.runs import record
 from ear_rule.simulate import EAR_WEIGHT_SHAPES, World, model_columns
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,8 +22,8 @@ GRID = np.round(np.arange(0.0, 1.0, 0.01), 2)
 MOST_INFLUENTIAL = 150  # people with the worst worse ears, each left out once
 
 
-def main() -> None:
-    """Load the pilot, run every version and save the figures."""
+def main() -> dict[str, Any]:
+    """Load the pilot and run every version of the tests."""
     table = surveys.load_survey(
         surveys.PILOT, ROOT / "data" / "nhanes", ROOT / "docs", (surveys.FRUSTRATION,)
     )
@@ -75,10 +75,11 @@ def main() -> None:
     }
     equal = type(design)(np.ones(len(table)), design.stratum, design.unit)
     result["t_equal_weights"] = fit_ordinal(terms, level, equal, include).t()
-    text = json.dumps(result, indent=2, default=float)
-    (ROOT / "results" / "pilot.json").write_text(text + "\n", encoding="utf-8", newline="\n")
-    print(text)
+    return result
 
 
 if __name__ == "__main__":
-    main()
+    with record("pilot", ROOT) as run:
+        figures = main()
+        run.counts["respondents"] = figures["respondents"]
+        run.save("pilot.json", figures)
