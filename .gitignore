@@ -28,3 +28,7 @@ data/*
 Thumbs.db
 .vscode/
 .idea/
+
+# Trial runs and the local log of every run
+trial/
+logs/
