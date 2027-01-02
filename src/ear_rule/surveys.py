@@ -71,19 +71,23 @@ def load_survey(
     """Return every examined person, with ``included`` marking the analysis group.
 
     Examined people outside the group stay in the table, because the survey design needs them for
-    a correct variance. Outcome columns are added only on request and pass the plan lock.
+    a correct variance. The hearing file lists everyone due a test, so ``eligible`` counts them and
+    ``tested`` marks those with at least one level on record. Outcome columns are added only on
+    request and pass the plan lock.
     """
     files = read_files(survey, data, docs, outcomes)
     table = checks.add_columns(files.demographics, files.answers, survey.questions)
-    tests = files.readings.assign(tested=True)
+    readings = files.readings
+    recorded = readings[hearing.column_names()].notna().any(axis=1)
+    tests = readings.assign(listed=True, tested=recorded)
     table = checks.add_columns(table, tests, survey.hearing_tests)
-    table["tested"] = table["tested"].eq(True)
+    table[["listed", "tested"]] = table[["listed", "tested"]].eq(True)
     table = table.rename(
         columns={survey.weight: "weight", "SDMVSTRA": "stratum", "SDMVPSU": "unit"}
     )
     examined = table["weight"] > 0
-    if (table["tested"] & ~examined).any():
-        msg = f"{survey.hearing_tests} tests people whom {survey.demographics} never examined."
+    if (table["listed"] & ~examined).any():
+        msg = f"{survey.hearing_tests} lists people whom {survey.demographics} never examined."
         raise checks.DataCheckError(msg)
     table = table[examined].reset_index(drop=True)
     levels = hearing.thresholds(table, survey.no_response)
@@ -91,7 +95,7 @@ def load_survey(
     left = hearing.ear_average(levels, "L", hearing.AMA_TONES)
     high_right, high_left = (hearing.ear_average(levels, e, hearing.HIGH_TONES) for e in "RL")
     in_ages = table["RIDAGEYR"].between(*survey.ages)
-    eligible = table["tested"] & in_ages
+    eligible = table["listed"] & in_ages
     return pd.DataFrame(
         {
             "respondent": table["SEQN"],

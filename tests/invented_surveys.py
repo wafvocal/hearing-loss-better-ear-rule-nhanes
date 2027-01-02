@@ -47,6 +47,7 @@ class Truth:
     """What a correct loader must find in one invented survey."""
 
     respondents: list[float]  # examined people, in file order
+    tested: int  # people in the age range with at least one level on record
     in_group: list[bool]  # tested in the age range, with both ears complete
     better: list[float]
     worse: list[float]
@@ -86,7 +87,10 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     untested_ear = rng.random((PEOPLE, 2)) < 0.03
     first = np.where(untested_ear[:, None, :], np.nan, first)
     again = np.where(untested_ear[:, None, :], np.nan, again)
-    tested = examined & (age >= low) & (age <= high) & (rng.random(PEOPLE) < 0.97)
+    blank = rng.random(PEOPLE) < 0.1  # due a test that was never done, as in the real files
+    first[blank] = again[blank] = np.nan
+    due = examined & (age >= low) & (age <= high)
+    tested = due & ~np.isnan(first).all(axis=(1, 2))
 
     final = np.where(np.isnan(again), first, again)
     final = np.where(final == NOT_OBTAINED, np.nan, final)
@@ -126,11 +130,10 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         for i, tone in enumerate(tones)
         for j, side in enumerate("RL")
     }
-    _write(
-        pd.DataFrame({"SEQN": person, **readings})[tested], folder / f"{survey.hearing_tests}.xpt"
-    )
+    _write(pd.DataFrame({"SEQN": person, **readings})[due], folder / f"{survey.hearing_tests}.xpt")
     return Truth(
         person[examined].tolist(),
+        int(tested.sum()),
         complete[examined].tolist(),
         average.min(axis=1)[examined].tolist(),
         average.max(axis=1)[examined].tolist(),

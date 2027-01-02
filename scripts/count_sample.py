@@ -1,20 +1,31 @@
-"""Counts the people at each step and writes results/sample_counts.json.
+"""Counts the people at each step and writes results/sample_counts.json and sample_steps.md.
 
 The hearing tests and ages of all three surveys are open. Frustration answers are counted for the
 pilot only, because those of the two later surveys stay closed.
 """
 
-import json
+from typing import Any
 
 import numpy as np
 import pandas as pd
 
-from ear_rule import hearing, surveys
+from ear_rule import hearing, sample, surveys
 from ear_rule.data_access import read_columns
 from ear_rule.hearing import LOW_FENCE, impairment
-from run_simulations import DATA, DOCS
+from ear_rule.runs import record
+from run_simulations import DATA, DOCS, ROOT
 
-ROOT = DATA.parents[1]
+ALL = (surveys.PILOT, *surveys.CONFIRMATION)
+PAGE = """# From the survey files to each analysis
+
+These tables show how many people each step keeps, with the share of the step above in brackets. \
+The frustration answers of the two later surveys stay closed until the analysis plan is tagged, \
+so their analysis counts are marked as closed.
+
+{tables}
+
+The counts are made by [count_sample.py](../scripts/count_sample.py).
+"""
 
 
 def retests(survey: surveys.Survey, people: pd.Series) -> dict[str, int]:
@@ -48,7 +59,7 @@ def count(survey: surveys.Survey) -> dict[str, int]:
     better, worse = kept["better"], kept["worse"]
     return {
         "examined": len(table),
-        "tested_in_age_range": int(table["eligible"].sum()),
+        "due_a_hearing_test": int(table["eligible"].sum()),
         "both_ears_complete": len(kept),
         "score_zero": int((worse <= LOW_FENCE).sum()),
         "ears_with_unequal_scores": int((impairment(better) != impairment(worse)).sum()),
@@ -108,14 +119,21 @@ def weighted_shares() -> dict[str, float]:
     }
 
 
-if __name__ == "__main__":
-    result = {
-        "surveys": {s.name: count(s) for s in (surveys.PILOT, *surveys.CONFIRMATION)},
+def main() -> dict[str, Any]:
+    """Return every count, for all three surveys and for the pilot answers."""
+    return {
+        "surveys": {s.name: count(s) for s in ALL},
+        "steps": {
+            s.name: sample.count_steps(s, DATA, DOCS, with_answers=s is surveys.PILOT) for s in ALL
+        },
         "pilot_answers": pilot_answers(),
         "pilot_weighted_shares": weighted_shares(),
     }
-    text = json.dumps(result, indent=2)
-    (ROOT / "results" / "sample_counts.json").write_text(
-        text + "\n", encoding="utf-8", newline="\n"
-    )
-    print(text)
+
+
+if __name__ == "__main__":
+    with record("sample_counts", ROOT) as run:
+        counts = main()
+        run.counts.update({name: found["examined"] for name, found in counts["surveys"].items()})
+        run.save("sample_counts.json", counts)
+        run.save("sample_steps.md", PAGE.format(tables=sample.steps_table(counts["steps"])))

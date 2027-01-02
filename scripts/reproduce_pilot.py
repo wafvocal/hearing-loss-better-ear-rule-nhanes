@@ -1,5 +1,9 @@
 """Runs the plan's tests on the 2011-12 pilot and writes results/pilot.json."""
 
+import os
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")  # several threads change the last digits
+
 from pathlib import Path
 from typing import Any
 
