@@ -20,7 +20,7 @@ The analysis plan is approved for the work on the pilot, and two of its nine bui
 
 ## Running it
 
-Running the project needs Python 3.12 and [uv](https://docs.astral.sh/uv/). The first command installs the locked packages, the second downloads the nine NHANES files and checks their checksums, and the third runs the tests.
+Running the project needs Python 3.12 and [uv](https://docs.astral.sh/uv/). The first command installs the locked packages, the second downloads the twelve NHANES files and checks their checksums, and the third runs the tests.
 
 ```powershell
 uv sync --locked

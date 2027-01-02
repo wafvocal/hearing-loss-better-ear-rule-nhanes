@@ -199,6 +199,16 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         pd.DataFrame({"SEQN": person, **readings})[listed],
         folder / f"{survey.hearing_tests}.xpt",
     )
+    items = rng.choice(
+        [0.0, 1.0, 2.0, 3.0, 9.0], (PEOPLE, 9), p=[0.6, 0.2, 0.1, 0.09, 0.01]
+    )
+    _write(
+        pd.DataFrame(
+            {"SEQN": person}
+            | {f"DPQ0{i + 1}0": items[:, i] for i in range(9)}
+        )[examined],
+        folder / f"{survey.depression}.xpt",
+    )
     return Truth(
         person[examined].tolist(),
         int(tested.sum()),

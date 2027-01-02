@@ -77,7 +77,9 @@ def test_the_answers_open_with_the_recorded_plan_and_reach_a_conclusion(
     group = Group.prepare(table, survey)
     main = starting_level.hearing_effect(group, level)
     adjusted = starting_level.hearing_effect(group, level, adjusted=True)
-    full = starting_level.hearing_effect(group, level, confounders=True)
+    full = starting_level.hearing_effect(
+        group, level, extra=surveys.CONFOUNDERS
+    )
     # The invented causes are unrelated to frustration, so the third
     # version stays close to the adjusted one.
     assert abs(full.value - adjusted.value) < adjusted.error
@@ -124,6 +126,27 @@ def load_in_a_run(root: Path) -> None:
         run.save("demo.json", {"people": len(table)})
 
 
+def assert_same(found: object, stored: object, place: str = "") -> None:
+    """Compare nested results, leaving room for the last digits.
+
+    Those digits change with the number of threads.
+    """
+    if isinstance(stored, dict):
+        assert isinstance(found, dict)
+        assert found.keys() == stored.keys(), place
+        for key, value in stored.items():
+            assert_same(found[key], value, f"{place}/{key}")
+    elif isinstance(stored, list):
+        assert isinstance(found, list)
+        assert len(found) == len(stored), place
+        for i, value in enumerate(stored):
+            assert_same(found[i], value, f"{place}/{i}")
+    elif isinstance(stored, float):
+        assert found == pytest.approx(stored, rel=1e-8, abs=1e-10), place
+    else:
+        assert found == stored, place
+
+
 @pytest.mark.skipif(
     not (ROOT / "data" / "nhanes").exists(),
     reason="the NHANES files are kept locally",
@@ -131,8 +154,4 @@ def load_in_a_run(root: Path) -> None:
 def test_the_stored_pilot_figures_are_reproduced() -> None:
     stored = json.loads((ROOT / "results" / "pilot.json").read_text())
     again = json.loads(json.dumps(reproduce_pilot.main()))
-    assert again.keys() == stored.keys()
-    for key in stored:
-        assert json.dumps(again[key], sort_keys=True) == json.dumps(
-            stored[key], sort_keys=True
-        ), key
+    assert_same(again, stored)

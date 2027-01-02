@@ -193,7 +193,7 @@ def record(
             "code": code,
             "python": platform.python_version(),
             "system": platform.platform(),
-            "folder": str(root.resolve()),
+            "folder": root.resolve().name,
             "workers": WORKERS,
             "threads": {name: os.environ.get(name) for name in THREADS},
             "packages": packages,

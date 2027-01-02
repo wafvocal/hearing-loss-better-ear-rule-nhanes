@@ -59,6 +59,7 @@ class Survey:
     asked_infections: bool
     age_squared: bool
     job_noise: str = "AUQ330"  # ever worked in loud noise
+    depression: str = "DPQ_G"  # the file with the PHQ-9 answers
 
 
 PILOT = Survey(
@@ -101,6 +102,7 @@ YOUNGER = Survey(
     True,
     True,
     job_noise="AUQ331",
+    depression="DPQ_I",
 )
 OLDER = Survey(
     "2017-20",
@@ -121,17 +123,19 @@ OLDER = Survey(
     "AUQ147",
     False,
     False,
+    depression="P_DPQ",
 )
 CONFIRMATION = (YOUNGER, OLDER)
 
 
 @dataclass(frozen=True)
 class Files:
-    """The three checked files of one survey, a row per person each."""
+    """The checked files of one survey, a row per person each."""
 
     demographics: pd.DataFrame
     answers: pd.DataFrame
     readings: pd.DataFrame
+    mood: pd.DataFrame
 
 
 def read_files(
@@ -165,6 +169,9 @@ def read_files(
         read_columns(
             data / f"{survey.hearing_tests}.xpt", hearing.column_names(), docs
         ),
+        read_columns(
+            data / f"{survey.depression}.xpt", checks.DEPRESSION_ITEMS, docs
+        ),
     )
 
 
@@ -191,6 +198,7 @@ def load_survey(
     recorded = readings[hearing.column_names()].notna().any(axis=1)
     tests = readings.assign(listed=True, tested=recorded)
     table = checks.add_columns(table, tests, survey.hearing_tests)
+    table = checks.add_columns(table, files.mood, survey.depression)
     table[["listed", "tested"]] = table[["listed", "tested"]].eq(True)
     table = table.rename(
         columns={
@@ -247,6 +255,7 @@ def load_survey(
             if survey.asked_infections
             else np.nan,
             **confounders(table, survey),
+            "depression": _phq9(table[list(checks.DEPRESSION_ITEMS)]),
             "missing_retest": hearing.missing_retest(
                 table, survey.no_response
             ),
@@ -284,6 +293,12 @@ def confounders(table: pd.DataFrame, survey: Survey) -> dict[str, pd.Series]:
         .astype(float)
         .where(table["SIALANG"].notna()),
     }
+
+
+def _phq9(items: pd.DataFrame) -> pd.Series:
+    """Return the PHQ-9 score, 0 to 27, if every item is answered."""
+    score: pd.Series = items.where(items.le(3)).sum(axis=1, skipna=False)
+    return score
 
 
 def _yes_no(answer: pd.Series) -> pd.Series:

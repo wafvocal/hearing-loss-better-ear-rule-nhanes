@@ -16,6 +16,7 @@ PERSON = "SEQN"  # the respondent number that links the files of one survey
 TOP_AGE = 80  # recorded for everyone aged 80 or over
 
 _YES_NO = frozenset({1, 2, 7, 9})  # 7 refused, 9 unknown
+DEPRESSION_ITEMS = tuple(f"DPQ0{i}0" for i in range(1, 10))
 # Levels in dB, with 666 for no response and 888 for not obtained.
 _LEVELS = frozenset({*range(-10, 125, 5), 666, 888})
 # The strata of the three surveys, which do not overlap.
@@ -33,6 +34,8 @@ ALLOWED: Mapping[str, frozenset[int]] = {
     "DMDEDUC2": frozenset({1, 2, 3, 4, 5, 7, 9}),
     # Language of the interview: 1 English, 2 Spanish.
     "SIALANG": frozenset({1, 2}),
+    # The nine PHQ-9 items, from 0 (not at all) to 3 (nearly every day).
+    **dict.fromkeys(DEPRESSION_ITEMS, frozenset({0, 1, 2, 3, 7, 9})),
     # Ever used firearms.
     "AUQ300": _YES_NO,
     # Ever worked in loud noise, with 3 for never worked. The 2015-16

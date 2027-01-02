@@ -1,4 +1,4 @@
-"""Downloads the nine NHANES files and checks their checksums."""
+"""Downloads the twelve NHANES files and checks their checksums."""
 
 import json
 import sys

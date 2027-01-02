@@ -5,7 +5,7 @@ This folder holds a second version of two small functions where a silent mistake
 | Function | File | What it protects |
 |---|---|---|
 | Error measure | [error_measure.py](error_measure.py) | Every result of the second question, which asks how well a model predicts frustration |
-| Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as three files that must be matched person by person |
+| Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as four files that must be matched person by person |
 
 The second versions were written after the package, with its code already known. Their agreement guards against slips in the code and later edits. A rule that is wrong on this page would be wrong in both versions.
 

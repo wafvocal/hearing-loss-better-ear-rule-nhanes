@@ -1,4 +1,4 @@
-"""The nine NHANES files this project uses, with a checksum for each."""
+"""The twelve NHANES files of this project and their checksums."""
 
 import hashlib
 import json

@@ -53,4 +53,4 @@ Every figure quoted in the plan comes from one of these files, and each can be r
 | `results/count_audit.json` | How many of those figures a second version in SQL agrees with | `uv run python scripts/audit_counts.py` |
 | `results/prediction_design_draft_0.5.json` | The simulations quoted in draft 0.5, kept as evidence for the change | Code as of commit `8160dc3`, with 1,000 runs |
 | `results/runs/` | A record of each stored run, with its code version, settings, counts and checksums | Written with the results |
-| `docs/data_files.json` | Checksums and sources of the nine survey files | `uv run python scripts/download_data.py` |
+| `docs/data_files.json` | Checksums and sources of the twelve survey files | `uv run python scripts/download_data.py` |

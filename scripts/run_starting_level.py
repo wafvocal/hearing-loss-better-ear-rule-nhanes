@@ -225,7 +225,12 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
                 hearing_effect(group, level, drop=("device_or_unknown",))
             ),
             "fully adjusted": describe(
-                hearing_effect(group, level, confounders=True)
+                hearing_effect(group, level, extra=CONFOUNDERS)
+            ),
+            "fully adjusted, with depression": describe(
+                hearing_effect(
+                    group, level, extra=(*CONFOUNDERS, "depression")
+                )
             ),
         },
         "lost_to_the_fully_adjusted_version": int(
@@ -236,6 +241,9 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
                 .all(axis=1)
                 .to_numpy(bool)
             ).sum()
+        ),
+        "depression_score_unknown": int(
+            (zero & table["depression"].isna().to_numpy(bool)).sum()
         ),
         "share_scoring_zero": {
             "all adults": share(zero, known),

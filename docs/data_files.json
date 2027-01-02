@@ -37,6 +37,18 @@
       "rows": 9971,
       "sha256": "c9297c6c37ae8f78f29be9568fa2a03cf3b112616a39afee04030fc775a66a0d"
     },
+    "DPQ_G.xpt": {
+      "survey": "2011-12",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/DPQ_G.xpt",
+      "rows": 5615,
+      "sha256": "38c3e2cb303c6f635330bcbbb0534df90e20ccedee23cf7622ca1ccbc6811844"
+    },
+    "DPQ_I.xpt": {
+      "survey": "2015-16",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2015/DataFiles/DPQ_I.xpt",
+      "rows": 5735,
+      "sha256": "6f4561aab077b9fd199a414fc516d6fedf40967266b81f1ab7b7d75afb72232d"
+    },
     "P_AUQ.xpt": {
       "survey": "2017-March 2020",
       "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_AUQ.xpt",
@@ -54,6 +66,12 @@
       "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DEMO.xpt",
       "rows": 15560,
       "sha256": "2e46c6c26bf77cd8989f64011ace12cbf42c0f3e03414eb59acc5328c8f87913"
+    },
+    "P_DPQ.xpt": {
+      "survey": "2017-March 2020",
+      "url": "https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2017/DataFiles/P_DPQ.xpt",
+      "rows": 8965,
+      "sha256": "b20ee66082eaea3d6d05c2699c142e9c49cf7737587364a477b82351cb8b9866"
     }
   }
 }

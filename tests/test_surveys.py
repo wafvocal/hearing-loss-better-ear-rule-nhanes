@@ -61,6 +61,11 @@ def folder(tmp_path: Path) -> Path:
         tests[f"AUXU{tone}R"] = [10.0, 60.0, 10.0, 20.0, 10.0]
         tests[f"AUXU{tone}L"] = [20.0, 30.0, 10.0, 888.0, 10.0]
     tests.insert(0, "SEQN", ids)
+    mood = pd.DataFrame({"SEQN": ids})
+    for i in range(1, 10):
+        mood[f"DPQ0{i}0"] = [1.0, 3.0, np.nan, 2.0, 0.0]
+    mood["DPQ090"] = [0.0, 3.0, np.nan, 7.0, 0.0]
+    save(mood, tmp_path / "DPQ_G.xpt")
     save(demo, tmp_path / "DEMO_G.xpt")
     save(questions, tmp_path / "AUQ_G.xpt")
     # The fifth person was never examined.
@@ -151,6 +156,8 @@ def test_measured_causes_are_coded_with_gaps_for_unknowns(
     assert column("college_graduate") == [1, 0, -1, -1]
     assert column("some_college") == [0, 1, -1, -1]
     assert column("spanish_interview") == [0, 1, 0, 0]
+    # One refused item leaves the whole score unknown.
+    assert column("depression") == [8, 27, -1, -1]
 
 
 def test_frustration_runs_from_never_to_always() -> None:
@@ -161,7 +168,7 @@ def test_frustration_runs_from_never_to_always() -> None:
     assert level[3:].isna().all()
 
 
-@pytest.mark.parametrize("name", ["DEMO_G", "AUQ_G", "AUX_G"])
+@pytest.mark.parametrize("name", ["DEMO_G", "AUQ_G", "AUX_G", "DPQ_G"])
 def test_a_repeated_person_in_any_file_stops_the_load(
     folder: Path, name: str
 ) -> None:
