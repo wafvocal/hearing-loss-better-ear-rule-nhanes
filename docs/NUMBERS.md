@@ -1,6 +1,6 @@
 # Settings and figures
 
-Each setting below has a source, so a reader can tell a published rule from a choice made for this project. "Chosen" means the plan fixes it by judgment, and the reason is given.
+Each setting below has a source, so a reader can tell a published rule from a choice made for this project. Five kinds appear in the table. A rule comes from the AMA formula, data come from the survey files, and a convention is common statistical practice. An assumption is made for the simulations, and a chosen setting is one the plan fixes by judgment, with its reason given.
 
 ## Settings
 

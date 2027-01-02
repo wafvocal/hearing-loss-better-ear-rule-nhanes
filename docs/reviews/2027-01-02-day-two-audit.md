@@ -38,7 +38,7 @@ Sixteen errors were planted in copies of the code after the fixes, one at a time
 
 | Finding | Evidence | Change |
 |---|---|---|
-| Key rules of the lock had no test | Widening the pilot range and closing only one of the seven questions both passed every test | Each rule has its own test |
+| The main rules of the lock had no test | Widening the pilot range and closing only one of the seven questions both passed every test | Each rule has its own test |
 | A lock file with the plan alone opened every answer | Nothing checked that the models, code, packages and data were listed | The loader refuses an incomplete lock file |
 | A lock kept in another folder opened the answers | The loader trusted whichever folder it was given, and one of the project's own tests relied on this | Survey files obey only the lock of their own project |
 | The new test for careless file reads could be passed by a careless read | A whole-file read added to a pilot script went unnoticed | The test now inspects each call; file names built while a script runs remain beyond it |

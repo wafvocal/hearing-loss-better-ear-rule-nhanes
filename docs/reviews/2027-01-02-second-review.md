@@ -56,7 +56,7 @@ Some design limits remain after this correction. Two surveys that share the same
 
 ## New findings: the question
 
-More NHANES data will leave the ear-weight question where it is. The frustration question appears in the 2011-12, 2015-16 and 2017-2020 surveys only, and all three are already in use. The question is also narrow, rests on one survey item, and was answered in favor of 5:1 by a clinical study of 1,001 people.
+More NHANES data will leave the ear-weight question where it is. The frustration question appears in the 2011-12, 2015-16 and 2017-2020 surveys only, and all three are already in use. The question is also narrow, rests on one survey item, and a clinical study of 1,001 people found no weight that beat 5:1.
 
 The same data can say much more about where frustration begins. The formula counts nothing below 25 dB, and the pilot shows an effect there.
 

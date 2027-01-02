@@ -22,4 +22,6 @@ The bootstrap in `pilot_shares.py` draws as many sampling units per stratum as t
 
 `hearing_aid_check.py`, `power_without_device_users.py` and `index_test_power.py` used to load whole questionnaire files, although they needed only the hearing-device item. They now read that column alone, and a test keeps it so. The lines in this folder are long because the scripts are kept as they were first run.
 
+These scripts read the files with the pandas reader, which turns an exact zero into a tiny positive number. Their filter on a weight above zero therefore keeps people who were interviewed only; the join with the hearing file drops them again, so no figure changes. The package reads with pyreadstat, which keeps zeros.
+
 `shape_check.py`, `index_test_power.py` and the later power scripts stack the four cutoffs of the frustration scale instead of fitting the ordinal model the plan names. The shape check changes most, from 2.07 to 1.12. Use `results/pilot.json` and `results/simulations.json` for current figures.

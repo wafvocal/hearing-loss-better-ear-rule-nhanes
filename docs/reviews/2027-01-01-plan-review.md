@@ -43,4 +43,4 @@ The arithmetic of the formula matches the federal manual. The linear version of 
 
 The ear weight and the level where impairment begins are partly tangled together. In the pilot, the worse-ear test statistic is 4.17 when impairment is taken to start at 0 dB, 2.21 at the formula's 25 dB and -0.21 at 35 dB. The 35 dB version also fits the pilot answers much worse, with a deviance of 8611 beside 8490 at 25 dB and 8434 at 0 dB.
 
-A stricter test that allows any curve within each ear gives 2.07 in the pilot, just under the 2.11 needed. The plan therefore separates two conclusions: that the formula misses information in the worse ear, and that the 5:1 weight is the reason. The second requires the stricter test as well.
+A stricter test that allows any curve within each ear gives 2.07 in the pilot, just under the 2.11 needed. (The second review later found 1.12 with the ordinal model the plan names.) The plan therefore separates two conclusions: that the formula misses information in the worse ear, and that the 5:1 weight is the reason. The second requires the stricter test as well.
