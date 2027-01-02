@@ -57,6 +57,19 @@ The scripts remain tested only in part, about half of their lines; stages 3 and 
 
 The prose was checked for unexplained terms, claims stronger than their evidence, clipped openings and inconsistent names. The plan now has a glossary, defines decibels hearing level correctly, uses American dates, and keeps "false alarm" for errors of the tests and "false positive" for the screening table. Three phrases on the earlier-studies page were softened, two review lines were corrected, and seven sources found in a later check are listed as not yet read.
 
+## Second check of the changes
+
+The changes above were checked again on the same day, and the check found faults in them.
+
+| Finding | Evidence | Change |
+|---|---|---|
+| The fixed order of tests makes a prediction claim harder | In the setting that matches the pilot, the chance of a claim falls from 33% to 17% | Kept, because it holds the chance of any false claim at 2.5%, and stated in the plan |
+| The grouping used to refit the cutoffs was left open | Another random grouping could have been chosen after the result was seen | One grouping and its seed are named in the plan |
+| Figures in the text had gone stale | The range of ear weights the pilot allows and the counts of possible cross-hearing still included answers given by someone else | Corrected, and a test now compares the plan's tables with the stored results |
+| The Python 3.11 job tested on 3.12 | The file that pins 3.12 applied to every job | Each job sets its own version |
+| Run records gave a folder path on the author's computer | The full path was written to five public files | Records name the project folder alone |
+| The older survey raises slightly too many false alarms | In 2,000 trial runs without a link, 3.0% for the main test and 3.9% for the adjusted version | A stored simulation measures it for every version |
+
 ## Contact with the closed answers
 
 The codebook pages of the confirmation questionnaires print how many people gave each answer, including the closed ones. Two of the reviews opened them to check which questions were asked, and a third visit read the wording of the noise questions. That makes three visits to the 2017-2020 page and two to the 2015-16 page. The reports that came back hold none of those counts. The plan records this beside the earlier contacts, and these pages stay closed from here until the plan is tagged.
