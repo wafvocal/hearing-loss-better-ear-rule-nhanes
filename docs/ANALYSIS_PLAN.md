@@ -1,6 +1,6 @@
 # Analysis plan: what does the AMA hearing score miss about frustration?
 
-Draft 0.6, 2 January 2027, with one main question, two supporting questions, and awaiting approval.
+Draft 0.6, 2 January 2027, with one main question and two supporting questions. It is approved for the work on the pilot, and a second approval is needed before the tag.
 
 ## Why it matters
 

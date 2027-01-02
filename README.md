@@ -12,7 +12,7 @@ The 2011-12 pilot suggests that the formula misses something. Among adults who s
 
 The repository is named after the rule that counts the better ear five times as heavily as the worse one. The simulations so far show that survey answers say little about that weight, so the study reports the range of weights the data allow.
 
-The project is at the planning stage, with tested code in place and a final draft of the analysis plan awaiting approval. The frustration answers from 2015-16 and 2017-2020 stay closed until the plan is approved and tagged `plan-v1.0`.
+The analysis plan is approved for the work on the pilot, and the data checks are being built. The frustration answers from 2015-16 and 2017-2020 stay closed until the code is reviewed, the full run is rehearsed and the plan is tagged `plan-v1.0`.
 
 | Start here | Contents |
 |---|---|
