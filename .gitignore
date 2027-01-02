@@ -32,3 +32,4 @@ Thumbs.db
 # Trial runs and the local log of every run
 trial/
 logs/
+*.part

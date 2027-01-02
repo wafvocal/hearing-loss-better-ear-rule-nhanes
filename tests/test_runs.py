@@ -84,6 +84,22 @@ def test_a_trial_leaves_the_results_alone(root: Path) -> None:
     assert json.loads((root / "trial" / "demo.json").read_text()) == {"value": 2}
 
 
+def test_new_results_survive_when_the_old_file_cannot_be_replaced(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    finish(root, 1)
+
+    def refuse(self: Path, target: Path) -> Path:
+        raise PermissionError(target)
+
+    monkeypatch.setattr(Path, "replace", refuse)
+    with pytest.raises(PermissionError):
+        finish(root, 2)
+    assert json.loads((root / "results" / "demo.json").read_text()) == {"value": 1}
+    assert json.loads((root / "results" / "demo.json.part").read_text()) == {"value": 2}
+    assert outcomes(root)[-1] == "stopped by PermissionError"
+
+
 def test_an_edited_results_file_is_noticed(root: Path) -> None:
     finish(root, 1)
     (root / "results" / "demo.json").write_text('{"value": 3}\n')

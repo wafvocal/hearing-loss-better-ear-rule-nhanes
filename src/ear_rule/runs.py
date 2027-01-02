@@ -8,7 +8,6 @@ wrote. A local log keeps every start, finish and failure.
 
 import hashlib
 import json
-import os
 import platform
 import subprocess
 from collections.abc import Iterator, Mapping
@@ -73,12 +72,18 @@ def _log(root: Path, entry: Mapping[str, Any]) -> None:
         log.write(json.dumps(entry) + "\n")
 
 
-def _replace(path: Path, text: str) -> None:
-    """Write a file in full under another name, then swap it in with one step."""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    draft = path.with_name(f"{path.name}.{os.getpid()}.part")
-    draft.write_text(text, encoding="utf-8", newline="\n")
-    draft.replace(path)
+def _write(files: Mapping[Path, str]) -> None:
+    """Write every file in full under another name, then swap them all in.
+
+    If a swap fails, for example because the old file is open elsewhere, the new text stays on
+    disk under a name that ends in ``.part``.
+    """
+    drafts = {path: path.with_name(f"{path.name}.part") for path in files}
+    for path, text in files.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        drafts[path].write_text(text, encoding="utf-8", newline="\n")
+    for path, draft in drafts.items():
+        draft.replace(path)
 
 
 @contextmanager
@@ -100,26 +105,25 @@ def record(
             raise ChangedDataError(msg)
         code = code_version(root)
         yield run
+        ended = _now()
+        details = {
+            **entry,
+            "seconds": int((ended - datetime.fromisoformat(entry["started"])).total_seconds()),
+            "code": code,
+            "python": platform.python_version(),
+            "packages": {package: version(package) for package in PACKAGES},
+            "data_files_sha256": text_digest(manifest.read_text(encoding="utf-8")),
+            "settings": dict(settings or {}),
+            "counts": run.counts,
+            "files_sha256": {file: text_digest(text) for file, text in run.files.items()},
+        }
+        folder = root / ("trial" if trial else "results")
+        files = {folder / file: text for file, text in run.files.items()}
+        _write({**files, folder / "runs" / f"{name}.json": json.dumps(details, indent=2) + "\n"})
     except BaseException as error:
         outcome = f"stopped by {type(error).__name__}"
         _log(root, {**entry, "ended": _now().isoformat(), "outcome": outcome, **run.counts})
         raise
-    ended = _now()
-    details = {
-        **entry,
-        "seconds": int((ended - datetime.fromisoformat(entry["started"])).total_seconds()),
-        "code": code,
-        "python": platform.python_version(),
-        "packages": {package: version(package) for package in PACKAGES},
-        "data_files_sha256": text_digest(manifest.read_text(encoding="utf-8")),
-        "settings": dict(settings or {}),
-        "counts": run.counts,
-        "files_sha256": {file: text_digest(text) for file, text in run.files.items()},
-    }
-    folder = root / ("trial" if trial else "results")
-    for file, text in run.files.items():
-        _replace(folder / file, text)
-    _replace(folder / "runs" / f"{name}.json", json.dumps(details, indent=2) + "\n")
     _log(root, {**entry, "ended": ended.isoformat(), "outcome": "finished", **run.counts})
 
 
