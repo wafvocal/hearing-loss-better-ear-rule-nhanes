@@ -9,6 +9,7 @@ import pyreadstat
 import pytest
 
 from ear_rule import hearing, surveys
+from ear_rule.checks import DataCheckError
 from ear_rule.data_access import ClosedAnswersError
 
 FIRST = 62161.0
@@ -48,7 +49,7 @@ def folder(tmp_path: Path) -> Path:
     tests.insert(0, "SEQN", ids)
     save(demo, tmp_path / "DEMO_G.xpt")
     save(questions, tmp_path / "AUQ_G.xpt")
-    save(tests, tmp_path / "AUX_G.xpt")
+    save(tests[:4], tmp_path / "AUX_G.xpt")  # the fifth person was never examined
     return tmp_path
 
 
@@ -100,3 +101,18 @@ def test_frustration_runs_from_never_to_always() -> None:
     level = surveys.frustration_level(pd.Series([5.0, 3.0, 1.0, 7.0, 9.0, np.nan]))
     assert level.tolist()[:3] == [0.0, 2.0, 4.0]
     assert level[3:].isna().all()
+
+
+@pytest.mark.parametrize("name", ["DEMO_G", "AUQ_G", "AUX_G"])
+def test_a_repeated_person_in_any_file_stops_the_load(folder: Path, name: str) -> None:
+    table, _ = pyreadstat.read_xport(str(folder / f"{name}.xpt"))
+    save(pd.concat([table, table[:1]], ignore_index=True), folder / f"{name}.xpt")
+    with pytest.raises(DataCheckError, match=f"{name}.xpt repeats 1 people"):
+        surveys.load_survey(surveys.PILOT, folder, folder)
+
+
+def test_a_test_result_for_an_unexamined_person_stops_the_load(folder: Path) -> None:
+    demo, _ = pyreadstat.read_xport(str(folder / "DEMO_G.xpt"))
+    save(demo.assign(WTMEC2YR=0.0), folder / "DEMO_G.xpt")
+    with pytest.raises(DataCheckError, match="never examined"):
+        surveys.load_survey(surveys.PILOT, folder, folder)

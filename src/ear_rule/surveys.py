@@ -6,14 +6,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from ear_rule import hearing
+from ear_rule import checks, hearing
 from ear_rule.data_access import read_columns
 
 FRUSTRATION = "AUQ110"  # 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
 INFECTIONS = "AUQ136"  # ever had three or more ear infections
 YES, NO = 1, 2
-OLDEST_AGE = 80  # recorded for everyone aged 80 or over
+OLDEST_AGE = checks.TOP_AGE
 VALID_FREQUENCY = (1, 5)  # codes above 5 mean refused or unknown
 
 
@@ -45,6 +45,26 @@ OLDER = Survey(
 CONFIRMATION = (YOUNGER, OLDER)
 
 
+@dataclass(frozen=True)
+class Files:
+    """The three files of one survey after their checks, each with one row per person."""
+
+    demographics: pd.DataFrame
+    answers: pd.DataFrame
+    readings: pd.DataFrame
+
+
+def read_files(survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()) -> Files:
+    """Read the columns the study needs. Outcome columns are added only on request."""
+    design = [survey.weight, "SDMVSTRA", "SDMVPSU", "RIDAGEYR", "RIAGENDR"]
+    asked = [survey.device, TINNITUS, *([INFECTIONS] if survey.asked_infections else [])]
+    return Files(
+        read_columns(data / f"{survey.demographics}.xpt", design, docs),
+        read_columns(data / f"{survey.questions}.xpt", [*asked, *outcomes], docs),
+        read_columns(data / f"{survey.hearing_tests}.xpt", hearing.column_names(), docs),
+    )
+
+
 def load_survey(
     survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()
 ) -> pd.DataFrame:
@@ -53,22 +73,25 @@ def load_survey(
     Examined people outside the group stay in the table, because the survey design needs them for
     a correct variance. Outcome columns are added only on request and pass the plan lock.
     """
-    design = [survey.weight, "SDMVSTRA", "SDMVPSU", "RIDAGEYR", "RIAGENDR"]
-    table = read_columns(data / f"{survey.demographics}.xpt", design, docs)
-    table = table[table[survey.weight] > 0].rename(
+    files = read_files(survey, data, docs, outcomes)
+    table = checks.add_columns(files.demographics, files.answers, survey.questions)
+    tests = files.readings.assign(tested=True)
+    table = checks.add_columns(table, tests, survey.hearing_tests)
+    table["tested"] = table["tested"].eq(True)
+    table = table.rename(
         columns={survey.weight: "weight", "SDMVSTRA": "stratum", "SDMVPSU": "unit"}
     )
-    asked = [survey.device, TINNITUS, *([INFECTIONS] if survey.asked_infections else [])]
-    answers = read_columns(data / f"{survey.questions}.xpt", [*asked, *outcomes], docs)
-    readings = read_columns(data / f"{survey.hearing_tests}.xpt", hearing.column_names(), docs)
-    readings["tested"] = True
-    table = table.merge(answers, on="SEQN", how="left").merge(readings, on="SEQN", how="left")
+    examined = table["weight"] > 0
+    if (table["tested"] & ~examined).any():
+        msg = f"{survey.hearing_tests} tests people whom {survey.demographics} never examined."
+        raise checks.DataCheckError(msg)
+    table = table[examined].reset_index(drop=True)
     levels = hearing.thresholds(table, survey.no_response)
     right = hearing.ear_average(levels, "R", hearing.AMA_TONES)
     left = hearing.ear_average(levels, "L", hearing.AMA_TONES)
     high_right, high_left = (hearing.ear_average(levels, e, hearing.HIGH_TONES) for e in "RL")
     in_ages = table["RIDAGEYR"].between(*survey.ages)
-    eligible = table["tested"].eq(True) & in_ages
+    eligible = table["tested"] & in_ages
     return pd.DataFrame(
         {
             "respondent": table["SEQN"],
@@ -85,6 +108,7 @@ def load_survey(
             "high_worse": np.fmax(high_right, high_left).where(
                 high_right.notna() & high_left.notna()
             ),
+            "tested": table["tested"],
             "eligible": eligible,
             "included": eligible & right.notna() & left.notna(),
             "device": table[survey.device].eq(YES),

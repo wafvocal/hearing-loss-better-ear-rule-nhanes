@@ -4,7 +4,8 @@ The answers that test the hypotheses were published by the CDC years ago, so the
 against looking early is a rule the code enforces. Every file is read through :func:`read_columns`,
 which decodes the requested columns and leaves the rest of the file undecoded. A request for a
 closed column of a confirmation survey is refused until ``docs/plan_lock.json`` records the SHA-256
-of the final analysis plan and the plan on disk still matches it.
+of the final analysis plan and the plan on disk still matches it. Each table then passes the checks
+in :mod:`ear_rule.checks` before it is returned.
 """
 
 import hashlib
@@ -14,6 +15,8 @@ from pathlib import Path
 
 import pandas as pd
 import pyreadstat
+
+from ear_rule import checks
 
 # Hearing questions that test the hypotheses: better-ear items, noise (two wordings), frustration.
 CLOSED_COLUMNS = frozenset({"AUQ060", "AUQ070", "AUQ080", "AUQ090", "AUQ100", "AUQ101", "AUQ110"})
@@ -64,4 +67,7 @@ def read_columns(path: Path, columns: Sequence[str], docs: Path) -> pd.DataFrame
         if not respondents.between(*PILOT_RESPONDENTS).all() and not answers_are_open(docs):
             msg = f"{closed} in {path.name} stay closed until the analysis plan is final."
             raise ClosedAnswersError(msg)
-    return _decode(path, ["SEQN", *(c for c in columns if c != "SEQN")])
+    table = _decode(path, ["SEQN", *(c for c in columns if c != "SEQN")])
+    checks.one_row_per_person(table, path.name)
+    checks.allowed_values(table, path.name)
+    return table
