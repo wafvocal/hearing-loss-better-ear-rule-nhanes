@@ -103,6 +103,41 @@ def test_refitting_cancels_a_wrong_overall_level(
     np.testing.assert_allclose(again[same], right[same])
 
 
+def test_shuffled_answers_teach_nothing_unless_they_leak(
+    pilot: tuple[dict[str, Floats], Floats, Design],
+) -> None:
+    """A column that gives the answer away shows what a leak does."""
+    columns, level, design = pilot
+    rng = np.random.default_rng(8)
+    shuffled = rng.permutation(level)
+    honest = columns[p.CHALLENGER]
+    leaky = np.column_stack([honest, shuffled + rng.normal(size=len(level))])
+    chances = p.held_out_chances(
+        {"honest": honest, "leaky": leaky},
+        shuffled,
+        design,
+        everyone(level),
+        p.folds_of(design, rng),
+    )
+    error = {m: p.error_of(c, shuffled).mean() for m, c in chances.items()}
+    assert error["honest"] > 0.999 * error[p.NOTHING]
+    assert error["leaky"] < 0.9 * error[p.NOTHING]
+
+
+def test_the_log_score_is_best_for_the_true_chances() -> None:
+    chance = np.array([[0.5, 0.3, 0.2, 0.1]])
+    assert p.log_scores(chance, np.array([0.0])) == pytest.approx(np.log(2))
+    assert p.log_scores(chance, np.array([4.0])) == pytest.approx(np.log(10))
+    truth = np.array([0.5, 0.2, 0.1, 0.1, 0.1])
+
+    def expected(above: list[float]) -> float:
+        rows = np.tile(above, (5, 1))
+        return float(truth @ p.log_scores(rows, np.arange(5.0)))
+
+    assert expected([0.5, 0.3, 0.2, 0.1]) < expected([0.4, 0.3, 0.2, 0.1])
+    assert expected([0.5, 0.3, 0.2, 0.1]) < expected([0.5, 0.3, 0.2, 0.05])
+
+
 def test_the_two_parts_of_a_gain_add_up(
     pilot: tuple[dict[str, Floats], Floats, Design],
 ) -> None:

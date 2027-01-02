@@ -12,6 +12,7 @@ from ear_rule.data_access import read_columns
 # 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never.
 FRUSTRATION = "AUQ110"
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
+RATING = "AUQ054"  # general hearing, from 1 (excellent) to 6 (deaf)
 FIREARMS = "AUQ300"  # ever used firearms
 NOISE_OUTSIDE_WORK = "AUQ370"  # ever very loud noise or music off the job
 # Race and Hispanic origin (RIDRETH3), with non-Hispanic White, the
@@ -157,6 +158,7 @@ def read_files(
         survey.device,
         TINNITUS,
         *([INFECTIONS] if survey.asked_infections else []),
+        RATING,
         FIREARMS,
         survey.job_noise,
         NOISE_OUTSIDE_WORK,
@@ -255,6 +257,7 @@ def load_survey(
             if survey.asked_infections
             else np.nan,
             **confounders(table, survey),
+            "rating": table[RATING],
             "depression": _phq9(table[list(checks.DEPRESSION_ITEMS)]),
             "missing_retest": hearing.missing_retest(
                 table, survey.no_response

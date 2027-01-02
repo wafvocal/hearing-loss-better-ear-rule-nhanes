@@ -117,6 +117,20 @@ def error_of(chance: Floats, level: Floats) -> Floats:
     return scores
 
 
+def log_scores(chance: Floats, level: Floats) -> Floats:
+    """Return minus the log of each person's predicted answer.
+
+    Low is good. This measure gives rare answers more weight than the
+    ranked probability score, so it checks that they do not hide a loss.
+    """
+    error_of(chance, level)  # refuses impossible predictions
+    ones = np.ones((len(level), 1))
+    edges = np.hstack([ones, chance, 0 * ones])
+    rows, codes = np.arange(len(level)), level.astype(np.int64)
+    scores: Floats = -np.log(edges[rows, codes] - edges[rows, codes + 1])
+    return scores
+
+
 def losses(
     terms: Floats, beta: Floats, cutoffs: Floats, level: Floats
 ) -> Floats:
