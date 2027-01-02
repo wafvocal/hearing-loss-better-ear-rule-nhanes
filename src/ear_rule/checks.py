@@ -10,17 +10,20 @@ from collections.abc import Mapping
 import numpy as np
 import pandas as pd
 
+from ear_rule.hearing import column_names
+
 PERSON = "SEQN"  # the respondent number that links the files of one survey
 TOP_AGE = 80  # recorded for everyone aged 80 or over
 
 _YES_NO = frozenset({1, 2, 7, 9})  # 7 refused, 9 unknown
 # Levels in dB, with 666 for no response and 888 for not obtained.
 _LEVELS = frozenset({*range(-10, 125, 5), 666, 888})
-_WHOLE_NUMBERS = frozenset(range(1, 1000))
+# The strata of the three surveys, which do not overlap.
+_STRATA = frozenset({*range(90, 104), *range(119, 134), *range(149, 173)})
 ALLOWED: Mapping[str, frozenset[int]] = {
     "RIAGENDR": frozenset({1, 2}),
     "RIDAGEYR": frozenset(range(TOP_AGE + 1)),
-    "SDMVSTRA": _WHOLE_NUMBERS,
+    "SDMVSTRA": _STRATA,
     "SDMVPSU": frozenset({1, 2, 3}),
     # Whether someone else answered the interview: 1 yes, 2 no.
     "SIAPROXY": frozenset({1, 2}),
@@ -36,7 +39,9 @@ ALLOWED: Mapping[str, frozenset[int]] = {
 WEIGHTS = ("WTMEC2YR", "WTMECPRP")
 # Never missing.
 COMPLETE = ("RIAGENDR", "RIDAGEYR", "SDMVSTRA", "SDMVPSU", *WEIGHTS)
-HEARING_PREFIXES = ("AUXU", "AUXR")
+# The first readings and retests the study uses; the hearing file also
+# holds otoscopy and other columns, which have codes of their own.
+HEARING_COLUMNS = frozenset(column_names())
 
 
 class DataCheckError(ValueError):
@@ -54,6 +59,13 @@ def one_row_per_person(table: pd.DataFrame, name: str) -> None:
         msg = (
             f"{name} has {int(people.isna().sum())} rows without a "
             "respondent number."
+        )
+        raise DataCheckError(msg)
+    fractional = people[people % 1 != 0]
+    if len(fractional):
+        msg = (
+            f"{name} has {len(fractional)} respondent numbers that are not "
+            f"whole, such as {_some(fractional)}."
         )
         raise DataCheckError(msg)
     repeated = people[people.duplicated()]
@@ -80,7 +92,7 @@ def allowed_values(table: pd.DataFrame, name: str) -> None:
             odd = known[~((known >= 0) & (known < np.inf))]
         elif column in ALLOWED:
             odd = known[~known.isin(ALLOWED[column])]
-        elif column.startswith(HEARING_PREFIXES):
+        elif column in HEARING_COLUMNS:
             odd = known[~known.isin(_LEVELS)]
         else:
             msg = (

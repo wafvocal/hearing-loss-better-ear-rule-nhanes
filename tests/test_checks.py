@@ -101,3 +101,18 @@ def test_adding_columns_keeps_everyone_once() -> None:
     assert joined["SEQN"].tolist() == [3.0, 1.0, 2.0]
     assert joined["x"].tolist()[2] == 9.0
     assert joined["x"].isna().sum() == 2
+
+
+def test_a_respondent_number_with_a_fraction_is_refused() -> None:
+    with pytest.raises(DataCheckError, match=r"not whole, such as 7\.5"):
+        checks.one_row_per_person(pd.DataFrame({"SEQN": [5.0, 7.5]}), "DEMO")
+
+
+def test_a_stratum_of_no_survey_is_refused() -> None:
+    with pytest.raises(DataCheckError, match="SDMVSTRA in DEMO"):
+        checks.allowed_values(table(SDMVSTRA=[90.0, 104.0]), "DEMO")
+
+
+def test_an_otoscopy_column_needs_its_own_list() -> None:
+    with pytest.raises(DataCheckError, match=r"AUXROTSP in AUX has no list"):
+        checks.allowed_values(table(AUXROTSP=[1.0, 2.0]), "AUX")
