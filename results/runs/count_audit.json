@@ -1,0 +1,26 @@
+{
+  "run": "count_audit",
+  "trial": false,
+  "started": "2027-01-02T00:58:02+00:00",
+  "seconds": 2,
+  "code": {
+    "commit": "0b9d940bdddb137a108d647f203fabaff1a23e5b",
+    "edited_after_commit": false
+  },
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "pyreadstat": "1.3.9",
+    "scipy": "1.18.1"
+  },
+  "data_files_sha256": "6f39032bae55524a4df9645eca430000e9def93cb95e2973afa4f188d9b21c1a",
+  "settings": {},
+  "counts": {
+    "figures_that_agree": 80,
+    "figures_still_closed": 6
+  },
+  "files_sha256": {
+    "count_audit.json": "a969f888085a9d073da6af6712de305fcd67054685273263282bd215866ba6f1"
+  }
+}

@@ -48,6 +48,7 @@ Every figure quoted in the plan comes from one of these files, and each can be r
 | `results/prediction_design.json` | Pilot trial, simulations of the prediction question, and invented pilots beside the real one | `uv run python scripts/check_prediction_design.py 1000` |
 | `results/formula_recovery.json` | How often picking the best predictor finds the true formula, and the regret | `uv run python scripts/check_formula_recovery.py 1000` |
 | `results/sample_counts.json` | Counts of people at each step in all three surveys, and weighted pilot shares | `uv run python scripts/count_sample.py` |
+| `results/count_audit.json` | How many of those counts and shares a second version in SQL agrees with | `uv run python scripts/audit_counts.py` |
 | `results/prediction_design_draft_0.5.json` | The simulations quoted in draft 0.5, kept as evidence for the change | Code as of commit `8160dc3`, with 1,000 runs |
 | `results/sample_steps.md` | The same counts as a table, from the survey files to each analysis | Written by the same command |
 | `results/runs/` | A record of each stored run, with its code version, settings, counts and checksums | Written with the results |

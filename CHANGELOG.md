@@ -27,6 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Interval for the share of the challenger's improvement that the score keeps
 - Counts of people at each step in all three surveys, in one results file
 - Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
+- Second count of the sample in SQL, which agrees with the package on 80 counts and shares
 - Checks that stop a run on repeated people, unknown people or unexpected values
 - Record of each run, with its code version, settings, counts and checksums
 - Invented version of the three surveys, used to test the path from file to conclusion
