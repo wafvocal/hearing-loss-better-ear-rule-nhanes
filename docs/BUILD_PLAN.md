@@ -71,4 +71,4 @@ Each extension is separate, starts from the released results and is labeled expl
 | E. Claim checker | Code that compares written claims with the results file, then a language model on the same test sentences | AI evaluation | Both are scored on sentences kept out of development, including the errors they approve |
 | F. A second scoring rule | The same method on another published score | Research | The code runs on it with new settings alone |
 
-Three of the ideas considered are left out because the data or the purpose of the study rules them out. Deep learning lacks the data, with 61 "always" answers in the pilot. A model for severe loss in one ear lacks the people, with 23 across two surveys. A public prediction service would invite use on real patients, which lies beyond what this study can justify.
+Three of the ideas considered are left out because the data or the purpose of the study rules them out. Deep learning lacks the data, with 61 "always" answers in the pilot. A model for severe loss in one ear lacks the people, with 21 across two surveys. A public prediction service would invite use on real patients, which lies beyond what this study can justify.

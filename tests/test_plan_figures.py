@@ -1,0 +1,262 @@
+"""Figures quoted in the plan must equal the stored results.
+
+Tables are built again from the results files, row by row, and every row
+must stand in the plan. Each builder names the plan's label for a stored
+setting.
+"""
+
+import json
+from collections.abc import Mapping
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+PLAN = (ROOT / "docs" / "ANALYSIS_PLAN.md").read_text(encoding="utf-8")
+CHALLENGER = "average and gap, 6 terms"
+
+
+def stored(name: str) -> dict[str, Any]:
+    path = ROOT / "results" / f"{name}.json"
+    content: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return content
+
+
+def percent(share: float) -> str:
+    """Return a whole percentage, with halves rounded up."""
+    return f"{int(100 * share + 0.5 + 1e-9)}%"
+
+
+def interval(found: Mapping[str, float]) -> str:
+    low, high = percent(found["low"]), percent(found["high"])
+    return f"{percent(found['share'])} ({low} to {high})"
+
+
+def ratio(found: Mapping[str, float], low: str, high: str) -> str:
+    return f"({found[low]:.2f} to {found[high]:.2f})"
+
+
+def units(value: float) -> str:
+    """Return a gain in the plan's units of 1 in 100,000."""
+    return str(round(1e5 * value))
+
+
+def pilot_rows() -> list[str]:
+    found = stored("starting_level")["pilot"]
+    names = {
+        "main": "Main test, adjusted for age and sex",
+        "main without device users": "Also without hearing-device users",
+        "adjusted": "Also adjusted for tinnitus and hearing at 4 to 8 kHz",
+    }
+    rows = []
+    for name, label in names.items():
+        e = found["estimates"][name]
+        value = f"{e['odds_ratio']:.2f} {ratio(e, 'low', 'high')}"
+        rows.append(f"| {label} | {value} |")
+    bands = {
+        "-20 to 10 dB": "10 dB or less",
+        "10 to 15 dB": "Above 10, up to 15 dB",
+        "15 to 20 dB": "Above 15, up to 20 dB",
+        "20 to 25 dB": "Above 20, up to 25 dB",
+    }
+    for band, label in bands.items():
+        b = found["ever_frustrated_by_worse_ear_level"][band]
+        ever = interval(b["ever, with interval"])
+        often = interval(b["half the time or more, with interval"])
+        rows.append(f"| {label} | {b['people']:,} | {ever} | {often} |")
+    at_25, at_15 = (
+        found["score_as_classifier"][f"start at {start} dB, ever"]
+        for start in (25, 15)
+    )
+    rows += [
+        f"({rate}) | {interval(at_25[rate])} | {interval(at_15[rate])} |"
+        for rate in (
+            "sensitivity",
+            "specificity",
+            "positive predictive value",
+            "negative predictive value",
+        )
+    ]
+    return rows
+
+
+def sample_rows() -> list[str]:
+    counts = stored("sample_counts")
+    rows = []
+    for name, people in counts["steps"].items():
+        numbers = [
+            f"{people[step]:,}"
+            for step in (
+                "in_age_range",
+                "tested",
+                "both_ears_complete",
+                "own_answers",
+            )
+        ]
+        ages = "70 and over" if name == "2017-20" else "20 to 69"
+        rows.append(f"| {ages} | {' | '.join(numbers)} |")
+    younger, older = (counts["surveys"][s] for s in ("2015-16", "2017-20"))
+    crossing, lost = (
+        "possible_cross_hearing",
+        "score_zero_lost_to_the_adjusted_version",
+    )
+    rows += [
+        f"({younger[crossing]} in 2015-16 and {older[crossing]} in 2017-",
+        f"{younger[lost]} in 2015-16 and {older[lost]} in 2017-2020",
+        f"{younger['score_zero']:,} in the 2015-16 survey and "
+        f"{older['score_zero']} in the 2017-2020",
+    ]
+    called = sum(s["retests_called_for"] for s in counts["surveys"].values())
+    absent = sum(s["retests_absent"] for s in counts["surveys"].values())
+    rows.append(f"{absent} of the {called} required retests")
+    return rows
+
+
+def main_test_rows() -> list[str]:
+    runs = 1000
+    found = stored("starting_level")["simulated"]
+    columns = (
+        "frustration rises below 25 dB, also after adjustment",
+        "frustration rises below 25 dB, before adjustment only",
+        "little or no effect below 25 dB",
+        "inconclusive",
+    )
+    rows = []
+    for younger, older in zip(found[::2], found[1::2], strict=True):
+        cells = [f"{younger['typical_odds_ratio']['adjusted']:.2f}"]
+        cells += [
+            percent(younger["counts"].get(c, 0) / runs) for c in columns
+        ]
+        cells.append(percent(older["counts"].get(columns[0], 0) / runs))
+        rows.append(f" | {' | '.join(cells)} |")
+    return rows
+
+
+PREDICTION = {
+    "hearing has no effect": "Tinnitus only, with no effect of hearing",
+    "25 dB, 5:1": "Score as written: 25 dB, 5:1",
+    "25 dB, 5:1, and high tones": "Score as written, and high tones",
+    "25 dB, 5:1, and high tones, more frustration": (
+        "The same, with more frustration overall in 2015-16"
+    ),
+    "25 dB, equal ears": "Start at 25 dB, equal ears",
+    "15 dB, 5:1": "Start at 15 dB, 5:1",
+    "15 dB, equal ears": "Start at 15 dB, equal ears",
+    "gradual from 10 dB, 5:1": (
+        "Gradual rise from 10 dB, 5:1, with high tones"
+    ),
+    "gradual from 10 dB, equal ears": (
+        "Gradual rise from 10 dB, equal ears, with high tones"
+    ),
+    "as in the pilot": "Setting that matches the pilot",
+    "as in the pilot, half the effect": (
+        "The same with every hearing effect halved"
+    ),
+    "as in the pilot, more frustration": (
+        "Setting that matches the pilot, with more frustration overall in "
+        "2015-16"
+    ),
+    "as in the pilot, less frustration": (
+        "Setting that matches the pilot, with less frustration overall in "
+        "2015-16"
+    ),
+}
+
+
+def prediction_rows() -> list[str]:
+    rows = []
+    for name, found in stored("prediction_design")["simulated"][
+        "2015-16"
+    ].items():
+        refitted, trained = found["recalibrated"], found["as_trained"]
+        cells = [
+            refitted["gain_above_zero"][CHALLENGER],
+            trained["gain_above_zero"][CHALLENGER],
+            refitted["claim"],
+            refitted["claim_if_the_main_test_alone_passes"],
+            refitted["gain_below_zero"][CHALLENGER],
+        ]
+        shares = " | ".join(percent(c) for c in cells)
+        rows.append(f"| {PREDICTION[name]} | {shares} |")
+    return rows
+
+
+def pilot_trial_rows() -> list[str]:
+    trial = stored("prediction_design")["pilot"]
+    labels = {
+        "no predictors": "No information about the person",
+        "sex and age only": "Sex and age, without hearing",
+        "25 dB, equal ears": "25 dB start, equal ears",
+        "25 dB, free ear weight": "25 dB start, any weight for the worse ear",
+        "15 dB, 5:1": "15 dB start, 5:1",
+        CHALLENGER: (
+            "Average of both ears and their gap, six terms (the challenger)"
+        ),
+        "average and gap, 4 terms": "The same with four terms",
+        "15 dB, equal ears": "15 dB start, equal ears",
+        "each ear, 10 terms": "Each ear separately, ten terms",
+    }
+    average = trial["average"]
+    rows = []
+    for name, label in labels.items():
+        low, high = (units(v) for v in trial["range"][name])
+        cells = [
+            units(average["all"][name]),
+            f"{low} to {high}",
+            units(average["zero scores"][name]),
+            units(average["other scores"][name]),
+        ]
+        rows.append(f"| {label} | {' | '.join(cells)} |")
+    return rows
+
+
+def compatible_rows() -> list[str]:
+    """Return the compatible settings, and check that no other is."""
+    rows = []
+    for name, found in stored("prediction_design")["invented_pilots"].items():
+        if not found["real_pilot"]["compatible"]:
+            continue
+        cells = [
+            f"{found[key]['typical']:.2f} {ratio(found[key], 'from', 'to')}"
+            for key in ("odds_ratio_main", "odds_ratio_adjusted")
+        ]
+        for key in ("gain_of_the_score", "challenger_gain"):
+            low, high = units(found[key]["from"]), units(found[key]["to"])
+            cells.append(f"{units(found[key]['typical'])} ({low} to {high})")
+        cells.append(f"{found['real_pilot']['distance']:.1f}")
+        rows.append(f"| {PREDICTION[name]} | {' | '.join(cells)} |")
+    assert len(rows) == 5
+    return rows
+
+
+def formula_rows() -> list[str]:
+    found = stored("formula_recovery")["settings"]
+    formulas = list(found)[:4]
+    rows = []
+    for setting in found.values():
+        picked = setting["picked_on_later_survey"]
+        folded = setting["picked_by_cross_validation"]
+        cells = [percent(picked[f]) for f in formulas]
+        cells.append(percent(sum(folded[f] for f in formulas[2:])))
+        cells.append(str(int(1e5 * setting["mean_regret"] + 0.5)))
+        rows.append(f" | {' | '.join(cells)} |")
+    return rows
+
+
+@pytest.mark.parametrize(
+    "build",
+    [
+        pilot_rows,
+        sample_rows,
+        main_test_rows,
+        prediction_rows,
+        pilot_trial_rows,
+        compatible_rows,
+        formula_rows,
+    ],
+)
+def test_the_plan_quotes_the_stored_results(build: Any) -> None:
+    rows = build()
+    assert rows
+    assert [row for row in rows if row not in PLAN] == []

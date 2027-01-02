@@ -123,7 +123,7 @@ The rules below were fixed after the pilot and before the confirmation answers a
 | No response to the loudest tone | 5 dB above the loudest level recorded at that tone in that survey, for example 115 dB at 8 kHz in 2011-12 and 100 dB at 8 kHz in 2017-2020 ([surveys.py](../src/ear_rule/surveys.py)) |
 | Answers given by someone else | Left out of every analysis, because another person cannot report how often someone feels frustrated: 5 adults in 2011-12, 6 in 2015-16 and 32 in 2017-2020 |
 | Incomplete hearing test | Left out of the main analysis; included and excluded adults are compared, and the test is repeated with weights that adjust for exclusion |
-| Possible cross-hearing | Test repeated without people whose ears differ by 50 dB or more at any used frequency on the first readings, or who lack a required retest (111 in 2015-16 and 81 in 2017-2020) |
+| Possible cross-hearing | Test repeated without people whose ears differ by 50 dB or more at any used frequency on the first readings, or who lack a required retest (110 in 2015-16 and 78 in 2017-2020) |
 | Hearing-device user | 2015-16: ever worn a hearing aid or cochlear implant. 2017-2020: now uses a hearing aid, amplifier or implant |
 | "Don't know" or refused | Left out of the analysis of that question, with the count reported |
 | Second 1 kHz reading | Left out; the first reading or the retest is used. The two readings differ by more than 10 dB for one ear in 2015-16 and none in the other surveys |
@@ -325,7 +325,7 @@ On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 3
 
 ## The ear weight, reported as a range
 
-The study reports which weights for the worse ear the two confirmation surveys allow, and it draws no conclusion for or against 5:1. In 1,000 simulated runs per setting, the earlier test detected a heavier worse ear in only 5% to 55%. With tinnitus held constant, the pilot allows worse-ear shares from 0.06 to 0.99, which includes the formula's own 0.17.
+The study reports which weights for the worse ear the two confirmation surveys allow, and it draws no conclusion for or against 5:1. In 1,000 simulated runs per setting, the earlier test detected a heavier worse ear in only 5% to 55%. With tinnitus held constant, the pilot allows worse-ear shares from 0.06 to 0.92, which includes the formula's own 0.17.
 
 The range comes from the flexible model in [ear_weight.py](../src/ear_rule/ear_weight.py), again with tinnitus held constant. That model lets impairment start at any level and lets the two-ear score follow a curve. A share stays in the range when a test at the 5% level does not reject it. Each survey gets its own range, with a test of the difference between them; no range is given for both together, because the two surveys describe different age groups.
 

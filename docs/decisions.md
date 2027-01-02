@@ -33,7 +33,7 @@
 | 2027-01-02 | Describe the noise, whisper and general hearing questions without testing them | Three questions are enough for the time available, and the general ratings were already seen |
 | 2027-01-02 | Take the range of ear weights from the flexible model | The score model misled when frustration started below 25 dB, the pattern the pilot supports |
 | 2027-01-01 | Let the AMA score follow a curve in every test | The straight-line version rejected a true 5:1 rule in 60% to 94% of simulations with a curved effect |
-| 2027-01-01 | Report the range of shares the data allow | The pilot allows shares from 0.08 to 0.99, or 0.06 to 0.99 with tinnitus held constant |
+| 2027-01-01 | Report the range of shares the data allow | The pilot allows shares from 0.08 to 0.91, or 0.06 to 0.92 with tinnitus held constant |
 | 2027-01-01 | Treat the whisper question as a comparison | It differs from the frustration question in setting, wording and answer format |
 | 2027-01-01 | Drop the Bayesian model | It lacked defined priors and answered no stated question |
 | 2027-01-01 | Keep the plan in this repository as its only record | The project is for learning, and the commit history dates each version |
