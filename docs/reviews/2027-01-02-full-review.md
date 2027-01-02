@@ -67,7 +67,7 @@ The changes above were checked again on the same day, and the check found faults
 | The grouping used to refit the cutoffs was left open | Another random grouping could have been chosen after the result was seen | One grouping and its seed are named in the plan |
 | Figures in the text had gone stale | The range of ear weights the pilot allows and the counts of possible cross-hearing still included answers given by someone else | Corrected, and a test now compares the plan's tables with the stored results |
 | The Python 3.11 job tested on 3.12 | The file that pins 3.12 applied to every job | Each job sets its own version |
-| Run records gave a folder path on the author's computer | The full path was written to five public files | Records name the project folder alone |
+| Run records gave a folder path on the author's computer | The full path was written to four public files | Records name the project folder alone |
 | The older survey raises slightly too many false alarms | In 2,000 trial runs without a link, 3.0% for the main test and 3.9% for the adjusted version | A stored simulation measures it for every version |
 
 ## Contact with the closed answers
