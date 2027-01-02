@@ -22,6 +22,13 @@ PEOPLE = 2400
 FIRST_TONES = ("500", "1K1", "2K", "3K", "4K", "6K", "8K")
 RETESTS = ("5C", "1K1", "2K", "3K", "4K", "6K", "8K")
 NO_RESPONSE, NOT_OBTAINED = 666.0, 888.0
+# The level given to a person who hears nothing, for each tone from 0.5
+# to 8 kHz, typed again from the analysis plan.
+LOUDEST = {
+    "2011-12": [110.0, 110.0, 125.0, 125.0, 125.0, 125.0, 115.0],
+    "2015-16": [115.0, 125.0, 125.0, 125.0, 125.0, 125.0, 115.0],
+    "2017-20": [110.0, 110.0, 115.0, 115.0, 115.0, 110.0, 100.0],
+}
 # Log odds of more frequent frustration per dB, from 0 dB upwards.
 EFFECT = 0.08
 
@@ -119,7 +126,11 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
 
     final = np.where(np.isnan(again), first, again)
     final = np.where(final == NOT_OBTAINED, np.nan, final)
-    final = np.where(final == NO_RESPONSE, survey.no_response, final)
+    final = np.where(
+        final == NO_RESPONSE,
+        np.array(LOUDEST[survey.name])[None, :, None],
+        final,
+    )
     average = final[:, :4, :].sum(axis=1) / 4
     complete = tested & ~np.isnan(average).any(axis=1)
 

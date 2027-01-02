@@ -1,6 +1,6 @@
 """Turns each of the three NHANES surveys into one table."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -28,7 +28,8 @@ class Survey:
     hearing_tests: str
     weight: str
     ages: tuple[int, int]
-    no_response: float  # 5 dB above the highest level recorded in the survey
+    # 5 dB above the loudest level recorded at each tone in the survey.
+    no_response: hearing.Levels = field(hash=False)
     device: str  # the hearing-device question; 1 means yes
     asked_infections: bool
     age_squared: bool
@@ -41,7 +42,15 @@ PILOT = Survey(
     "AUX_G",
     "WTMEC2YR",
     (20, 69),
-    125.0,
+    {
+        "500": 110.0,
+        "1K1": 110.0,
+        "2K": 125.0,
+        "3K": 125.0,
+        "4K": 125.0,
+        "6K": 125.0,
+        "8K": 115.0,
+    },
     "AUQ146",
     True,
     True,
@@ -53,7 +62,15 @@ YOUNGER = Survey(
     "AUX_I",
     "WTMEC2YR",
     (20, 69),
-    125.0,
+    {
+        "500": 115.0,
+        "1K1": 125.0,
+        "2K": 125.0,
+        "3K": 125.0,
+        "4K": 125.0,
+        "6K": 125.0,
+        "8K": 115.0,
+    },
     "AUQ146",
     True,
     True,
@@ -65,7 +82,15 @@ OLDER = Survey(
     "P_AUX",
     "WTMECPRP",
     (70, 150),
-    115.0,
+    {
+        "500": 110.0,
+        "1K1": 110.0,
+        "2K": 115.0,
+        "3K": 115.0,
+        "4K": 115.0,
+        "6K": 110.0,
+        "8K": 100.0,
+    },
     "AUQ147",
     False,
     False,

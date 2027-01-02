@@ -65,7 +65,7 @@ ORIGINAL_THRESHOLDS = hearing.thresholds
 
 
 def without_retests(
-    readings: pd.DataFrame, no_response: float
+    readings: pd.DataFrame, no_response: hearing.Levels
 ) -> pd.DataFrame:
     """Return the levels as they would be if retests were forgotten."""
     blank = readings.copy()

@@ -7,6 +7,8 @@ import pandas as pd
 from numpy.typing import NDArray
 
 Floats = NDArray[np.float64]
+# A level in dB for each tone, named as in RETEST_NAMES.
+Levels = Mapping[str, float]
 
 # First reading and retest column stems for each tone. NHANES names the
 # 500 Hz retest "5C".
@@ -35,6 +37,11 @@ RETEST_GAP = {"500": 25.0, "1K1": 25.0}
 DEFAULT_RETEST_GAP = 40.0
 
 
+def at_every_tone(level: float) -> dict[str, float]:
+    """Return the same level for every tone."""
+    return dict.fromkeys(RETEST_NAMES, level)
+
+
 def column_names(tones: Sequence[str] = tuple(RETEST_NAMES)) -> list[str]:
     """Return the first-reading and retest columns for both ears."""
     first = [f"AUXU{t}{ear}" for t in tones for ear in "RL"]
@@ -49,13 +56,13 @@ def _clean(reading: pd.Series, no_response: float) -> pd.Series:
     )
 
 
-def thresholds(readings: pd.DataFrame, no_response: float) -> pd.DataFrame:
+def thresholds(readings: pd.DataFrame, no_response: Levels) -> pd.DataFrame:
     """Return one level per tone and ear, from the retest if any."""
     levels = {}
     for tone, retest in RETEST_NAMES.items():
         for ear in "RL":
-            first = _clean(readings[f"AUXU{tone}{ear}"], no_response)
-            again = _clean(readings[f"AUXR{retest}{ear}"], no_response)
+            first = _clean(readings[f"AUXU{tone}{ear}"], no_response[tone])
+            again = _clean(readings[f"AUXR{retest}{ear}"], no_response[tone])
             levels[tone + ear] = again.where(again.notna(), first)
     return pd.DataFrame(levels)
 
@@ -68,7 +75,7 @@ def ear_average(
 
 
 def retests(
-    readings: pd.DataFrame, no_response: float
+    readings: pd.DataFrame, no_response: Levels
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return which retests were required and which of them are absent.
 
@@ -78,24 +85,24 @@ def retests(
     """
     required, absent = {}, {}
     for tone in AMA_TONES:
-        right = _clean(readings[f"AUXU{tone}R"], no_response)
-        left = _clean(readings[f"AUXU{tone}L"], no_response)
+        right = _clean(readings[f"AUXU{tone}R"], no_response[tone])
+        left = _clean(readings[f"AUXU{tone}L"], no_response[tone])
         limit = RETEST_GAP.get(tone, DEFAULT_RETEST_GAP)
         for ear, gap in (("R", right - left), ("L", left - right)):
             again = _clean(
-                readings[f"AUXR{RETEST_NAMES[tone]}{ear}"], no_response
+                readings[f"AUXR{RETEST_NAMES[tone]}{ear}"], no_response[tone]
             )
             required[tone + ear] = gap >= limit
             absent[tone + ear] = required[tone + ear] & again.isna()
     return pd.DataFrame(required), pd.DataFrame(absent)
 
 
-def missing_retest(readings: pd.DataFrame, no_response: float) -> pd.Series:
+def missing_retest(readings: pd.DataFrame, no_response: Levels) -> pd.Series:
     """Return True for people who lack a required retest."""
     return retests(readings, no_response)[1].any(axis=1)
 
 
-def wide_gap(readings: pd.DataFrame, no_response: float) -> pd.Series:
+def wide_gap(readings: pd.DataFrame, no_response: Levels) -> pd.Series:
     """Return True where the ears differ by 50 dB or more.
 
     Any of the four tones of the formula counts. The comparison uses the
@@ -103,8 +110,8 @@ def wide_gap(readings: pd.DataFrame, no_response: float) -> pd.Series:
     """
     wide = pd.Series(False, index=readings.index)
     for tone in AMA_TONES:
-        right = _clean(readings[f"AUXU{tone}R"], no_response)
-        left = _clean(readings[f"AUXU{tone}L"], no_response)
+        right = _clean(readings[f"AUXU{tone}R"], no_response[tone])
+        left = _clean(readings[f"AUXU{tone}L"], no_response[tone])
         wide |= (right - left).abs() >= CROSS_HEARING_GAP
     return wide
 

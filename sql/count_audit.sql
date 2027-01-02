@@ -16,14 +16,28 @@
 --                                              the 28 columns in use
 -- Frustration is filled for the pilot only, while the answers are closed.
 
--- The settings that differ between the surveys. A person who hears no
--- tone gets a level 5 dB above the highest one recorded.
+-- The ages tested, which differ between the surveys.
 CREATE TABLE survey_rule AS
 FROM (VALUES
-    ('2011-12', 20, 69, 125),
-    ('2015-16', 20, 69, 125),
-    ('2017-20', 70, 80, 115)
-) AS t (survey, youngest, oldest, no_response);
+    ('2011-12', 20, 69),
+    ('2015-16', 20, 69),
+    ('2017-20', 70, 80)
+) AS t (survey, youngest, oldest);
+
+-- A person who hears nothing at a tone gets a level 5 dB above the
+-- loudest one recorded at that tone in the survey.
+CREATE TABLE no_response AS
+FROM (VALUES
+    ('2011-12', 0.5, 110), ('2011-12', 1.0, 110), ('2011-12', 2.0, 125),
+    ('2011-12', 3.0, 125), ('2011-12', 4.0, 125), ('2011-12', 6.0, 125),
+    ('2011-12', 8.0, 115),
+    ('2015-16', 0.5, 115), ('2015-16', 1.0, 125), ('2015-16', 2.0, 125),
+    ('2015-16', 3.0, 125), ('2015-16', 4.0, 125), ('2015-16', 6.0, 125),
+    ('2015-16', 8.0, 115),
+    ('2017-20', 0.5, 110), ('2017-20', 1.0, 110), ('2017-20', 2.0, 115),
+    ('2017-20', 3.0, 115), ('2017-20', 4.0, 115), ('2017-20', 6.0, 110),
+    ('2017-20', 8.0, 100)
+) AS t (survey, khz, db);
 
 -- The seven tones, the code of each in the column names, and the gap
 -- between the ears in dB at which the survey required a retest.
@@ -48,11 +62,15 @@ WITH decibel AS (
         r.name,
         CASE r.code
             WHEN 888 THEN NULL
-            WHEN 666 THEN s.no_response
+            WHEN 666 THEN n.db
             ELSE r.code
         END AS db
     FROM reading AS r
-    JOIN survey_rule AS s USING (survey)
+    -- The tone code sits between the four-letter prefix and the ear.
+    JOIN tone AS t
+        ON substr(r.name, 5, length(r.name) - 5)
+        IN (t.first_code, t.retest_code)
+    JOIN no_response AS n ON n.survey = r.survey AND n.khz = t.khz
 )
 SELECT
     p.survey,
