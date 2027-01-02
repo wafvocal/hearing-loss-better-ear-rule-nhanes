@@ -10,22 +10,43 @@ import json
 import math
 from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
+from typing import Any, NamedTuple
 
 import duckdb
 import pandas as pd
+import pyreadstat
 
-from ear_rule.data_access import read_columns
+from ear_rule.data_access import read_columns, refuse_closed_answers
 from ear_rule.runs import record, text_digest
 from run_simulations import DATA, DOCS, ROOT
 
 QUERIES = ROOT / "sql" / "count_audit.sql"
-# The files, weight and device question of each survey. Only the pilot's
-# frustration answers are open.
-SOURCES: dict[str, tuple[str, str, str, str, str, str | None]] = {
-    "2011-12": ("DEMO_G", "AUQ_G", "AUX_G", "WTMEC2YR", "AUQ146", "AUQ110"),
-    "2015-16": ("DEMO_I", "AUQ_I", "AUX_I", "WTMEC2YR", "AUQ146", None),
-    "2017-20": ("P_DEMO", "P_AUQ", "P_AUX", "WTMECPRP", "AUQ147", None),
+
+
+class Source(NamedTuple):
+    """The files of one survey and the columns that differ in name."""
+
+    people: str
+    questions: str
+    tests: str
+    weight: str
+    device: str
+    infections: str | None = None
+    # Only the pilot has open frustration answers.
+    frustration: str | None = None
+
+
+SOURCES = {
+    "2011-12": Source(
+        *("DEMO_G", "AUQ_G", "AUX_G", "WTMEC2YR", "AUQ146"),
+        infections="AUQ136",
+        frustration="AUQ110",
+    ),
+    "2015-16": Source(
+        *("DEMO_I", "AUQ_I", "AUX_I", "WTMEC2YR", "AUQ146"),
+        infections="AUQ136",
+    ),
+    "2017-20": Source("P_DEMO", "P_AUQ", "P_AUX", "WTMECPRP", "AUQ147"),
 }
 # Survey values are 0 or far above this.
 SMALLEST_VALUE = 1e-70
@@ -63,12 +84,14 @@ class CountsDisagreeError(RuntimeError):
     """Raised when the SQL counts differ from the stored ones."""
 
 
-def read_whole(path: Path) -> pd.DataFrame:
-    """Return every column of a file that holds no closed answer.
+def read_whole(path: Path, docs: Path) -> pd.DataFrame:
+    """Return every column of a file, unless it holds a closed answer.
 
     The pandas reader turns a zero into a tiny positive number, so
     values that small become zero again.
     """
+    _, details = pyreadstat.read_xport(str(path), metadataonly=True)
+    refuse_closed_answers(path, details.column_names, docs)
     table = pd.read_sas(path, format="xport", encoding="latin-1")
     numbers = table.select_dtypes("number")
     return numbers.mask(numbers.abs() < SMALLEST_VALUE, 0.0)
@@ -78,28 +101,27 @@ def fill(db: duckdb.DuckDBPyConnection, data: Path, docs: Path) -> None:
     """Load the files of the three surveys into the four tables."""
     db.execute(TABLES)
     for survey, source in SOURCES.items():
-        people, questions, tests, weight, device, frustration = source
-        infections = None if survey == "2017-20" else "AUQ136"
-        asked = [c for c in (device, "AUQ191", infections, frustration) if c]
-        db.register("people", read_whole(data / f"{people}.xpt"))
-        db.register("tests", read_whole(data / f"{tests}.xpt"))
-        path = data / f"{questions}.xpt"
+        db.register("people", read_whole(data / f"{source.people}.xpt", docs))
+        db.register("tests", read_whole(data / f"{source.tests}.xpt", docs))
+        path = data / f"{source.questions}.xpt"
+        asked = [source.device, "AUQ191", source.infections]
         db.register(
             "questions",
-            read_whole(path)
-            if survey == "2011-12"
-            else read_columns(path, asked, docs),
+            read_columns(path, [c for c in asked if c], docs)
+            if source.frustration is None
+            else read_whole(path, docs),
         )
         db.execute(
             "INSERT INTO person "
-            f"SELECT ?, SEQN, RIDSTATR, {weight}, SDMVSTRA, SDMVPSU, "
+            f"SELECT ?, SEQN, RIDSTATR, {source.weight}, SDMVSTRA, SDMVPSU, "
             "RIDAGEYR, RIAGENDR FROM people",
             [survey],
         )
         db.execute(
             "INSERT INTO answer "
-            f"SELECT ?, SEQN, {device}, AUQ191, {infections or 'NULL'}, "
-            f"{frustration or 'NULL'} FROM questions",
+            f"SELECT ?, SEQN, {source.device}, AUQ191, "
+            f"{source.infections or 'NULL'}, "
+            f"{source.frustration or 'NULL'} FROM questions",
             [survey],
         )
         db.execute("INSERT INTO listed SELECT ?, SEQN FROM tests", [survey])
@@ -120,7 +142,7 @@ def count_in_sql(data: Path, docs: Path) -> Figures:
         for view in ("surveys", "steps"):
             for row in db.table(view).df().to_dict("records"):
                 survey = row.pop("survey")
-                closed = SOURCES[survey][-1] is None
+                closed = SOURCES[survey].frustration is None
                 figures |= {
                     f"{view}/{survey}/{name}": None
                     if closed and name.startswith("question")
@@ -154,8 +176,11 @@ def differences(python: Figures, sql: Figures) -> list[str]:
         mine, other = python.get(name, "absent"), sql.get(name, "absent")
         if mine == other:
             continue
-        numbers = isinstance(mine, float) and isinstance(other, float)
-        if numbers and math.isclose(mine, other, rel_tol=TOLERANCE):
+        if (
+            isinstance(mine, float)
+            and isinstance(other, float)
+            and math.isclose(mine, other, rel_tol=TOLERANCE)
+        ):
             continue
         lines.append(f"{name}: {mine} in Python, {other} in SQL")
     return lines

@@ -1,5 +1,6 @@
 """The closed answers must stay closed, whatever the file is called."""
 
+import ast
 import json
 from pathlib import Path
 
@@ -38,7 +39,10 @@ def docs(tmp_path: Path) -> Path:
 def lock(docs: Path) -> None:
     digest = da.plan_digest(docs / "ANALYSIS_PLAN.md")
     (docs / "plan_lock.json").write_text(
-        json.dumps({"plan_sha256": digest}), encoding="utf-8"
+        json.dumps(
+            {**dict.fromkeys(da.LOCKED, "kept"), "plan_sha256": digest}
+        ),
+        encoding="utf-8",
     )
 
 
@@ -96,11 +100,121 @@ def test_line_endings_leave_the_plan_digest_unchanged(tmp_path: Path) -> None:
     assert da.plan_digest(unix) == da.plan_digest(windows)
 
 
+# Written out here, so that removing one from the package is noticed.
+CLOSED = [f"AUQ{item}" for item in ("060", "070", "080", "090", "100")]
+CLOSED += ["AUQ101", "AUQ110"]
+
+
+def write_answers(
+    path: Path, respondents: list[float], column: str, answer: float = 1.0
+) -> Path:
+    table = pd.DataFrame(
+        {"SEQN": respondents, column: [answer] * len(respondents)}
+    )
+    pyreadstat.write_xport(
+        table, str(path), file_format_version=5, table_name="AUQ"
+    )
+    return path
+
+
+@pytest.mark.parametrize("column", CLOSED)
+def test_every_question_that_tests_the_study_is_closed(
+    docs: Path, column: str
+) -> None:
+    path = write_answers(docs / "a.xpt", [CONFIRMATION_RESPONDENT], column)
+    with pytest.raises(da.ClosedAnswersError, match=column):
+        da.read_columns(path, [column], docs)
+
+
+@pytest.mark.parametrize(
+    "respondents",
+    [[62160.0], [71917.0], [PILOT_RESPONDENT, CONFIRMATION_RESPONDENT]],
+)
+def test_one_person_outside_the_pilot_closes_a_file(
+    docs: Path, respondents: list[float]
+) -> None:
+    path = write_answers(docs / "a.xpt", respondents, "AUQ110")
+    with pytest.raises(da.ClosedAnswersError):
+        da.read_columns(path, ["AUQ110"], docs)
+
+
+def test_the_first_and_last_pilot_respondents_are_open(docs: Path) -> None:
+    path = write_answers(docs / "a.xpt", [62161.0, 71916.0], "AUQ110")
+    assert len(da.read_columns(path, ["AUQ110"], docs)) == 2
+
+
+def test_an_unexpected_answer_stops_the_reading(docs: Path) -> None:
+    path = write_answers(docs / "a.xpt", [PILOT_RESPONDENT], "AUQ110", 8.0)
+    with pytest.raises(ValueError, match="AUQ110"):
+        da.read_columns(path, ["AUQ110"], docs)
+
+
+@pytest.mark.parametrize("absent", da.LOCKED)
+def test_a_lock_that_leaves_something_out_opens_nothing(
+    docs: Path, absent: str
+) -> None:
+    path = write_file(docs / "AUQ_I.xpt", CONFIRMATION_RESPONDENT)
+    lock(docs)
+    recorded = json.loads((docs / "plan_lock.json").read_text())
+    del recorded[absent]
+    (docs / "plan_lock.json").write_text(json.dumps(recorded))
+    with pytest.raises(da.PlanLockError, match=absent):
+        da.read_columns(path, ["AUQ110"], docs)
+
+
+def test_a_lock_from_another_folder_opens_nothing(
+    docs: Path, tmp_path_factory: pytest.TempPathFactory
+) -> None:
+    data = tmp_path_factory.mktemp("project") / "data" / "nhanes"
+    data.mkdir(parents=True)
+    path = write_file(data / "AUQ_I.xpt", CONFIRMATION_RESPONDENT)
+    lock(docs)
+    with pytest.raises(da.PlanLockError, match="answers to the lock in"):
+        da.read_columns(path, ["AUQ110"], docs)
+
+
+def texts(node: ast.AST) -> set[str]:
+    return {
+        part.value
+        for part in ast.walk(node)
+        if isinstance(part, ast.Constant) and isinstance(part.value, str)
+    }
+
+
+def careless_reads(code: str) -> list[str]:
+    """Return calls that name a later questionnaire and read too much.
+
+    A call is careless if it reads the whole file, or if it asks for a
+    closed column. File names that are put together while a script runs
+    are beyond this check.
+    """
+    found = []
+    for node in ast.walk(ast.parse(code)):
+        if not isinstance(node, ast.Call):
+            continue
+        named = texts(node)
+        later = any("AUQ_I" in t or "P_AUQ" in t for t in named)
+        name = getattr(node.func, "attr", getattr(node.func, "id", ""))
+        whole = name in {"R", "read_sas"} and len(node.args) < 2
+        if later and (whole or named & set(CLOSED)):
+            found.append(ast.unparse(node))
+    return found
+
+
 @pytest.mark.parametrize("folder", ["pilot", "scripts", "by_hand"])
-def test_no_script_reads_a_whole_later_questionnaire(folder: str) -> None:
-    """A script naming a later questionnaire must choose columns."""
+def test_scripts_read_later_questionnaires_with_care(folder: str) -> None:
     root = Path(__file__).resolve().parents[1]
     for path in (root / folder).glob("*.py"):
-        code = path.read_text(encoding="utf-8")
-        if "AUQ_I" in code or "P_AUQ" in code:
-            assert "usecols" in code or "read_columns" in code, path.name
+        assert careless_reads(path.read_text(encoding="utf-8")) == []
+
+
+@pytest.mark.parametrize(
+    "code",
+    [
+        "R('AUQ_I')",
+        "pd.read_sas('data/nhanes/P_AUQ.xpt')",
+        "read_xport('AUQ_I.xpt', usecols=['SEQN', 'AUQ110'])",
+    ],
+)
+def test_the_check_notices_a_careless_read(code: str) -> None:
+    assert careless_reads(code) != []

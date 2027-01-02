@@ -142,7 +142,7 @@ def test_closed_answers_stay_closed_in_sql(
     project: Project, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     opened = {
-        name: (*source[:-1], "AUQ110")
+        name: source._replace(frustration="AUQ110")
         for name, source in audit_counts.SOURCES.items()
     }
     monkeypatch.setattr(audit_counts, "SOURCES", opened)
@@ -161,3 +161,11 @@ def test_the_real_counts_agree_with_the_stored_ones() -> None:
         RESULTS / "sample_counts.json", REAL, audit_counts.DOCS
     )
     assert found["figures_that_agree"] == 224
+
+
+@pytest.mark.parametrize("name", ["AUQ_I.xpt", "P_AUQ.xpt"])
+def test_a_later_questionnaire_is_never_read_whole(
+    project: Project, name: str
+) -> None:
+    with pytest.raises(ClosedAnswersError):
+        audit_counts.read_whole(project.data / name, project.docs)

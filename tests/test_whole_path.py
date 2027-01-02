@@ -11,7 +11,7 @@ import pytest
 from conftest import Project
 from ear_rule import runs, starting_level, surveys
 from ear_rule.checks import DataCheckError
-from ear_rule.data_access import ClosedAnswersError, plan_digest
+from ear_rule.data_access import LOCKED, ClosedAnswersError, plan_digest
 from ear_rule.data_files import file_digest
 from ear_rule.ear_weight import Group
 
@@ -53,16 +53,16 @@ def test_the_pilot_answers_are_scaled_from_never_to_always(
 def test_the_answers_open_with_the_recorded_plan_and_reach_a_conclusion(
     project: Project, tmp_path: Path, survey: surveys.Survey
 ) -> None:
-    docs = Path(shutil.copytree(project.docs, tmp_path / "docs"))
+    root = Path(shutil.copytree(project.root, tmp_path / "project"))
+    data, docs = root / "data" / "nhanes", root / "docs"
     with pytest.raises(ClosedAnswersError):
-        surveys.load_survey(
-            survey, project.data, docs, (surveys.FRUSTRATION,)
-        )
-    lock = {"plan_sha256": plan_digest(docs / "ANALYSIS_PLAN.md")}
+        surveys.load_survey(survey, data, docs, (surveys.FRUSTRATION,))
+    lock = {
+        **dict.fromkeys(LOCKED, "kept"),
+        "plan_sha256": plan_digest(docs / "ANALYSIS_PLAN.md"),
+    }
     (docs / "plan_lock.json").write_text(json.dumps(lock), encoding="utf-8")
-    table = surveys.load_survey(
-        survey, project.data, docs, (surveys.FRUSTRATION,)
-    )
+    table = surveys.load_survey(survey, data, docs, (surveys.FRUSTRATION,))
     level = surveys.frustration_level(table[surveys.FRUSTRATION]).to_numpy(
         float
     )
