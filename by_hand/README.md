@@ -1,13 +1,13 @@
 # Two pieces written by hand
 
-The author of this project writes two small functions here without looking at the package, and then compares them with it. Agreement gives a second check on two places where a silent mistake would change the results. It also shows which parts the author wrote alone.
+The author of this project writes two small functions here before reading the package versions, and then compares the two. Agreement gives a second check on two places where a silent mistake would change the results. The instructions below are addressed to the author.
 
 | Piece | File to complete | What it protects |
 |---|---|---|
 | 1. Error measure | [error_measure.py](error_measure.py) | Every result of the second question, which asks how well a model predicts frustration |
 | 2. Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as three files that must be matched person by person |
 
-Each piece should take about an hour and a half. Until both are finished, please leave these files closed: `scripts/check_prediction_design.py`, `src/ear_rule/checks.py`, `src/ear_rule/surveys.py`, and their tests.
+Each piece should take about an hour and a half. Until both are finished, leave these files closed: `scripts/check_prediction_design.py`, `src/ear_rule/checks.py`, `src/ear_rule/surveys.py`, and their tests.
 
 ## Piece 1: the error measure
 
@@ -68,7 +68,7 @@ A disagreement is worth as much as a match. Work out which version follows the r
 
 ## Questions to answer afterwards
 
-These are the questions an interviewer might ask, so try each one aloud without the page in front of you.
+Each question below tests whether the reasoning is clear, so answer it aloud with the page closed.
 
 1. Why does the score look at cutoffs, when it could count how often the top prediction was right? About 73% of the pilot said "never", so what would a model score on that count if it always predicted "never"?
 2. What score does a model get if it gives every answer a chance of 0.2, whatever the person said?

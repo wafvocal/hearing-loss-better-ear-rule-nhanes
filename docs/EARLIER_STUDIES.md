@@ -20,7 +20,7 @@ Studies since the 1970s report hearing difficulty below 25 dB, including two tha
 | [Macrae 2013](https://doi.org/10.3109/14992027.2013.821208) | 154 Australian veterans with questionnaires | Agreement with self-report improved when impairment started at 15 dB, in a version the author considers unsuitable for compensation |
 | [Dobie 2011](https://doi.org/10.1097/aud.0b013e31822228be) | 1,001 audiology patients | A communication score fit the 25 dB starting level |
 
-General difficulty below 25 dB is therefore established, and this project claims no discovery of it. The project adds a test of frustration, a more specific complaint, in the group that the AMA formula scores as zero. It also holds tinnitus and high-tone hearing constant, and fixes the test before the answers are opened. Small errors in a hearing test matter more at these levels; [Flamme 2014](https://doi.org/10.3109/14992027.2013.857435) measured how much thresholds change on repeat testing.
+General difficulty below 25 dB is therefore established. The project adds a test of frustration, a more specific complaint, in the group that the AMA formula scores as zero. It also holds tinnitus and high-tone hearing constant, and fixes the test before the answers are opened. Small errors in a hearing test matter more at these levels; [Flamme 2014](https://doi.org/10.3109/14992027.2013.857435) measured how much thresholds change on repeat testing.
 
 ## The weight of each ear
 
@@ -56,6 +56,6 @@ Lee 2026 is a useful guide to size: a small gain in prediction came with changed
 
 ## How the searches were done
 
-Dobie 2011 is the strongest challenge to the questions on the starting level and the ear weight. It supported 5:1 and a 25 dB start in a large sample, using a communication score from people who had sought hearing care. This project asks about frustration in a national sample; in 2015-16, about 2% of tested adults aged 20 to 69 had ever worn a hearing device.
+Dobie 2011 used a communication score from people who had sought hearing care. This project asks about frustration in a national sample; in 2015-16, about 2% of tested adults aged 20 to 69 had ever worn a hearing device.
 
 The searches on difficulty below 25 dB covered Europe PMC and Crossref, because OpenAlex refused the requests that day. Those for the ear weight covered OpenAlex, Semantic Scholar, Europe PMC and the web. Among the abstracts read, none related the NHANES frustration question to hearing level below 25 dB, and none estimated the ear weight from NHANES. Two open-access papers by Humes ([2023](https://doi.org/10.1177/23312165231160978) and [2024](https://doi.org/10.1097/aud.0000000000001514)) report frustration answers from these surveys, including 2017-2020. A script hid those sentences during the search, so they will be read after the confirmation answers are opened.

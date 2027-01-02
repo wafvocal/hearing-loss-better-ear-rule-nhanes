@@ -7,16 +7,16 @@ This page lists the work that turns the [analysis plan](ANALYSIS_PLAN.md) into r
 | Stage | Work | Finished when |
 |---|---|---|
 | 1. Data checks and run records | One row per person in every file, counted matches, allowed values for every column, checksums at the start of each run, and a table from tested to analyzed people. A record of each run with its code version, seeds and counts, and a small invented version of the three surveys for automated tests | A file with a repeated person stops the run, a failed run leaves earlier results in place, and the counts for all three surveys equal the stored ones |
-| 2. Count audit in SQL | The same counts written a second time as DuckDB queries on the survey files | Both versions agree at every step, and a planted error in a copy is caught |
+| 2. Count audit in SQL | The same counts, and totals of every value the models use, written a second time as DuckDB queries on the survey files | Both versions agree on every figure, and a planted error in any counting rule or model value is caught |
 | 3. Prediction | Formulas, fixed groups for cross-validation, ranked probability score, gains with their errors, the split by score, calibration, and the trained models in one file | Worked examples match by hand, the survey averages match the R `survey` package, the two parts of a gain add up, and reloaded models give the same predictions |
-| 4. Telling formulas apart | Simulations of picking the right formula and of regret, and the pilot comparison of 30 formulas | Requested, finished and failed runs add up for every setting |
-| 5. Remaining checks | Exclusion weights, answers given by someone else, leaving out one person, starting levels and the range of ear weights | Each check in the plan has code and a test |
+| 4. Telling formulas apart | Simulations of picking the right formula and of regret, and the pilot comparison of 30 formulas | A noiseless truth returns its own formula, results match the earlier script within simulation error, every rate has an interval, and requested, finished and failed runs add up |
+| 5. Remaining checks and the lock | Exclusion weights, answers given by someone else, leaving out one person, starting levels and the range of ear weights. The full lock described below | Each check in the plan has code and a test. A test shows that the lock refuses a change to the plan, models, code, packages or data, refuses a second run, and opens the frustration answers before the other questions |
 | 6. Report on the pilot | Every table and figure, with invented answers in place of the confirmation surveys and marked as invented on each page | Every number in the text traces to a results file |
-| 7. Code review and rehearsal | An independent review of the code, then a full run from a clean copy on invented answers | All findings are closed, and the rehearsal ends with one conclusion per question |
+| 7. Code review and rehearsal | An independent review of the code, then every simulation again with package code, then a full run from a clean copy on invented answers, with the lock in use | All findings are closed, the plan quotes the new simulation figures, and the rehearsal ends with one conclusion per question |
 | 8. Lock and confirmation | Tag the plan, record the lock file, open the frustration answers and run the questions once | The run refuses any change to the plan, code, models, packages or data files |
 | 9. Release | Final report, a model description that follows the TRIPOD+AI checklist, and limits | A clean copy reproduces the report |
 
-Stages 1 to 7 use the pilot and invented answers only, so they can start as soon as the plan is approved.
+Stages 1 to 7 use the pilot and invented answers only. The plan is approved for that work, and stages 1 and 2 are finished. Stage 8 waits for a second approval.
 
 ## What the lock covers
 
