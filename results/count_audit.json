@@ -1,4 +1,5 @@
 {
-  "figures_that_agree": 80,
-  "figures_still_closed": 6
+  "figures_that_agree": 224,
+  "figures_still_closed": 6,
+  "audited_file_sha256": "a0dad3942bf21106ff1b5c42ff54ce653f5bff55f49c857b6f5fcb5623e12926"
 }
