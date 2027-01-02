@@ -36,6 +36,7 @@ def folder(tmp_path: Path) -> Path:
             "SDMVPSU": [1.0, 2.0, 1.0, 2.0, 2.0],
             "RIDAGEYR": [30.0, 69.0, 15.0, 40.0, 50.0],
             "RIAGENDR": [1.0, 2.0, 1.0, 2.0, 1.0],
+            "SIAPROXY": [2.0, 2.0, 2.0, 2.0, np.nan],
         }
     )
     questions = pd.DataFrame(
@@ -114,6 +115,18 @@ def test_outcomes_pass_the_plan_lock(folder: Path) -> None:
     )
     with pytest.raises(ClosedAnswersError):
         surveys.load_survey(surveys.PILOT, folder, folder, ("AUQ110",))
+
+
+def test_answers_given_by_someone_else_leave_the_group(folder: Path) -> None:
+    people, _ = pyreadstat.read_xport(str(folder / "DEMO_G.xpt"))
+    save(
+        people.assign(SIAPROXY=[1.0, 2.0, 2.0, 2.0, 2.0]),
+        folder / "DEMO_G.xpt",
+    )
+    table = surveys.load_survey(surveys.PILOT, folder, folder)
+    assert table["complete"].tolist() == [True, True, False, False]
+    assert table["included"].tolist() == [False, True, False, False]
+    assert table["proxy"].tolist() == [True, False, False, False]
 
 
 def test_frustration_runs_from_never_to_always() -> None:

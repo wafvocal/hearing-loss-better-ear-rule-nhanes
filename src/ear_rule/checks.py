@@ -22,6 +22,8 @@ ALLOWED: Mapping[str, frozenset[int]] = {
     "RIDAGEYR": frozenset(range(TOP_AGE + 1)),
     "SDMVSTRA": _WHOLE_NUMBERS,
     "SDMVPSU": frozenset({1, 2, 3}),
+    # Whether someone else answered the interview: 1 yes, 2 no.
+    "SIAPROXY": frozenset({1, 2}),
     # General hearing, from 1 (excellent) to 6 (deaf).
     "AUQ054": frozenset({1, 2, 3, 4, 5, 6, 77, 99}),
     # Frustration, from 1 (always) to 5 (never).

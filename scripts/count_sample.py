@@ -72,7 +72,8 @@ def count(survey: surveys.Survey) -> dict[str, int]:
     return {
         "examined": len(table),
         "due_a_hearing_test": int(table["eligible"].sum()),
-        "both_ears_complete": len(kept),
+        "both_ears_complete": int(table["complete"].sum()),
+        "in_analysis_group": len(kept),
         "score_zero": int((worse <= LOW_FENCE).sum()),
         "ears_with_unequal_scores": int(
             (impairment(better) != impairment(worse)).sum()
@@ -113,7 +114,7 @@ def model_inputs(survey: surveys.Survey) -> dict[str, Any]:
             table[surveys.FRUSTRATION]
         )
     groups = {
-        "both_ears_complete": table["included"],
+        "in_analysis_group": table["included"],
         "score_zero": starting_level.scores_zero(table),
     }
     return {

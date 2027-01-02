@@ -29,6 +29,10 @@ STEPS: Mapping[str, tuple[str, str]] = {
         "Both ears complete at 0.5, 1, 2 and 3 kHz",
         "People with at least one of the eight levels missing",
     ),
+    "own_answers": (
+        "Answered the interview themselves",
+        "People whose answers came from someone else",
+    ),
     "score_zero": ("AMA score of zero", "People with a score above zero"),
 }
 # Each analysis starts from a step above and adds what it needs.
@@ -68,7 +72,8 @@ def count_steps(
         "examined": len(table),
         "in_age_range": int(table["age"].between(*survey.ages).sum()),
         "tested": int((table["eligible"] & table["tested"]).sum()),
-        "both_ears_complete": int(table["included"].sum()),
+        "both_ears_complete": int(table["complete"].sum()),
+        "own_answers": int(table["included"].sum()),
         "score_zero": int(zero.sum()),
         **dict.fromkeys(ANALYSES),
     }

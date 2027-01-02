@@ -14,6 +14,7 @@ FRUSTRATION = "AUQ110"
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
 INFECTIONS = "AUQ136"  # ever had three or more ear infections
 YES, NO = 1, 2
+PROXY = 1  # SIAPROXY: someone else answered the interview
 OLDEST_AGE = checks.TOP_AGE
 VALID_FREQUENCY = (1, 5)  # codes above 5 mean refused or unknown
 
@@ -111,7 +112,14 @@ def read_files(
     survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()
 ) -> Files:
     """Read the columns the study needs, and outcomes on request."""
-    design = [survey.weight, "SDMVSTRA", "SDMVPSU", "RIDAGEYR", "RIAGENDR"]
+    design = [
+        survey.weight,
+        "SDMVSTRA",
+        "SDMVPSU",
+        "RIDAGEYR",
+        "RIAGENDR",
+        "SIAPROXY",
+    ]
     asked = [
         survey.device,
         TINNITUS,
@@ -137,8 +145,11 @@ def load_survey(
     survey design needs them for a correct variance. The hearing file
     lists everyone due a test, so ``eligible`` counts them and
     ``tested`` marks those whose record holds any entry, which can be
-    the code for a level that was not obtained. Outcome
-    columns are added only on request and pass the plan lock.
+    the code for a level that was not obtained. ``complete`` marks
+    those with both ears complete, and ``included`` those of them who
+    answered the interview themselves, since another person cannot
+    report their frustration. Outcome columns are added only on
+    request and pass the plan lock.
     """
     files = read_files(survey, data, docs, outcomes)
     table = checks.add_columns(
@@ -172,6 +183,8 @@ def load_survey(
     )
     in_ages = table["RIDAGEYR"].between(*survey.ages)
     eligible = table["listed"] & in_ages
+    complete = eligible & right.notna() & left.notna()
+    proxy = table["SIAPROXY"].eq(PROXY)
     return pd.DataFrame(
         {
             "respondent": table["SEQN"],
@@ -192,7 +205,9 @@ def load_survey(
             ),
             "tested": table["tested"],
             "eligible": eligible,
-            "included": eligible & right.notna() & left.notna(),
+            "complete": complete,
+            "proxy": proxy,
+            "included": complete & ~proxy,
             "device": table[survey.device].eq(YES),
             "device_or_unknown": ~table[survey.device].eq(NO),
             "tinnitus": _yes_no(table[TINNITUS]),

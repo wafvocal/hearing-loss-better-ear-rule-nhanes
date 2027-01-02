@@ -20,11 +20,8 @@ def test_the_pilot_steps_match_the_invented_files(project: Project) -> None:
     truth = project.truth["2011-12"]
     assert found["examined"] == len(truth.respondents)
     assert found["tested"] == truth.tested < (found["in_age_range"] or 0)
-    assert (
-        found["both_ears_complete"]
-        == found["question_2"]
-        == sum(truth.in_group)
-    )
+    assert found["own_answers"] == found["question_2"] == sum(truth.in_group)
+    assert found["both_ears_complete"] > found["own_answers"]
     assert found["score_zero"] == found["question_1"] == truth.score_zero
     steps = [found[key] or 0 for key in sample.STEPS]
     assert steps == sorted(steps, reverse=True)

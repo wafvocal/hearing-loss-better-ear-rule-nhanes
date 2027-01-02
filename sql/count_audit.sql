@@ -9,7 +9,7 @@
 -- SELECT, and several queries below rely on that.
 --
 -- scripts/audit_counts.py fills four tables before this script runs:
---   person (survey, id, status, weight, stratum, unit, age, sex)
+--   person (survey, id, status, weight, stratum, unit, age, sex, proxy)
 --   answer (survey, id, device, tinnitus, infections, frustration)
 --   listed (survey, id)                        people in the hearing file
 --   reading (survey, id, name, code)           one row per filled cell of
@@ -168,7 +168,9 @@ SELECT
     in_age_range AND l.id IS NOT NULL AS due,
     in_age_range AND r.id IS NOT NULL AS tested,
     in_age_range AND e.worse IS NOT NULL AS complete,
-    complete AND e.ama_score = 0 AS score_zero,
+    -- Someone else's answers cannot report a person's frustration.
+    complete AND p.proxy IS DISTINCT FROM 1 AS included,
+    included AND e.ama_score = 0 AS score_zero,
     e.better,
     e.worse,
     e.better_points <> e.worse_points AS unequal,
@@ -205,39 +207,41 @@ SELECT
     count(*) FILTER (in_age_range) AS in_age_range,
     count(*) FILTER (tested) AS tested,
     count(*) FILTER (complete) AS both_ears_complete,
+    count(*) FILTER (included) AS own_answers,
     count(*) FILTER (score_zero) AS score_zero,
     count(*) FILTER (score_zero AND frustration IS NOT NULL) AS question_1,
     count(*) FILTER (
         score_zero AND frustration IS NOT NULL
         AND tinnitus_known AND high_tones_known
     ) AS question_1_adjusted,
-    count(*) FILTER (complete AND frustration IS NOT NULL) AS question_2
+    count(*) FILTER (included AND frustration IS NOT NULL) AS question_2
 FROM study
 GROUP BY survey;
 
--- The counts behind the plan's rules, among people with both ears
--- complete unless the name says otherwise.
+-- The counts behind the plan's rules, among the analysis group (both
+-- ears complete, answered themselves) unless the name says otherwise.
 CREATE VIEW surveys AS
 SELECT
     survey,
     count(*) FILTER (examined) AS examined,
     count(*) FILTER (due) AS due_a_hearing_test,
     count(*) FILTER (complete) AS both_ears_complete,
+    count(*) FILTER (included) AS in_analysis_group,
     count(*) FILTER (score_zero) AS score_zero,
-    count(*) FILTER (complete AND unequal) AS ears_with_unequal_scores,
-    count(*) FILTER (complete AND (wide_gap OR absent > 0))
+    count(*) FILTER (included AND unequal) AS ears_with_unequal_scores,
+    count(*) FILTER (included AND (wide_gap OR absent > 0))
         AS possible_cross_hearing,
-    count(*) FILTER (complete AND worse >= 80 AND better < 35)
+    count(*) FILTER (included AND worse >= 80 AND better < 35)
         AS worse_ear_80_or_more_and_better_under_35,
-    count(*) FILTER (complete AND device_user) AS hearing_device_users,
-    count(*) FILTER (complete AND NOT tinnitus_known) AS tinnitus_unknown,
-    count(*) FILTER (complete AND NOT high_tones_known)
+    count(*) FILTER (included AND device_user) AS hearing_device_users,
+    count(*) FILTER (included AND NOT tinnitus_known) AS tinnitus_unknown,
+    count(*) FILTER (included AND NOT high_tones_known)
         AS high_tones_incomplete,
     count(*) FILTER (
         score_zero AND NOT (tinnitus_known AND high_tones_known)
     ) AS score_zero_lost_to_the_adjusted_version,
-    sum(required) FILTER (complete)::BIGINT AS retests_called_for,
-    sum(absent) FILTER (complete)::BIGINT AS retests_absent
+    sum(required) FILTER (included)::BIGINT AS retests_called_for,
+    sum(absent) FILTER (included)::BIGINT AS retests_absent
 FROM study
 GROUP BY survey;
 
@@ -266,13 +270,13 @@ WITH value AS (
             device_or_unknown::INTEGER::DOUBLE AS device_or_unknown,
             frustration::DOUBLE AS frustration
         FROM study
-        WHERE complete
+        WHERE included
     )
     ON COLUMNS(* EXCLUDE (survey, id, score_zero))
     INTO NAME variable VALUE amount
 ),
 grouped AS (
-    SELECT 'both_ears_complete' AS people, * FROM value
+    SELECT 'in_analysis_group' AS people, * FROM value
     UNION ALL
     SELECT 'score_zero' AS people, * FROM value WHERE score_zero
 )
@@ -287,10 +291,10 @@ SELECT
 FROM grouped
 GROUP BY ALL;
 
--- The pilot people with both ears complete and a frustration answer.
+-- The pilot's analysis group with a frustration answer.
 CREATE VIEW answered AS
 FROM study
-WHERE survey = '2011-12' AND complete AND frustration IS NOT NULL;
+WHERE survey = '2011-12' AND included AND frustration IS NOT NULL;
 
 CREATE VIEW pilot_answers AS
 SELECT

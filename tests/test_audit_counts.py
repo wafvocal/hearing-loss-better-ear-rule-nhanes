@@ -40,7 +40,7 @@ def test_both_versions_agree_on_the_invented_surveys(
     stored = tmp_path / "sample_counts.json"
     stored.write_text(json.dumps(count_sample.main()), encoding="utf-8")
     found = audit_counts.audit(stored, project.data, project.docs)
-    assert found["figures_that_agree"] == 296
+    assert found["figures_that_agree"] == 302
     assert found["figures_still_closed"] == 6
 
 
@@ -177,7 +177,7 @@ def test_the_real_counts_agree_with_the_stored_ones() -> None:
     found = audit_counts.audit(
         RESULTS / "sample_counts.json", REAL, audit_counts.DOCS
     )
-    assert found["figures_that_agree"] == 296
+    assert found["figures_that_agree"] == 302
 
 
 @pytest.mark.parametrize("name", ["AUQ_I.xpt", "P_AUQ.xpt"])

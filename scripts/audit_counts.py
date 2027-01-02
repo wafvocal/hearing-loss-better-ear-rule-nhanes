@@ -63,7 +63,7 @@ READINGS = "AUX(U(500|1K1|[23468]K)|R(5C|1K1|[23468]K))[RL]"
 TABLES = """
 CREATE TABLE person (
     survey TEXT, id INTEGER, status INTEGER, weight DOUBLE,
-    stratum INTEGER, unit INTEGER, age INTEGER, sex INTEGER,
+    stratum INTEGER, unit INTEGER, age INTEGER, sex INTEGER, proxy INTEGER,
     PRIMARY KEY (survey, id)
 );
 CREATE TABLE answer (
@@ -121,7 +121,7 @@ def fill(db: duckdb.DuckDBPyConnection, data: Path, docs: Path) -> None:
         db.execute(
             "INSERT INTO person "
             f"SELECT ?, SEQN, RIDSTATR, {source.weight}, SDMVSTRA, SDMVPSU, "
-            "RIDAGEYR, RIAGENDR FROM people",
+            "RIDAGEYR, RIAGENDR, SIAPROXY FROM people",
             [survey],
         )
         db.execute(

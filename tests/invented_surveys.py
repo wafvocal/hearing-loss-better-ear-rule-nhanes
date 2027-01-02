@@ -58,7 +58,8 @@ class Truth:
 
     respondents: list[float]  # examined people, in file order
     tested: int  # people in the age range with at least one level on record
-    in_group: list[bool]  # tested in the age range, with both ears complete
+    # Tested in the age range, both ears complete, answered themselves.
+    in_group: list[bool]
     better: list[float]
     worse: list[float]
     frustration: list[float]  # 0 never to 4 always, for the analysis group
@@ -133,6 +134,9 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     )
     average = final[:, :4, :].sum(axis=1) / 4
     complete = tested & ~np.isnan(average).any(axis=1)
+    # Every 40th person had someone else answer the interview.
+    proxy = np.arange(PEOPLE) % 40 == 3
+    kept = complete & ~proxy
 
     latent = EFFECT * np.clip(usual, 0, None) + rng.logistic(size=PEOPLE)
     frustration = np.digitize(latent, [2.5, 4.0, 5.0, 6.0]).astype(float)
@@ -155,6 +159,7 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
                 "SDMVPSU": 1.0 + np.arange(PEOPLE) // layout.strata % 2,
                 "RIDAGEYR": age,
                 "RIAGENDR": rng.integers(1, 3, PEOPLE).astype(float),
+                "SIAPROXY": np.where(np.arange(PEOPLE) % 40 == 3, 1.0, 2.0),
             }
         ),
         folder / f"{survey.demographics}.xpt",
@@ -187,10 +192,10 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     return Truth(
         person[examined].tolist(),
         int(tested.sum()),
-        complete[examined].tolist(),
+        kept[examined].tolist(),
         average.min(axis=1)[examined].tolist(),
         average.max(axis=1)[examined].tolist(),
-        np.where(complete, frustration, np.nan)[examined].tolist(),
+        np.where(kept, frustration, np.nan)[examined].tolist(),
     )
 
 
