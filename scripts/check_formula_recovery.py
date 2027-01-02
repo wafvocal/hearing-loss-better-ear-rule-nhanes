@@ -19,19 +19,19 @@ from typing import Any
 
 import numpy as np
 
-from check_prediction_design import (
+from check_prediction_design import cross_validated, stored
+from ear_rule.ordinal import FitError, Floats
+from ear_rule.prediction import (
     FOLDS,
     FORMULAS,
     REFERENCE,
     chance_above,
-    cross_validated,
     folds_of,
     losses,
     models,
-    stored,
     survey_mean,
+    train,
 )
-from ear_rule.ordinal import FitError, Floats, fit_ordinal
 from ear_rule.runs import WORKERS
 from ear_rule.simulate import UNIT_SPREAD, World, draw, log_odds
 from run_simulations import RULE, save_runs
@@ -91,10 +91,9 @@ def one_run(
     later = draw(late, groups[0].design.unit.astype(float), rng)
     terms = models(pilot.table)
     try:
-        fits = {
-            m: fit_ordinal(terms[m], answers, pilot.design, known)
-            for m in NAMES
-        }
+        fits = train(
+            {m: terms[m] for m in NAMES}, answers, pilot.design, known
+        )
         folded = (
             cross_validated(answers, folds_of(pilot.design, rng), NAMES)
             if cross_validate
@@ -104,18 +103,12 @@ def one_run(
         return None
     design = groups[0].design
     loss = np.column_stack(
-        [
-            losses(columns[0][m], f.beta, f.thresholds, later)
-            for m, f in fits.items()
-        ]
+        [losses(columns[0][m], *f, later) for m, f in fits.items()]
     )
     # Each candidate's expected error above that of the true chances.
     miss = np.column_stack(
         [
-            (
-                (chance_above(columns[0][m], f.beta, f.thresholds) - chance)
-                ** 2
-            ).mean(axis=1)
+            ((chance_above(columns[0][m], *f) - chance) ** 2).mean(axis=1)
             for m, f in fits.items()
         ]
     )

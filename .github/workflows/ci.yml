@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install -y -q --no-install-recommends
           r-cran-survey r-cran-mass
       - run: uv sync --locked
-      - run: uv run pytest tests/test_ordinal.py -k r_survey --no-cov -n 0 -v
+      - run: uv run pytest tests -k r_survey --no-cov -n 0 -v
       - run: >-
-          test "$(uv run pytest tests/test_ordinal.py -k r_survey
-          --no-cov -n 0 -q | grep -c '1 passed')" = 1
+          test "$(uv run pytest tests -k r_survey
+          --no-cov -n 0 -q | grep -c '2 passed')" = 1

@@ -3,15 +3,15 @@
 import numpy as np
 import pytest
 
-from check_prediction_design import (
-    compatible,
+from check_prediction_design import compatible
+from ear_rule.ordinal import Design
+from ear_rule.prediction import (
     folds_of,
     losses,
     refit_cutoffs,
     share_kept,
     survey_mean,
 )
-from ear_rule.ordinal import Design
 
 
 def test_error_measure_matches_worked_examples() -> None:

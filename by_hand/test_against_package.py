@@ -8,9 +8,9 @@ import pytest
 from error_measure import ranked_probability_score
 from join_check import join_people
 
-from check_prediction_design import losses
 from ear_rule import checks, hearing, surveys
 from ear_rule.data_access import read_columns
+from ear_rule.prediction import losses
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, DOCS = ROOT / "data" / "nhanes", ROOT / "docs"

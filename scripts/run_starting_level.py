@@ -20,11 +20,11 @@ from typing import Any
 import numpy as np
 from numpy.typing import NDArray
 
-from check_prediction_design import limit_of, survey_mean
 from ear_rule import ear_weight, starting_level, surveys
 from ear_rule.ear_weight import Estimate
 from ear_rule.hearing import impairment
 from ear_rule.ordinal import Floats, fit_ordinal
+from ear_rule.prediction import limit_of, survey_mean
 from ear_rule.runs import WORKERS
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero

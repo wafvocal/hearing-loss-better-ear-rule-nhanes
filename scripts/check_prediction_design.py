@@ -10,7 +10,6 @@ real ones. Writes results/prediction_design.json. The pilot part uses
 five folds of whole sampling units and is exploratory.
 """
 
-import itertools
 import math
 import os
 
@@ -25,29 +24,35 @@ from functools import cache
 from typing import Any
 
 import numpy as np
-import pandas as pd
 from numpy.typing import NDArray
-from scipy import special, stats
+from scipy import stats
 
-from ear_rule import ear_weight, surveys
-from ear_rule.ear_weight import ALPHA
-from ear_rule.hearing import LOW_FENCE, impairment
-from ear_rule.ordinal import Design, Fit, FitError, Floats, fit_ordinal
+from ear_rule import surveys
+from ear_rule.hearing import LOW_FENCE
+from ear_rule.ordinal import FitError, Floats
+from ear_rule.prediction import (
+    CHALLENGER,
+    NO_HEARING,
+    NOTHING,
+    REFERENCE,
+    Model,
+    error_of,
+    folds_of,
+    gains_of,
+    held_out_chances,
+    limit_of,
+    losses,
+    models,
+    recalibrated,
+    share_kept,
+    survey_mean,
+    train,
+)
 from ear_rule.runs import WORKERS
-from ear_rule.simulate import OLDEST_PILOT_AGE, World, draw, log_odds
+from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect
 from run_simulations import RULE, prepare, save_runs
 
-FORMULAS = {  # start in dB and the worse ear's share
-    "25 dB, 5:1": (25.0, RULE),
-    "15 dB, 5:1": (15.0, RULE),
-    "25 dB, equal ears": (25.0, 0.5),
-    "15 dB, equal ears": (15.0, 0.5),
-}
-REFERENCE, CHALLENGER = "25 dB, 5:1", "average and gap, 6 terms"
-NO_HEARING, NOTHING = "sex and age only", "no predictors"
-BANDS = (-10.0, 10.0, 20.0, 30.0, 45.0, 120.0)
-WIDE_BANDS = (-10.0, 15.0, 35.0, 120.0)
 AS_IN_PILOT = World(
     "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True
 )
@@ -96,180 +101,7 @@ WORLDS = {
         0.4,
     ),
 }
-BLOCK, FIRST_SEED, FOLDS, PILOT_BLOCK = 50, 80_000, 5, 10
-
-
-def segments(level: Floats, edges: tuple[float, ...]) -> list[Floats]:
-    """Return straight segments of a hearing level, per 10 dB."""
-    return [
-        (np.clip(level, low, high) - low) / 10
-        for low, high in itertools.pairwise(edges)
-    ]
-
-
-def models(table: pd.DataFrame) -> dict[str, Floats]:
-    """Return the columns of every model, each with sex and age."""
-    better, worse = (
-        table["better"].to_numpy(float),
-        table["worse"].to_numpy(float),
-    )
-    decades = (
-        np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45
-    ) / 10
-    shared = [table["male"].to_numpy(float), decades, decades**2]
-    middle, gap = (better + worse) / 2, (worse - better) / 10
-    formulas = {
-        name: ear_weight.score_curve(better, worse, share, start)
-        for name, (start, share) in FORMULAS.items()
-    }
-    hearing = {
-        NO_HEARING: [],
-        **formulas,
-        "25 dB, free ear weight": [
-            *formulas[REFERENCE],
-            impairment(worse) / 10,
-        ],
-        "each ear, 10 terms": segments(better, BANDS)
-        + segments(worse, BANDS),
-        CHALLENGER: [*segments(middle, BANDS), gap],
-        "average and gap, 4 terms": [*segments(middle, WIDE_BANDS), gap],
-    }
-    return {
-        name: np.column_stack(shared + terms)
-        for name, terms in hearing.items()
-    }
-
-
-def chance_above(terms: Floats, beta: Floats, cutoffs: Floats) -> Floats:
-    """Return each person's chance of answering above each cutoff."""
-    chance: Floats = 1 / (
-        1 + np.exp(-((terms @ beta)[:, None] - cutoffs[None, :]))
-    )
-    return chance
-
-
-def refit_cutoffs(
-    link: Floats, level: Floats, weight: Floats, start: Floats
-) -> Floats:
-    """Return the four cutoffs that best fit the answers, slopes fixed.
-
-    ``link`` is each person's linear predictor from the trained model.
-    Newton steps from ``start`` maximize the weighted likelihood; each
-    answer involves only the cutoffs on either side of it, so the
-    second derivatives form a band.
-    """
-    codes = level.astype(np.int64)
-    below, above = codes - 1, codes  # the cutoffs on either side
-
-    def likelihood(cut: Floats) -> tuple[float, Floats, Floats, Floats]:
-        edges = np.concatenate([[-np.inf], cut, [np.inf]])
-        low = special.expit(link - edges[codes])
-        high = special.expit(link - edges[codes + 1])
-        return float(weight @ np.log(low - high)), low, high, low - high
-
-    cut = start.astype(float).copy()
-    value, low, high, chance = likelihood(cut)
-    for _ in range(50):
-        s_low, s_high = low * (1 - low), high * (1 - high)
-        has_low, has_high = below >= 0, above <= 3
-        w = weight / chance
-        gradient = np.bincount(
-            below[has_low], -(w * s_low)[has_low], minlength=4
-        ) + np.bincount(above[has_high], (w * s_high)[has_high], minlength=4)
-        w2 = weight / chance**2
-        curve_low = (s_low * (1 - 2 * low) * chance - s_low**2) * w2
-        curve_high = (-s_high * (1 - 2 * high) * chance - s_high**2) * w2
-        hessian = np.diag(
-            np.bincount(below[has_low], curve_low[has_low], minlength=4)
-            + np.bincount(above[has_high], curve_high[has_high], minlength=4)
-        )
-        both = has_low & has_high
-        cross = np.bincount(
-            below[both], (s_low * s_high * w2)[both], minlength=4
-        )[:3]
-        hessian += np.diag(cross, 1) + np.diag(cross, -1)
-        step = np.linalg.solve(hessian, -gradient)
-        size = 1.0
-        while True:
-            trial = cut + size * step
-            if (np.diff(trial) > 0).all():
-                found = likelihood(trial)
-                if found[0] >= value - 1e-12:
-                    break
-            size /= 2
-            if size < 1e-6:
-                return cut
-        cut, (value, low, high, chance) = trial, found
-        if float(np.max(np.abs(size * step))) < 1e-8:
-            break
-    return cut
-
-
-def losses(
-    terms: Floats, beta: Floats, cutoffs: Floats, level: Floats
-) -> Floats:
-    """Return each person's ranked probability score (low is good)."""
-    if not np.isfinite(level).all():
-        msg = "Every scored person needs an answer."
-        raise ValueError(msg)
-    above = chance_above(terms, beta, cutoffs)
-    scores: Floats = ((above - (level[:, None] > np.arange(4))) ** 2).mean(
-        axis=1
-    )
-    return scores
-
-
-def survey_mean(
-    design: Design, values: Floats, include: NDArray[np.bool_] | None = None
-) -> tuple[Floats, Floats]:
-    """Return the survey means of some columns and their covariance."""
-    keep = np.ones(len(values), dtype=bool) if include is None else include
-    if not np.isfinite(values[keep]).all():
-        msg = "Every included person needs a value."
-        raise ValueError(msg)
-    weight = np.where(keep, design.weight, 0.0)
-    filled = np.where(keep[:, None], values, 0.0)
-    mean = weight @ filled / weight.sum()
-    strata = design.stratum_of_units()
-    totals = np.zeros((len(strata), values.shape[1]))
-    np.add.at(
-        totals, design.unit, weight[:, None] * (filled - mean) / weight.sum()
-    )
-    covariance = np.zeros((values.shape[1], values.shape[1]))
-    for stratum in np.unique(strata):
-        rows = totals[strata == stratum]
-        if len(rows) < 2:
-            msg = "A stratum has a single sampling unit."
-            raise ValueError(msg)
-        spread = rows - rows.mean(axis=0)
-        covariance += len(rows) / (len(rows) - 1) * spread.T @ spread
-    return mean, covariance
-
-
-def limit_of(design: Design) -> float:
-    """Return the one-sided 2.5% limit of t for a survey design."""
-    return float(stats.t.ppf(1 - ALPHA, design.degrees_of_freedom()))
-
-
-def share_kept(
-    mean: Floats, covariance: Floats, limit: float
-) -> tuple[float, float, float] | None:
-    """Return the share of the improvement that the score keeps.
-
-    The interval comes from Fieller's method.
-
-    The inputs describe the score's and the challenger's improvement
-    over sex and age. The share is missing unless the challenger's
-    improvement is above zero beyond the limit.
-    """
-    top, bottom = mean
-    a = bottom**2 - limit**2 * covariance[1, 1]
-    if bottom <= 0 or a <= 0:
-        return None
-    b = top * bottom - limit**2 * covariance[0, 1]
-    c = top**2 - limit**2 * covariance[0, 0]
-    half = (b**2 - a * c) ** 0.5
-    return float(top / bottom), float((b - half) / a), float((b + half) / a)
+BLOCK, FIRST_SEED, PILOT_BLOCK = 50, 80_000, 10
 
 
 @cache
@@ -306,7 +138,7 @@ def pilot_truth(name: str) -> Floats:
     return odds
 
 
-def trained(name: str, rng: np.random.Generator) -> dict[str, Fit]:
+def trained(name: str, rng: np.random.Generator) -> dict[str, Model]:
     """Invent a pilot from one setting and train every model on it.
 
     Only the people who answered in the real pilot get an answer. The
@@ -315,62 +147,18 @@ def trained(name: str, rng: np.random.Generator) -> dict[str, Fit]:
     pilot, _, known, _, _, columns = stored()
     units = pilot.design.unit.astype(float)
     answers = np.where(known, draw(pilot_truth(name), units, rng), np.nan)
-    return {
-        m: fit_ordinal(terms, answers, pilot.design, known)
-        for m, terms in columns.items()
-    }
-
-
-def recalibrated(
-    terms: Floats, fit: Fit, level: Floats, design: Design, fold: Floats
-) -> Floats:
-    """Return each person's error after refitting the cutoffs.
-
-    The cutoffs are refitted on the other folds of the same survey, so
-    nobody is scored by cutoffs fitted to their own answer.
-    """
-    link = terms @ fit.beta
-    found = np.empty(len(level))
-    for k in range(FOLDS):
-        train, held = fold != k, fold == k
-        cutoffs = refit_cutoffs(
-            link[train], level[train], design.weight[train], fit.thresholds
-        )
-        found[held] = losses(terms[held], fit.beta, cutoffs, level[held])
-    return found
-
-
-def gains_of(
-    loss: dict[str, Floats], zero: NDArray[np.bool_], design: Design
-) -> dict[str, Any]:
-    """Return each model's gain over the score, with its t and share."""
-    others = [m for m in loss if m != REFERENCE]
-    gains = [loss[REFERENCE] - loss[m] for m in others]
-    gains.append(np.where(zero, gains[others.index(CHALLENGER)], 0.0))
-    mean, covariance = survey_mean(design, np.column_stack(gains))
-    limit, error = limit_of(design), np.sqrt(np.diag(covariance))
-    turn = np.zeros((2, len(mean)))  # the two improvements over sex and age
-    turn[:, others.index(NO_HEARING)] = -1
-    turn[1, others.index(CHALLENGER)] = 1
-    return {
-        "gain": dict(zip([*others, "zero scores"], mean, strict=True)),
-        "t": dict(zip([*others, "zero scores"], mean / error, strict=True)),
-        "kept": share_kept(turn @ mean, turn @ covariance @ turn.T, limit),
-    }
+    return train(columns, answers, pilot.design, known)
 
 
 def score_once(
-    name: str, survey: int, fits: dict[str, Fit], rng: np.random.Generator
+    name: str, survey: int, fits: dict[str, Model], rng: np.random.Generator
 ) -> dict[str, Any]:
     """Invent one later survey and score the trained models on it."""
     _, _, _, groups, columns, _ = stored()
     group = groups[survey]
     level = draw(truth(name, survey), group.design.unit.astype(float), rng)
     fold = folds_of(group.design, rng)[group.design.unit]
-    raw = {
-        m: losses(columns[survey][m], f.beta, f.thresholds, level)
-        for m, f in fits.items()
-    }
+    raw = {m: losses(columns[survey][m], *f, level) for m, f in fits.items()}
     refitted = {
         m: recalibrated(columns[survey][m], f, level, group.design, fold)
         for m, f in fits.items()
@@ -478,53 +266,19 @@ def compatible(found: list[list[float]], real: Floats) -> dict[str, Any]:
 def cross_validated(
     level: Floats, folds: NDArray[np.int64], names: tuple[str, ...]
 ) -> dict[str, Floats]:
-    """Return each person's error from models that never saw them.
-
-    Training leaves out the whole fold that holds the person's sampling
-    unit.
-    """
-    pilot, _, known, *_ = stored()
-    fold = folds[pilot.design.unit]
-    columns = models(pilot.table)
-    result = {name: np.full(len(level), np.nan) for name in names}
-    for k in range(FOLDS):
-        train, held = known & (fold != k), known & (fold == k)
-        for name in names:
-            if name == NOTHING:
-                weight, answers = pilot.design.weight[train], level[train]
-                share = np.array(
-                    [
-                        np.average(answers > c, weights=weight)
-                        for c in range(4)
-                    ]
-                )
-                fitted = np.zeros(1), np.log((1 - share) / share)
-                terms = np.zeros((int(held.sum()), 1))
-            else:
-                fit = fit_ordinal(columns[name], level, pilot.design, train)
-                fitted, terms = (
-                    (fit.beta, fit.thresholds),
-                    columns[name][held],
-                )
-            result[name][held] = losses(terms, *fitted, level[held])
+    """Return each person's error under models that never saw them."""
+    pilot, _, known, _, _, columns = stored()
+    chances = held_out_chances(
+        {m: columns[m] for m in names if m != NOTHING},
+        level,
+        pilot.design,
+        known,
+        folds,
+    )
+    result = {m: np.full(len(level), np.nan) for m in names}
+    for m in names:
+        result[m][known] = error_of(chances[m][known], level[known])
     return result
-
-
-def folds_of(design: Design, rng: np.random.Generator) -> NDArray[np.int64]:
-    """Return a fold for every sampling unit.
-
-    The units are dealt out in turn, a stratum at a time and in random
-    order, so the units of a stratum go to different folds and the folds
-    hold about as many units each.
-    """
-    strata = design.stratum_of_units()
-    fold = np.empty(len(strata), dtype=np.int64)
-    turn = int(rng.integers(FOLDS))
-    for stratum in rng.permutation(np.unique(strata)):
-        units = rng.permutation(np.flatnonzero(strata == stratum))
-        fold[units] = (turn + np.arange(len(units))) % FOLDS
-        turn += len(units)
-    return fold
 
 
 def pilot_split(split: int) -> dict[str, Any]:
