@@ -1,13 +1,21 @@
 {
   "run": "starting_level",
   "trial": false,
-  "started": "2027-01-02T05:25:30+00:00",
-  "seconds": 144,
+  "started": "2027-01-02T11:42:11+00:00",
+  "seconds": 308,
   "code": {
-    "commit": "bc0641791ba7b8f038c937104154b9d00ef36384",
+    "commit": "3329720bcf014708f40facd05148993a187def27",
     "edited_after_commit": false
   },
   "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "folder": "C:\\Users\\ACER\\Desktop\\Projects\\hearing-loss-better-ear-rule-nhanes",
+  "workers": 4,
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
   "packages": {
     "duckdb": "2.0.1",
     "numpy": "2.6.0",
@@ -21,12 +29,12 @@
     "first_seed": 60000
   },
   "counts": {
-    "requested": 28000,
-    "finished": 28000,
+    "requested": 32000,
+    "finished": 32000,
     "failed": 0,
-    "adjusted_versions_that_failed_to_fit": 139
+    "adjusted_versions_that_failed_to_fit": 203
   },
   "files_sha256": {
-    "starting_level.json": "165f1d4bfe3dca76631d067c66f5dd634a8c35107d764bad8b9aa59cf9d8ecd9"
+    "starting_level.json": "b3c44d77126ebf020f528c27664e255d4c4a7ad318418a6304082d5f4a9f04b8"
   }
 }
