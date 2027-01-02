@@ -1,15 +1,15 @@
 {
   "run": "starting_level",
   "trial": false,
-  "started": "2027-01-02T11:42:11+00:00",
-  "seconds": 308,
+  "started": "2027-01-02T12:46:36+00:00",
+  "seconds": 381,
   "code": {
-    "commit": "3329720bcf014708f40facd05148993a187def27",
+    "commit": "b14800114377dd331274d7423b813ac044aa7a72",
     "edited_after_commit": false
   },
   "python": "3.12.10",
   "system": "Windows-11-10.0.26300-SP0",
-  "folder": "C:\\Users\\ACER\\Desktop\\Projects\\hearing-loss-better-ear-rule-nhanes",
+  "folder": "hearing-loss-better-ear-rule-nhanes",
   "workers": 4,
   "threads": {
     "OPENBLAS_NUM_THREADS": "1",
@@ -23,7 +23,7 @@
     "pyreadstat": "1.3.9",
     "scipy": "1.18.1"
   },
-  "data_files_sha256": "6f39032bae55524a4df9645eca430000e9def93cb95e2973afa4f188d9b21c1a",
+  "data_files_sha256": "def91efa1db52bc211eefc4bb1f414771593b55851860e552e1a01e7605cedae",
   "settings": {
     "runs": 1000,
     "first_seed": 60000
@@ -35,6 +35,6 @@
     "adjusted_versions_that_failed_to_fit": 203
   },
   "files_sha256": {
-    "starting_level.json": "b3c44d77126ebf020f528c27664e255d4c4a7ad318418a6304082d5f4a9f04b8"
+    "starting_level.json": "70c4ca78ed3965bb6e195582f9937f65097dec92b8bf1251029e286903539fd7"
   }
 }

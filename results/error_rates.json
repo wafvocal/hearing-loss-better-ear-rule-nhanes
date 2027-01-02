@@ -1,0 +1,50 @@
+{
+  "runs": 2000,
+  "first_seed": 70000,
+  "rates": {
+    "2015-16": {
+      "main": {
+        "above": 0.0305,
+        "below": 0.028,
+        "failed to fit": 0.0
+      },
+      "adjusted": {
+        "above": 0.0235,
+        "below": 0.0285,
+        "failed to fit": 0.0
+      },
+      "fully adjusted": {
+        "above": 0.0265,
+        "below": 0.028,
+        "failed to fit": 0.0
+      },
+      "fully adjusted, with depression": {
+        "above": 0.03,
+        "below": 0.028,
+        "failed to fit": 0.0
+      }
+    },
+    "2017-20": {
+      "main": {
+        "above": 0.0295,
+        "below": 0.0325,
+        "failed to fit": 0.0
+      },
+      "adjusted": {
+        "above": 0.0385,
+        "below": 0.0315,
+        "failed to fit": 0.008
+      },
+      "fully adjusted": {
+        "above": 0.033,
+        "below": 0.038,
+        "failed to fit": 0.01
+      },
+      "fully adjusted, with depression": {
+        "above": 0.034,
+        "below": 0.0405,
+        "failed to fit": 0.0155
+      }
+    }
+  }
+}

@@ -29,9 +29,17 @@
         "high": 1.612105245973046,
         "t": 1.6776781763001205,
         "t_needed": 2.1098155778333156
+      },
+      "fully adjusted, with depression": {
+        "odds_ratio": 1.2573093592840419,
+        "low": 0.9479278795590912,
+        "high": 1.667665714904953,
+        "t": 1.7103609538039568,
+        "t_needed": 2.1098155778333156
       }
     },
     "lost_to_the_fully_adjusted_version": 5,
+    "depression_score_unknown": 228,
     "share_scoring_zero": {
       "all adults": 0.8719739282577934,
       "ever frustrated": 0.745576725006396,
