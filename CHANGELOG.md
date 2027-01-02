@@ -45,6 +45,8 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Prediction module in the package, with the trained models in one file and a check of predicted against reported shares
 - Test that compares the plan's tables with the stored results, and one that checks every code name and file on the settings page
 - Simulation of the false alarms of every version of the main test
+- Code that scores a later survey for question 2 and returns the conclusion from its decision table
+- Korn-Graubard intervals for shares, with the NCHS reliability rules
 - Comparison of 30 scoring formulas on the pilot, with the best of them judged on people who had no part in picking it
 - Formula module in the package, with an interval for every simulated rate
 - Checks for leakage and imbalance, with weights for people left out and a log score
@@ -78,6 +80,7 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 ### Fixed
 
 - Statement that noise exposure was not measured
+- Grouping used to refit the cutoffs, which changed with the order of the rows in the file
 - SQL check, which read refused and unknown answers as no and could not tell a gap from a zero
 - Lock, which a copied file beside a lock with invented values could open
 - Check for careless reads, which missed whole-file reads through pyreadstat

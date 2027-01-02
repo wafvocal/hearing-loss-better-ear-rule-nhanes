@@ -262,6 +262,30 @@ def chance_rows() -> list[str]:
     return rows
 
 
+def calibration_rows() -> list[str]:
+    inside = [
+        g["low"] <= g["predicted"] <= g["high"]
+        for cutoffs in stored("pilot_calibration").values()
+        for groups in cutoffs
+        for g in groups
+    ]
+    return [f"In {sum(inside)} of these {len(inside)} groups"]
+
+
+def unequal_rows() -> list[str]:
+    formulas = stored("formula_grid")["AMA slope"]["formulas"]
+    found = {
+        f["start"]: f["ears_with_unequal_scores"] for f in formulas.values()
+    }
+    people = stored("sample_counts")["pilot_answers"]["answered"]
+    share = {start: percent(n / people) for start, n in found.items()}
+    return [
+        f"only {found[25]} of the {people:,} pilot adults ({share[25]},",
+        f"grows to {found[15]:,} ({share[15]})",
+        f"at 10 dB to {found[10]:,} ({share[10]})",
+    ]
+
+
 def grid_rows() -> list[str]:
     grid = stored("formula_grid")
     found = list(grid["AMA slope"]["formulas"].values())
@@ -313,7 +337,12 @@ def balance_rows() -> list[str]:
         e = found["groups"]["odds_ratios_corrected_for_people_left_out"][name]
         rows.append(f"{e['odds_ratio']:.2f} {ratio(e, 'low', 'high')}")
     gaps = found["groups"]["gap_from_the_pilot"]["2015-16"].values()
-    assert max(abs(g) for g in gaps) < 0.105
+    assert 0.10 < max(abs(g) for g in gaps) < 0.11
+    for name in ("main", "adjusted"):
+        e = found["groups"]["odds_ratios_corrected_with_depression_as_well"][
+            name
+        ]
+        rows.append(f"{e['odds_ratio']:.2f} {ratio(e, 'low', 'high')}")
     return rows
 
 
@@ -323,6 +352,8 @@ def balance_rows() -> list[str]:
         balance_rows,
         chance_rows,
         grid_rows,
+        calibration_rows,
+        unequal_rows,
         pilot_rows,
         sample_rows,
         main_test_rows,

@@ -37,6 +37,7 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Wrong tinnitus answers | 20%, chosen at random | Assumed | Checks the same for the tinnitus question | `run_starting_level.SETTINGS` |
 | Spread between sampling units | 0.2 log odds | Assumed | Used only for invented answers | `simulate.UNIT_SPREAD` |
 | Weights for people left out | A logistic model on background and the general hearing rating | Chosen | Several of these differ between adults with and without a complete test | `balance.completeness_weights` |
+| Grouping for the refitted cutoffs | One, with the seed 80000, over units sorted by stratum and number | Chosen | Named in advance, so no other can be picked after the result is seen | `question_two.FOLD_SEED` |
 | Groups in the calibration check | 5, of about equal survey weight | Convention | Fine enough to show a trend, with enough people in each | `prediction.GROUPS` |
 | First simulation seeds | 2027, 60000, 70000, 75000, 80000 and 90000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
 
