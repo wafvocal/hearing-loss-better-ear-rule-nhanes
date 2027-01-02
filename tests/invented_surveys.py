@@ -35,12 +35,13 @@ class Layout:
     strata: int
     youngest_tested: int
     oldest_tested: int
+    children_tested: bool = False
 
 
 LAYOUTS = {
     surveys.PILOT: Layout(62161, 90, 14, 20, 69),
     surveys.YOUNGER: Layout(83732, 119, 15, 20, 69),
-    surveys.OLDER: Layout(109263, 149, 24, 70, 80),
+    surveys.OLDER: Layout(109263, 149, 24, 70, 80, children_tested=True),
 }
 
 
@@ -111,6 +112,9 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     blank = rng.random(PEOPLE) < 0.1
     first[blank] = again[blank] = np.nan
     due = examined & (age >= low) & (age <= high)
+    # The 2017-20 hearing file also lists ages 6 to 19.
+    child = (age >= 6) & (age <= 19) & layout.children_tested
+    listed = due | (examined & child)
     tested = due & ~np.isnan(first).all(axis=(1, 2))
 
     final = np.where(np.isnan(again), first, again)
@@ -133,6 +137,7 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         pd.DataFrame(
             {
                 "SEQN": person,
+                "RIDSTATR": 1.0 + examined,
                 survey.weight: weight,
                 "SDMVSTRA": layout.first_stratum
                 + np.arange(PEOPLE) % layout.strata,
@@ -164,7 +169,7 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         for j, side in enumerate("RL")
     }
     _write(
-        pd.DataFrame({"SEQN": person, **readings})[due],
+        pd.DataFrame({"SEQN": person, **readings})[listed],
         folder / f"{survey.hearing_tests}.xpt",
     )
     return Truth(
