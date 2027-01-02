@@ -15,7 +15,10 @@ from ear_rule.ordinal import Design
 
 
 def test_error_measure_matches_worked_examples() -> None:
-    """Sure and right scores 0, sure and opposite 1, even odds 0.25."""
+    """Sure and right scores 0, and sure and opposite 1.
+
+    A 50% chance at every cutoff scores 0.25.
+    """
     terms, beta = np.zeros((2, 1)), np.zeros(1)
     answers = np.array([0.0, 4.0])
     sure_of_never = np.full(4, 50.0)

@@ -57,7 +57,7 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Conclusion for a link found before adjustment only, which said that the formula misses frustration and now says that frustration rises below 25 dB before adjustment
 - Pilot shares in the plan now all use survey weights and carry intervals; the 30% and 22% quoted for a 15 dB start were unweighted, and are 36% and 23% with weights
 - Build plan now gives the lock its own tested stage and reruns the simulations with package code before the tag
-- Code lines now stay under 79 characters, and comments and docstrings under 73, as PEP 8 recommends
+- Code lines now stay within 78 characters, and comments and docstrings within 72, inside the limits of PEP 8
 - Ear weight is now reported as a range of allowed weights, and its test and decision table are gone
 - Prediction simulations now score the models trained on the real pilot, where they used to train on invented answers
 - Decision tables now refer to the whole interval, and each says which survey and version it means

@@ -1,6 +1,5 @@
 """Both second versions must agree with the package."""
 
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -9,14 +8,12 @@ import pytest
 from error_measure import ranked_probability_score
 from join_check import join_people
 
+from check_prediction_design import losses
 from ear_rule import checks, hearing, surveys
 from ear_rule.data_access import read_columns
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA, DOCS = ROOT / "data" / "nhanes", ROOT / "docs"
-sys.path.insert(0, str(ROOT / "scripts"))
-
-from check_prediction_design import losses  # noqa: E402
 
 
 def test_both_error_measures_give_the_same_scores() -> None:

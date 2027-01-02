@@ -166,7 +166,7 @@ The limit of 1.25 is a judgment made for this project, with no published standar
 
 Simulations with invented answers show how often each conclusion is reached. They use the real hearing levels and survey design, with 1,000 runs per row. All columns but the last describe the 2015-16 survey, and a few runs that end with a falling link are left out of the table.
 
-| What raises frustration | Typical adjusted odds ratio | Rises below 25 dB, and remains after adjustment | Before adjustment only | Small or absent | Inconclusive | Ages 70 and over: remains after adjustment |
+| What raises frustration | Adjusted odds ratio, geometric mean over runs | Rises below 25 dB, and remains after adjustment | Before adjustment only | Small or absent | Inconclusive | Ages 70 and over: remains after adjustment |
 |---|---|---|---|---|---|---|
 | Nothing related to hearing or tinnitus | 0.99 | 2% | 1% | 52% | 42% | 2% |
 | Tinnitus only, with hearing loss counting from 25 dB | 1.00 | 3% | 6% | 25% | 65% | 2% |
@@ -226,7 +226,7 @@ The first row that applies gives the conclusion.
 
 Question 1 can pass beside an inconclusive or negative gain without contradiction, because the score can miss a link that is too weak to improve prediction. A claimed gain would leave its cause open, since the challenger differs from the score in its starting level, ear weight and shape together.
 
-Each gain is also split into the part from people with a score of zero and the part from everyone else. The two parts add up to the total exactly. Each part is shown with its interval and without a conclusion.
+Each gain is also split into the part from people with a score of zero and the part from everyone else. The two parts add up to the total before rounding. Each part is shown with its interval and without a conclusion.
 
 The size of a gain is reported as the share of the challenger's improvement that the score keeps. This divides the score's improvement over sex and age alone by the challenger's. Its interval comes from Fieller's method, and it is shown only when the challenger's improvement has an interval above zero.
 

@@ -8,6 +8,7 @@ import numpy as np
 import pyreadstat
 import pytest
 
+import reproduce_pilot
 from conftest import Project
 from ear_rule import runs, starting_level, surveys
 from ear_rule.checks import DataCheckError
@@ -21,6 +22,7 @@ from ear_rule.data_files import file_digest
 from ear_rule.ear_weight import Group
 
 ALL = (surveys.PILOT, *surveys.CONFIRMATION)
+ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.mark.parametrize("survey", ALL, ids=lambda s: s.name)
@@ -120,3 +122,17 @@ def load_in_a_run(root: Path) -> None:
             surveys.YOUNGER, root / "data" / "nhanes", root / "docs"
         )
         run.save("demo.json", {"people": len(table)})
+
+
+@pytest.mark.skipif(
+    not (ROOT / "data" / "nhanes").exists(),
+    reason="the NHANES files are kept locally",
+)
+def test_the_stored_pilot_figures_are_reproduced() -> None:
+    stored = json.loads((ROOT / "results" / "pilot.json").read_text())
+    again = json.loads(json.dumps(reproduce_pilot.main()))
+    assert again.keys() == stored.keys()
+    for key in stored:
+        assert json.dumps(again[key], sort_keys=True) == json.dumps(
+            stored[key], sort_keys=True
+        ), key
