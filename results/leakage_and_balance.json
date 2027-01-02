@@ -179,7 +179,14 @@
       "college_graduate": -0.10209392859786535,
       "spanish_interview": 0.3396179219705832
     },
-    "smallest_chance_of_a_complete_test": 0.6087680510897866,
+    "depression_score_unknown": {
+      "complete test": 0.06645817044566067,
+      "no complete test": 0.5037707390648567
+    },
+    "largest_weight_factor": {
+      "without depression": 1.6426617628994313,
+      "with depression": 5.078868274397822
+    },
     "odds_ratios_corrected_for_people_left_out": {
       "main": {
         "odds_ratio": 1.6084993604537585,
@@ -190,6 +197,18 @@
         "odds_ratio": 1.2561800934883243,
         "low": 0.9848571128168985,
         "high": 1.602251135459596
+      }
+    },
+    "odds_ratios_corrected_with_depression_as_well": {
+      "main": {
+        "odds_ratio": 1.531230071303706,
+        "low": 1.258584043785921,
+        "high": 1.8629391837924556
+      },
+      "adjusted": {
+        "odds_ratio": 1.1829682455221764,
+        "low": 0.9290032141782554,
+        "high": 1.5063606331563233
       }
     }
   }

@@ -17,6 +17,7 @@
         },
         "moved_by_5_points_or_more": 0.2466956326608285,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 3.9120074449869984
       },
       "10 dB, share 0.17": {
@@ -34,6 +35,7 @@
         },
         "moved_by_5_points_or_more": 0.25989525766331456,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 4.202448876450886
       },
       "10 dB, share 0.20": {
@@ -51,6 +53,7 @@
         },
         "moved_by_5_points_or_more": 0.2657808195099762,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 4.34766959218283
       },
       "10 dB, share 0.25": {
@@ -68,6 +71,7 @@
         },
         "moved_by_5_points_or_more": 0.2789604907223635,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 4.565500665780745
       },
       "10 dB, share 0.35": {
@@ -85,6 +89,7 @@
         },
         "moved_by_5_points_or_more": 0.3012607995978162,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 5.0011628129765775
       },
       "10 dB, share 0.50": {
@@ -102,6 +107,7 @@
         },
         "moved_by_5_points_or_more": 0.31850479283295663,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1872,
         "average_change_in_points": 5.654656033770324
       },
       "15 dB, share 0.10": {
@@ -119,6 +125,7 @@
         },
         "moved_by_5_points_or_more": 0.13641097215381517,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 1.793229718669292
       },
       "15 dB, share 0.17": {
@@ -136,6 +143,7 @@
         },
         "moved_by_5_points_or_more": 0.14555695112814998,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.0080378318775502
       },
       "15 dB, share 0.20": {
@@ -153,6 +161,7 @@
         },
         "moved_by_5_points_or_more": 0.15185687822768634,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.11544188848168
       },
       "15 dB, share 0.25": {
@@ -170,6 +179,7 @@
         },
         "moved_by_5_points_or_more": 0.16308535254652587,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.2765479733878733
       },
       "15 dB, share 0.35": {
@@ -187,6 +197,7 @@
         },
         "moved_by_5_points_or_more": 0.1783465187150425,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.598760143200261
       },
       "15 dB, share 0.50": {
@@ -204,6 +215,7 @@
         },
         "moved_by_5_points_or_more": 0.19297287616133968,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 3.0820783979188424
       },
       "20 dB, share 0.10": {
@@ -221,6 +233,7 @@
         },
         "moved_by_5_points_or_more": 0.0762580962903539,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.6012818371840958
       },
       "20 dB, share 0.17": {
@@ -238,6 +251,7 @@
         },
         "moved_by_5_points_or_more": 0.08216611801047789,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.7616553603320247
       },
       "20 dB, share 0.20": {
@@ -255,6 +269,7 @@
         },
         "moved_by_5_points_or_more": 0.08412155571232297,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.8418421219059893
       },
       "20 dB, share 0.25": {
@@ -272,6 +287,7 @@
         },
         "moved_by_5_points_or_more": 0.09635044236372166,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.9621222642669358
       },
       "20 dB, share 0.35": {
@@ -289,6 +305,7 @@
         },
         "moved_by_5_points_or_more": 0.11412411497426164,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 1.2026825489888295
       },
       "20 dB, share 0.50": {
@@ -306,6 +323,7 @@
         },
         "moved_by_5_points_or_more": 0.12531504249181843,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 1.5635229760716696
       },
       "25 dB, share 0.10": {
@@ -323,6 +341,7 @@
         },
         "moved_by_5_points_or_more": 0.0048820156369938994,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": -0.12400750250665338
       },
       "25 dB, share 0.17": {
@@ -340,6 +359,7 @@
         },
         "moved_by_5_points_or_more": 0.0,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.0
       },
       "25 dB, share 0.20": {
@@ -357,6 +377,7 @@
         },
         "moved_by_5_points_or_more": 0.0,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.06200375125332669
       },
       "25 dB, share 0.25": {
@@ -374,6 +395,7 @@
         },
         "moved_by_5_points_or_more": 0.0069429166990479995,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.15500937813331672
       },
       "25 dB, share 0.35": {
@@ -391,6 +413,7 @@
         },
         "moved_by_5_points_or_more": 0.020289802453096296,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.3410206318932968
       },
       "25 dB, share 0.50": {
@@ -408,6 +431,7 @@
         },
         "moved_by_5_points_or_more": 0.037961343552235655,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.6200375125332669
       },
       "30 dB, share 0.10": {
@@ -425,6 +449,7 @@
         },
         "moved_by_5_points_or_more": 0.057220465916396804,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": -0.5664504549867586
       },
       "30 dB, share 0.17": {
@@ -442,6 +467,7 @@
         },
         "moved_by_5_points_or_more": 0.05083365891466169,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": -0.4700982857124827
       },
       "30 dB, share 0.20": {
@@ -459,6 +485,7 @@
         },
         "moved_by_5_points_or_more": 0.04906213145814633,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": -0.4219222010753446
       },
       "30 dB, share 0.25": {
@@ -476,6 +503,7 @@
         },
         "moved_by_5_points_or_more": 0.04936534919888903,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": -0.3496580741196375
       },
       "30 dB, share 0.35": {
@@ -493,6 +521,7 @@
         },
         "moved_by_5_points_or_more": 0.044188652810063546,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": -0.20512982020822346
       },
       "30 dB, share 0.50": {
@@ -510,6 +539,7 @@
         },
         "moved_by_5_points_or_more": 0.04857741601523123,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 302,
         "average_change_in_points": 0.011662560658897697
       }
     },
@@ -548,6 +578,7 @@
         },
         "moved_by_5_points_or_more": 0.22212893941580783,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 2.981086661687679
       },
       "10 dB, share 0.17": {
@@ -565,6 +596,7 @@
         },
         "moved_by_5_points_or_more": 0.23516089125311368,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 3.222308556723202
       },
       "10 dB, share 0.20": {
@@ -582,6 +614,7 @@
         },
         "moved_by_5_points_or_more": 0.23899348687964767,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 3.3429195042409634
       },
       "10 dB, share 0.25": {
@@ -599,6 +632,7 @@
         },
         "moved_by_5_points_or_more": 0.24949374990821716,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 3.5238359255176057
       },
       "10 dB, share 0.35": {
@@ -616,6 +650,7 @@
         },
         "moved_by_5_points_or_more": 0.2694436894711871,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 3.885668768070889
       },
       "10 dB, share 0.50": {
@@ -633,6 +668,7 @@
         },
         "moved_by_5_points_or_more": 0.29045163156347864,
         "score_zero": 0.49212582938574606,
+        "ears_with_unequal_scores": 1873,
         "average_change_in_points": 4.428418031900816
       },
       "15 dB, share 0.10": {
@@ -650,6 +686,7 @@
         },
         "moved_by_5_points_or_more": 0.13186148410069412,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 1.4071324272886383
       },
       "15 dB, share 0.17": {
@@ -667,6 +704,7 @@
         },
         "moved_by_5_points_or_more": 0.13554345901525175,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 1.595978248457851
       },
       "15 dB, share 0.20": {
@@ -684,6 +722,7 @@
         },
         "moved_by_5_points_or_more": 0.1409129030484312,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 1.6904011590424577
       },
       "15 dB, share 0.25": {
@@ -701,6 +740,7 @@
         },
         "moved_by_5_points_or_more": 0.15082546207938682,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 1.832035524919367
       },
       "15 dB, share 0.35": {
@@ -718,6 +758,7 @@
         },
         "moved_by_5_points_or_more": 0.16623774160052796,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.1153042566731863
       },
       "15 dB, share 0.50": {
@@ -735,6 +776,7 @@
         },
         "moved_by_5_points_or_more": 0.178301485295953,
         "score_zero": 0.6892056030873088,
+        "ears_with_unequal_scores": 1200,
         "average_change_in_points": 2.5402073543039148
       },
       "20 dB, share 0.10": {
@@ -752,6 +794,7 @@
         },
         "moved_by_5_points_or_more": 0.058575235725860264,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.477474717737043
       },
       "20 dB, share 0.17": {
@@ -769,6 +812,7 @@
         },
         "moved_by_5_points_or_more": 0.0707278894686685,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.627459783536144
       },
       "20 dB, share 0.20": {
@@ -786,6 +830,7 @@
         },
         "moved_by_5_points_or_more": 0.07621530618490605,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.7024523164356945
       },
       "20 dB, share 0.25": {
@@ -803,6 +848,7 @@
         },
         "moved_by_5_points_or_more": 0.08648531918923805,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 0.81494111578502
       },
       "20 dB, share 0.35": {
@@ -820,6 +866,7 @@
         },
         "moved_by_5_points_or_more": 0.10398018955562033,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 1.0399187144836715
       },
       "20 dB, share 0.50": {
@@ -837,6 +884,7 @@
         },
         "moved_by_5_points_or_more": 0.11960435588663199,
         "score_zero": 0.8062980138261733,
+        "ears_with_unequal_scores": 732,
         "average_change_in_points": 1.3773851125316485
       },
       "25 dB, share 0.10": {
@@ -854,6 +902,7 @@
         },
         "moved_by_5_points_or_more": 0.0048820156369938994,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": -0.12400750250665338
       },
       "25 dB, share 0.17": {
@@ -871,6 +920,7 @@
         },
         "moved_by_5_points_or_more": 0.0,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.0
       },
       "25 dB, share 0.20": {
@@ -888,6 +938,7 @@
         },
         "moved_by_5_points_or_more": 0.0,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.06200375125332669
       },
       "25 dB, share 0.25": {
@@ -905,6 +956,7 @@
         },
         "moved_by_5_points_or_more": 0.0069429166990479995,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.15500937813331672
       },
       "25 dB, share 0.35": {
@@ -922,6 +974,7 @@
         },
         "moved_by_5_points_or_more": 0.020289802453096296,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.3410206318932968
       },
       "25 dB, share 0.50": {
@@ -939,6 +992,7 @@
         },
         "moved_by_5_points_or_more": 0.037961343552235655,
         "score_zero": 0.8719739282577933,
+        "ears_with_unequal_scores": 473,
         "average_change_in_points": 0.6200375125332669
       },
       "30 dB, share 0.10": {
@@ -956,6 +1010,7 @@
         },
         "moved_by_5_points_or_more": 0.05482335805516587,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": -0.5159672252809334
       },
       "30 dB, share 0.17": {
@@ -973,6 +1028,7 @@
         },
         "moved_by_5_points_or_more": 0.04599399411451011,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": -0.41215335404241954
       },
       "30 dB, share 0.20": {
@@ -990,6 +1046,7 @@
         },
         "moved_by_5_points_or_more": 0.04081287227434259,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": -0.3602464184231624
       },
       "30 dB, share 0.25": {
@@ -1007,6 +1064,7 @@
         },
         "moved_by_5_points_or_more": 0.04074247225790796,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": -0.2823860149942769
       },
       "30 dB, share 0.35": {
@@ -1024,6 +1082,7 @@
         },
         "moved_by_5_points_or_more": 0.039076535840548314,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": -0.12666520813650586
       },
       "30 dB, share 0.50": {
@@ -1041,6 +1100,7 @@
         },
         "moved_by_5_points_or_more": 0.04344102068977454,
         "score_zero": 0.9159856189697642,
+        "ears_with_unequal_scores": 301,
         "average_change_in_points": 0.10691600215015076
       }
     },

@@ -1,10 +1,10 @@
 {
   "run": "models",
   "trial": false,
-  "started": "2027-01-02T12:46:00+00:00",
-  "seconds": 2,
+  "started": "2027-01-02T13:57:18+00:00",
+  "seconds": 3,
   "code": {
-    "commit": "b14800114377dd331274d7423b813ac044aa7a72",
+    "commit": "3ec12f8d3fc3c41b16a6891842dd467bb5d11c81",
     "edited_after_commit": false
   },
   "python": "3.12.10",
@@ -32,10 +32,13 @@
   },
   "counts": {
     "people": 3830,
-    "models": 9
+    "models": 9,
+    "models_with_hearing_alone": 8
   },
   "files_sha256": {
+    "models_hearing_alone.json": "962b88f5941c84580ba20610bbb171b1dafef47ad629a4cca420a439f17384d6",
+    "refit_folds.json": "60bbdc7286b1cb2000e6db6e1d3cac268b83bad2c24562a9b9cc22186b1fa49f",
     "models.json": "294ddd2c74379237d632294dbd86b22a2f56f965c2612d70518a4ed33c02ffd9",
-    "pilot_calibration.json": "0eb609036d6277532c88b4fe2b4d378ff0e24384d800152790aaee52e0012c53"
+    "pilot_calibration.json": "15fc8fa7c2986dd2ecd67eccc09386d13b423499adb3c4c34c1f25ab53b70e11"
   }
 }

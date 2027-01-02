@@ -1,0 +1,401 @@
+{
+  "2015-16": [
+    {
+      "stratum": 119,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 119,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 120,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 120,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 121,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 121,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 122,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 122,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 123,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 123,
+      "unit": 2,
+      "fold": 0
+    },
+    {
+      "stratum": 124,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 124,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 125,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 125,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 126,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 126,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 127,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 127,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 128,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 128,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 129,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 129,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 130,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 130,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 131,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 131,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 132,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 132,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 133,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 133,
+      "unit": 2,
+      "fold": 1
+    }
+  ],
+  "2017-20": [
+    {
+      "stratum": 149,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 149,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 150,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 150,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 151,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 151,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 152,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 152,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 153,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 153,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 154,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 154,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 155,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 155,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 156,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 156,
+      "unit": 2,
+      "fold": 0
+    },
+    {
+      "stratum": 156,
+      "unit": 3,
+      "fold": 1
+    },
+    {
+      "stratum": 157,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 157,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 158,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 158,
+      "unit": 2,
+      "fold": 0
+    },
+    {
+      "stratum": 159,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 159,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 160,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 160,
+      "unit": 2,
+      "fold": 0
+    },
+    {
+      "stratum": 161,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 161,
+      "unit": 2,
+      "fold": 0
+    },
+    {
+      "stratum": 162,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 162,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 163,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 163,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 164,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 164,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 165,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 165,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 166,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 166,
+      "unit": 2,
+      "fold": 4
+    },
+    {
+      "stratum": 167,
+      "unit": 1,
+      "fold": 1
+    },
+    {
+      "stratum": 167,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 168,
+      "unit": 1,
+      "fold": 3
+    },
+    {
+      "stratum": 168,
+      "unit": 2,
+      "fold": 2
+    },
+    {
+      "stratum": 169,
+      "unit": 1,
+      "fold": 2
+    },
+    {
+      "stratum": 169,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 170,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 170,
+      "unit": 2,
+      "fold": 1
+    },
+    {
+      "stratum": 171,
+      "unit": 1,
+      "fold": 4
+    },
+    {
+      "stratum": 171,
+      "unit": 2,
+      "fold": 3
+    },
+    {
+      "stratum": 172,
+      "unit": 1,
+      "fold": 0
+    },
+    {
+      "stratum": 172,
+      "unit": 2,
+      "fold": 1
+    }
+  ]
+}

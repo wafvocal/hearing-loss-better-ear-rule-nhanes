@@ -51,14 +51,18 @@
         "ever": 0.21614429070615612,
         "half the time or more": 0.05885973917754893,
         "ever, with interval": {
+          "people": 1806,
           "share": 0.21614429070615604,
-          "low": 0.18627143714630226,
-          "high": 0.24601714426600982
+          "low": 0.18680283123467736,
+          "high": 0.2477986433313064,
+          "reliable": true
         },
         "half the time or more, with interval": {
+          "people": 1806,
           "share": 0.05885973917754892,
-          "low": 0.042631136619948114,
-          "high": 0.07508834173514972
+          "low": 0.0436580038713332,
+          "high": 0.07736747401631693,
+          "reliable": true
         }
       },
       "10 to 15 dB": {
@@ -66,14 +70,18 @@
         "ever": 0.2475937914898389,
         "half the time or more": 0.07649403113266282,
         "ever, with interval": {
+          "people": 744,
           "share": 0.24759379148983887,
-          "low": 0.21098220583384045,
-          "high": 0.2842053771458373
+          "low": 0.21158640950545068,
+          "high": 0.28641238789762025,
+          "reliable": true
         },
         "half the time or more, with interval": {
+          "people": 744,
           "share": 0.07649403113266283,
-          "low": 0.05468586122325769,
-          "high": 0.09830220104206797
+          "low": 0.056082651137828475,
+          "high": 0.10139860549841277,
+          "reliable": true
         }
       },
       "15 to 20 dB": {
@@ -81,14 +89,18 @@
         "ever": 0.34708619293997145,
         "half the time or more": 0.14219328484841978,
         "ever, with interval": {
+          "people": 507,
           "share": 0.34708619293997145,
-          "low": 0.272318150054761,
-          "high": 0.4218542358251819
+          "low": 0.27286002962211875,
+          "high": 0.42722698497290035,
+          "reliable": true
         },
         "half the time or more, with interval": {
+          "people": 507,
           "share": 0.1421932848484198,
-          "low": 0.10466489749507467,
-          "high": 0.17972167220176494
+          "low": 0.10657531235702508,
+          "high": 0.18429897250693275,
+          "reliable": true
         }
       },
       "20 to 25 dB": {
@@ -96,14 +108,18 @@
         "ever": 0.3801661870274209,
         "half the time or more": 0.13300534135513534,
         "ever, with interval": {
+          "people": 277,
           "share": 0.3801661870274209,
-          "low": 0.3030034896668771,
-          "high": 0.45732888438796465
+          "low": 0.30308921377304493,
+          "high": 0.46196880819924363,
+          "reliable": true
         },
         "half the time or more, with interval": {
+          "people": 277,
           "share": 0.13300534135513536,
-          "low": 0.05954765463926297,
-          "high": 0.20646302807100775
+          "low": 0.0683464442588602,
+          "high": 0.22545609863572916,
+          "reliable": true
         }
       }
     },
@@ -116,29 +132,39 @@
           "unflagged, never that frustrated": 2544
         },
         "flagged": {
+          "people": 3830,
           "share": 0.12802607174220676,
-          "low": 0.10702288896616885,
-          "high": 0.14902925451824467
+          "low": 0.10766634463457582,
+          "high": 0.15066679711568096,
+          "reliable": true
         },
         "sensitivity": {
+          "people": 1024,
           "share": 0.25442327499360395,
-          "low": 0.20791021167682,
-          "high": 0.3009363383103879
+          "low": 0.2088181114672905,
+          "high": 0.3043948614262061,
+          "reliable": true
         },
         "specificity": {
+          "people": 2806,
           "share": 0.9251469878821101,
-          "low": 0.9072178748288667,
-          "high": 0.9430761009353535
+          "low": 0.9050657885371384,
+          "high": 0.9421323139151601,
+          "reliable": true
         },
         "positive predictive value": {
+          "people": 496,
           "share": 0.5884582431270312,
-          "low": 0.4976891980879711,
-          "high": 0.6792272881660913
+          "low": 0.4921914111004876,
+          "high": 0.6799912644989369,
+          "reliable": true
         },
         "negative predictive value": {
+          "people": 3334,
           "share": 0.7468102765375989,
-          "low": 0.7178493142820872,
-          "high": 0.7757712387931106
+          "low": 0.7164738471453684,
+          "high": 0.7754578993614709,
+          "reliable": true
         }
       },
       "start at 25 dB, half the time or more": {
@@ -149,29 +175,39 @@
           "unflagged, never that frustrated": 3065
         },
         "flagged": {
+          "people": 3830,
           "share": 0.12802607174220676,
-          "low": 0.10702288896616885,
-          "high": 0.14902925451824467
+          "low": 0.10766634463457582,
+          "high": 0.15066679711568096,
+          "reliable": true
         },
         "sensitivity": {
+          "people": 397,
           "share": 0.3469633440854579,
-          "low": 0.26616251778032385,
-          "high": 0.427764170390592
+          "low": 0.26690560359598114,
+          "high": 0.43394334956757336,
+          "reliable": true
         },
         "specificity": {
+          "people": 3433,
           "share": 0.8980189315987239,
-          "low": 0.8798383308154203,
-          "high": 0.9161995323820276
+          "low": 0.8782615579914915,
+          "high": 0.9155431857862235,
+          "reliable": true
         },
         "positive predictive value": {
+          "people": 496,
           "share": 0.2881210094915347,
-          "low": 0.2203216572038511,
-          "high": 0.35592036177921826
+          "low": 0.22177698978756832,
+          "high": 0.3619168383250374,
+          "reliable": true
         },
         "negative predictive value": {
+          "people": 3334,
           "share": 0.9203796994531613,
-          "low": 0.907561490619046,
-          "high": 0.9331979082872767
+          "low": 0.9065422139685924,
+          "high": 0.9327568460640376,
+          "reliable": true
         }
       },
       "start at 15 dB, ever": {
@@ -182,29 +218,39 @@
           "unflagged, never that frustrated": 1998
         },
         "flagged": {
+          "people": 3830,
           "share": 0.3107943969126912,
-          "low": 0.2776831030859277,
-          "high": 0.34390569073945465
+          "low": 0.2778258657624926,
+          "high": 0.3452569007728692,
+          "reliable": true
         },
         "sensitivity": {
+          "people": 1024,
           "share": 0.4759905739303312,
-          "low": 0.4299681223523578,
-          "high": 0.5220130255083045
+          "low": 0.4292068092128347,
+          "high": 0.5230894552863987,
+          "reliable": true
         },
         "specificity": {
+          "people": 2806,
           "share": 0.7587007022217203,
-          "low": 0.7227030255852727,
-          "high": 0.7946983788581679
+          "low": 0.7204466180973184,
+          "high": 0.7941132712396748,
+          "reliable": true
         },
         "positive predictive value": {
+          "people": 1280,
           "share": 0.45350533885587796,
-          "low": 0.38629561593340667,
-          "high": 0.5207150617783493
+          "low": 0.38506717454183875,
+          "high": 0.5232672770662691,
+          "reliable": true
         },
         "negative predictive value": {
+          "people": 2550,
           "share": 0.7748626592232832,
-          "low": 0.75102864770948,
-          "high": 0.7986966707370865
+          "low": 0.7499477154226553,
+          "high": 0.798400405014238,
+          "reliable": true
         }
       },
       "start at 15 dB, half the time or more": {
@@ -215,29 +261,39 @@
           "unflagged, never that frustrated": 2384
         },
         "flagged": {
+          "people": 3830,
           "share": 0.3107943969126912,
-          "low": 0.2776831030859277,
-          "high": 0.34390569073945465
+          "low": 0.2778258657624926,
+          "high": 0.3452569007728692,
+          "reliable": true
         },
         "sensitivity": {
+          "people": 397,
           "share": 0.5857375711430396,
-          "low": 0.4874259023110308,
-          "high": 0.6840492399750484
+          "low": 0.48122916918197345,
+          "high": 0.6848681253399289,
+          "reliable": true
         },
         "specificity": {
+          "people": 3433,
           "share": 0.7219131261817255,
-          "low": 0.6902643271512878,
-          "high": 0.7535619252121633
+          "low": 0.6888176468732288,
+          "high": 0.7532997015928199,
+          "reliable": true
         },
         "positive predictive value": {
+          "people": 1280,
           "share": 0.2003639820465025,
-          "low": 0.15796132595398707,
-          "high": 0.24276663813901792
+          "low": 0.1592909637197256,
+          "high": 0.24669813164287221,
+          "reliable": true
         },
         "negative predictive value": {
+          "people": 2550,
           "share": 0.9360976984109833,
-          "low": 0.9211492520850847,
-          "high": 0.951046144736882
+          "low": 0.9193834019499446,
+          "high": 0.9502594373419297,
+          "reliable": true
         }
       }
     },
@@ -245,14 +301,18 @@
       "people": 784,
       "never frustrated": 546,
       "ever": {
+        "people": 784,
         "share": 0.3589731479638208,
-        "low": 0.3018419926013704,
-        "high": 0.4161043033262712
+        "low": 0.301908278928219,
+        "high": 0.4191525041503376,
+        "reliable": true
       },
       "ever, among those still at zero": {
+        "people": 2550,
         "share": 0.22513734077671707,
-        "low": 0.20130332926291386,
-        "high": 0.24897135229052028
+        "low": 0.20159959498576221,
+        "high": 0.2500522845773451,
+        "reliable": true
       }
     },
     "odds_ratio_by_cutoff": [
