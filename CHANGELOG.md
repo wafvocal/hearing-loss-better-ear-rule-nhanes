@@ -14,7 +14,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Check of the survey model against the R `survey` package on every push
 - Record of every setting and figure with its source
 - Second review, which rechecks the first and adds new findings
-- Test of whether frustration begins below 25 dB, with its own decision table and simulations
+- Test of whether frustration rises below 25 dB, with its own decision table and simulations
 - Hearing at 4 to 8 kHz for each ear
 - Question on how well the score predicts frustration, with a pilot trial and simulations
 - Question on when surveys can tell one scoring formula from another
@@ -28,7 +28,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Counts of people at each step in all three surveys, in one results file
 - Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
 - Instructions, starter files and tests for two functions that the author writes alone
-- Second count of the sample in SQL, which agrees with the package on 80 counts and shares
+- Second count of the sample and of every model value in SQL, which agrees with the package on 224 figures
+- Table of how well a score above zero marks frustrated adults in the pilot, with hit and miss rates and intervals
+- Simulated settings with no link at all, larger recording errors, effects that differ by cutoff, and more frustration in the later survey
+- Cost of a wrong formula pick, and the chance that a pick is right
+- Audit of the second day, covering data, statistics, writing and code
 - Checks that stop a run on repeated people, unknown people or unexpected values
 - Record of each run, with its code version, settings, counts and checksums
 - Invented version of the three surveys, used to test the path from file to conclusion
@@ -36,6 +40,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Conclusion for a link found before adjustment only, which said that the formula misses frustration and now says that frustration rises below 25 dB before adjustment
+- Pilot shares in the plan now all use survey weights and carry intervals; the 30% and 22% quoted for a 15 dB start were unweighted, and are 36% and 23% with weights
+- Build plan now gives the lock its own tested stage and reruns the simulations with package code before the tag
 - Code lines now stay under 79 characters, and comments and docstrings under 73, as PEP 8 recommends
 - Ear weight is now reported as a range of allowed weights, and its test and decision table are gone
 - Prediction simulations now score the models trained on the real pilot, where they used to train on invented answers
@@ -51,6 +58,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Second count, which compared group sizes and missed errors in the values the models use
+- Three pilot scripts that loaded whole questionnaires, closed answers included
+- Lock on the confirmation answers, which a file holding the plan alone, or a lock from another folder, could have opened
+- Run records, which lost a finished run when a package was absent and missed edits made during a run
+- Failed fits of the adjusted version, which were left out of the stored simulation results
+- Statement that most runs with no effect end as inconclusive, which described tinnitus-only settings
 - Table of survey sizes in the plan, which counted everyone due a hearing test as tested; 629 of the 4,500 people in the pilot have a blank hearing record
 - Claim that prediction favors equal ears under a true 5:1 rule, which came from high-tone hearing in the simulated setting
 - Chance of a prediction claim, given as 43% and now 29%

@@ -20,7 +20,7 @@ Stages 1 to 7 use the pilot and invented answers only. The plan is approved for 
 
 ## What the lock covers
 
-The lock file is written once, on the day the plan is tagged, and every later run compares itself with it. It records the SHA-256 of the plan, the trained models, the analysis code, the package versions and the survey files.
+The lock file is written once, on the day the plan is tagged, and every later run compares itself with it. It records the SHA-256 of the plan, the trained models and the survey files, the commit of the code, and the package versions. The data loader compares only the plan so far. It refuses a lock file that leaves out any of the other parts, and stage 5 adds their comparison.
 
 | Event | What happens |
 |---|---|
