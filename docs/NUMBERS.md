@@ -35,8 +35,9 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Random error in high tones | 5 or 8 dB in each ear's average | Assumed | Checks how far measurement error weakens the adjusted version | `run_starting_level.SETTINGS` |
 | Wrong tinnitus answers | 20%, chosen at random | Assumed | Checks the same for the tinnitus question | `run_starting_level.SETTINGS` |
 | Spread between sampling units | 0.2 log odds | Assumed | Used only for invented answers | `simulate.UNIT_SPREAD` |
+| Weights for people left out | A logistic model on background and the general hearing rating | Chosen | These differ most between adults with and without a complete test | `balance.completeness_weights` |
 | Groups in the calibration check | 5, of about equal survey weight | Convention | Fine enough to show a trend, with enough people in each | `prediction.GROUPS` |
-| First simulation seeds | 2027, 60000, 70000, 80000 and 90000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
+| First simulation seeds | 2027, 60000, 70000, 75000, 80000 and 90000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
 
 ## Figures
 
@@ -53,6 +54,7 @@ Every figure quoted in the plan comes from one of these files, and each can be r
 | `results/prediction_design.json` | Pilot trial, simulations of the prediction question, and invented pilots beside the real one | `uv run python scripts/check_prediction_design.py 1000` |
 | `results/formula_recovery.json` | How often picking the best predictor finds the true formula, and the regret | `uv run python scripts/check_formula_recovery.py 1000` |
 | `results/error_rates.json` | How often each version of the main test passes when there is no link | `uv run python scripts/check_error_rates.py 2000` |
+| `results/leakage_and_balance.json` | Checks for leakage, rare answers, differences between surveys and people left out | `uv run python scripts/check_leakage_and_balance.py` |
 | `results/models.json` | The prediction models trained on the pilot, which the later surveys are scored with | `uv run python scripts/train_models.py` |
 | `results/pilot_calibration.json` | Predicted beside reported shares for pilot people the models never saw | Written by `train_models.py` |
 | `results/sample_counts.json` | Counts of people at each step in all three surveys, totals of every model value, and weighted pilot shares | `uv run python scripts/count_sample.py` |

@@ -248,7 +248,7 @@ The size of a gain is reported as the share of the challenger's improvement that
 
 The trial shows where the score loses accuracy. Compared with knowing nothing about a person, sex, age and the score together remove 598 units of error, and the challenger removes 44 more. That extra comes from people with a score of zero (61), while everyone else adds a small loss (-18). Keeping the 25 dB start and letting the worse ear take any weight gains 7, less than the 20 gained from a 15 dB start at 5:1. The two choices interact, because equal ears lose 14 at a 25 dB start and add 60 at 15 dB. These differences are small and uncertain.
 
-The figures in this table come from five-fold cross-validation, where the people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 37 (-47 to 121), which is compatible with no gain. The models as trained are stored in [models.json](../results/models.json). Their predicted chances agree well with the answers of pilot people they never saw: among the fifth of people with the highest predicted chance of being ever frustrated, the score's model expects 48% and 48% report it, and the challenger expects 54% and 52% report it. The score keeps 91% of the challenger's improvement on average, and 92% in the first grouping, with an interval from 66% to 113%.
+The figures in this table come from five-fold cross-validation, where the people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 37 (-47 to 121), which is compatible with no gain. The models as trained are stored in [models.json](../results/models.json). Their predicted chances agree well with the answers of pilot people they never saw. Among the fifth of people with the highest predicted chance of being ever frustrated, the score's model expects 48% and 48% report it, and the challenger expects 54% and 52% report it. The score keeps 91% of the challenger's improvement on average, and 92% in the first grouping, with an interval from 66% to 113%.
 
 Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain. Each run invents a pilot and a 2015-16 survey from the same truth, trains the models on the invented pilot and scores them on the invented survey. The columns use the refitted cutoffs unless they say otherwise.
 
@@ -329,6 +329,32 @@ The study reports which weights for the worse ear the two confirmation surveys a
 
 The range comes from the flexible model in [ear_weight.py](../src/ear_rule/ear_weight.py), again with tinnitus held constant. That model lets impairment start at any level and lets the two-ear score follow a curve. A share stays in the range when a test at the 5% level does not reject it. Each survey gets its own range, with a test of the difference between them; no range is given for both together, because the two surveys describe different age groups.
 
+## Checks for leakage and imbalance
+
+Leakage would let a model learn something it could not know about new people, and imbalance would let a few people decide a result. Both were tested on the pilot, and [leakage_and_balance.json](../results/leakage_and_balance.json) holds every figure of this section. The later surveys enter it through their hearing tests and background alone.
+
+| Possible leak | What the check shows |
+|---|---|
+| The same person in training and scoring | No respondent appears in two surveys |
+| Neighbors split between training and scoring | The challenger's gain is 46 units with whole sampling units kept together and 48 with people divided at random, so neighbors add almost nothing |
+| A model that gains without any information | With answers shuffled among people, all three models tested do worse on average than knowing nothing about a person |
+| Choices made after seeing the pilot | The pilot shaped the questions and the challenger, so its gains are exploratory, and only the later surveys can test them |
+
+Most answers are "never" (70%), and 61 of the 3,830 pilot adults said "always". A model that always answers "never" would therefore be right 70% of the time while telling nobody apart, which is why no result here uses accuracy. The models predict a chance for every answer, and giving rare answers extra weight in training would distort those chances.
+
+| Cutoff | Share of the score's error | The challenger's gain over the score (x 100,000, at that cutoff alone) |
+|---|---|---|
+| Ever frustrated | 58% | 187 (-87 to 461) |
+| Half the time or more | 26% | 18 (-100 to 137) |
+| Usually or always | 12% | -25 (-114 to 65) |
+| Always | 4% | -31 (-97 to 35) |
+
+The first cutoff carries most of the error measure, so a gain on question 2 would mostly concern who is ever frustrated. In the pilot the challenger shows no gain for the strongest frustration. Any claim is therefore stated together with the gain at each cutoff. The link of question 1 holds when the rare answers are grouped: with half the time or more as one answer, the odds ratio is still 1.63, or 1.26 in the adjusted version.
+
+The 2015-16 survey resembles the pilot closely, and the older one does not. Across background and hearing, the 2015-16 adults have averages within 0.10 standard deviations of the pilot, which makes them a fair place to test its models. The 2017-2020 adults are three standard deviations older, so scoring them stays a description. Survey weights also make the samples worth fewer people than they hold: the 387 older adults with a score of zero carry as much information as 217 equally weighted ones.
+
+Adults without a complete hearing test differ from the rest in the pilot. They were interviewed in Spanish more often (0.34 standard deviations), had used firearms less often (0.28) and had higher depression scores (0.28). Hearing-device use and tinnitus hardly differ, so the weights for exclusion now use the background above in their place. With those weights, the pilot odds ratio is 1.61 (1.33 to 1.94) in place of 1.63, and the adjusted one is 1.26 (0.98 to 1.60) in place of 1.27.
+
 ## Details fixed in advance
 
 These smaller choices could each move a result slightly, so they are settled here before the plan is tagged.
@@ -350,7 +376,7 @@ These smaller choices could each move a result slightly, so they are settled her
 | Third version | Someone who never worked counts as never working in loud noise; unknown answers leave that person out of the third version only |
 | Ties between formulas | The formula listed first is picked |
 | Change in people's scores | The weighted share of adults whose score moves by 5 points or more |
-| Weights for exclusion | A survey-weighted logistic model of having a complete test, using sex, age, age squared, hearing-device use and tinnitus |
+| Weights for exclusion | A survey-weighted logistic model of having a complete test, using sex, age, age squared, noise exposure, race and Hispanic origin, education, interview language and the general hearing rating, with one term for any unknown answer |
 | Leaving out one person | The main test of question 1 in 2015-16, with each person left out in turn |
 | Starting levels | 0, 10, 15, 20 and 25 dB for the average of both ears, with bends at 30 and 45 dB, compared by weighted deviance in each survey |
 
@@ -363,7 +389,7 @@ These smaller choices could each move a result slightly, so they are settled her
 5. Tag this plan `plan-v1.0` and record the lock file, which build stage 5 completes. The data loader then refuses the confirmation answers until the plan, models, code, packages and data files all match it.
 6. Run question 1 in each survey, then question 2 on 2015-16, each once, and read the conclusions from the tables.
 7. Repeat question 1 without device users and without possible cross-hearing. Repeat it with exclusion weights, at each cutoff of the frustration scale with the test of equal slopes, leaving out one person at a time, with the third version, and with depression added to it. Describe it separately for adults who rated their hearing as excellent and for the rest.
-8. Repeat question 2 with hearing alone, at each cutoff of the scale, and with the other formulas. Check calibration, show results by age group and by difference between the ears, and describe how the stored models do on 2017-2020.
+8. Repeat question 2 with hearing alone, at each cutoff of the scale, with the log score, which gives rare answers more weight, and with the other formulas. Check calibration, show results by age group and by difference between the ears, and describe how the stored models do on 2017-2020.
 9. Report the range of ear weights, draw the frustration curve from 0 to 60 dB, and compare starting levels.
 
 Steps 7 to 9 are checks and descriptions, and they leave the conclusions unchanged. If a check would put a result in a different row of its table, the summary and the conclusion name that check in the same sentence. The questions on hearing in noise, whispering and general hearing are described beside frustration without a test.

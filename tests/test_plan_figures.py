@@ -244,9 +244,39 @@ def formula_rows() -> list[str]:
     return rows
 
 
+def balance_rows() -> list[str]:
+    found = stored("leakage_and_balance")
+    folds = found["leakage"]["folds_formed_from"]
+    whole, single = (
+        units(folds[kind]["challenger_gain"])
+        for kind in ("whole sampling units", "people")
+    )
+    assert found["leakage"]["people_in_two_surveys"] == 0
+    shuffled = found["leakage"][
+        "gain_over_no_predictors_with_shuffled_answers"
+    ]
+    assert all(s["mean"] < 0 for s in shuffled.values())
+    rows = [
+        f"{whole} units with whole sampling units kept together and "
+        f"{single} with people"
+    ]
+    cutoffs = found["rare_answers"]["challenger_gain_by_cutoff"]
+    for c in cutoffs.values():
+        low, high = units(c["low"]), units(c["high"])
+        share = percent(c["share_of_the_score_error"])
+        rows.append(f" | {share} | {units(c['gain'])} ({low} to {high}) |")
+    for name in ("main", "adjusted"):
+        e = found["groups"]["odds_ratios_corrected_for_people_left_out"][name]
+        rows.append(f"{e['odds_ratio']:.2f} {ratio(e, 'low', 'high')}")
+    gaps = found["groups"]["gap_from_the_pilot"]["2015-16"].values()
+    assert max(abs(g) for g in gaps) < 0.105
+    return rows
+
+
 @pytest.mark.parametrize(
     "build",
     [
+        balance_rows,
         pilot_rows,
         sample_rows,
         main_test_rows,
