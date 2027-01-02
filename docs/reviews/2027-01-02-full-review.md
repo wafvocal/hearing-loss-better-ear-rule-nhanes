@@ -1,6 +1,6 @@
 # Full review of the repository
 
-January 2, 2027, after the audit of the second day. Seven independent reviews read every file, each from one professional angle. They covered the methods, the NHANES files, prediction, the simulations and the source of every number, the code and tests, the prose, and the research design as a whole. Each finding below was checked against the files before anything changed. None of the reviews opened the closed answers.
+January 2, 2027, after the audit of the second day. Seven automated reviews, run separately from each other, read every file from one professional angle each. They covered the methods, the NHANES files, prediction, the simulations and the source of every number, the code and tests, the prose, and the research design as a whole. Each finding below was checked against the files before anything changed. None of the reviews read the closed answers from the survey files, and two of them opened codebook pages that print counts of those answers, as described below.
 
 ## Methods and research design
 
@@ -59,7 +59,7 @@ The prose was checked for unexplained terms, claims stronger than their evidence
 
 ## Contact with the closed answers
 
-To read the wording of the noise questions, the codebook pages of the two confirmation questionnaires were fetched whole. The pages include counts for the closed questions, which reached the fetching tool but were neither reported nor recorded. The plan records this beside the earlier contacts.
+The codebook pages of the confirmation questionnaires print how many people gave each answer, including the closed ones. Two of the reviews opened them to check which questions were asked, and a third visit read the wording of the noise questions. That makes three visits to the 2017-2020 page and two to the 2015-16 page. The reports that came back hold none of those counts. The plan records this beside the earlier contacts, and these pages stay closed from here until the plan is tagged.
 
 ## Left open
 
