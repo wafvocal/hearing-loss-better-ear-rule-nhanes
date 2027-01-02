@@ -1,11 +1,13 @@
-"""Shared invented survey for the model tests."""
+"""Shared invented data: one simple survey for the models, and the three surveys as files."""
 
+from pathlib import Path
 from typing import NamedTuple
 
 import numpy as np
 import pytest
 
 from ear_rule.ordinal import Design, Floats
+from invented_surveys import Truth, write_project
 
 
 class Invented(NamedTuple):
@@ -31,3 +33,18 @@ def invent(seed: int, people: int = 3000, strata: int = 12, unit_effect: float =
 @pytest.fixture(scope="session")
 def invented() -> Invented:
     return invent(1, unit_effect=0.2)
+
+
+class Project(NamedTuple):
+    root: Path
+    data: Path
+    docs: Path
+    truth: dict[str, Truth]
+
+
+@pytest.fixture(scope="session")
+def project(tmp_path_factory: pytest.TempPathFactory) -> Project:
+    """A folder laid out like the repository, with invented survey files. Tests only read it."""
+    root = tmp_path_factory.mktemp("project")
+    truth = write_project(root)
+    return Project(root, root / "data" / "nhanes", root / "docs", truth)
