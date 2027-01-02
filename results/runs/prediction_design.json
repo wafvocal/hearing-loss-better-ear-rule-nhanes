@@ -1,0 +1,30 @@
+{
+  "run": "prediction_design",
+  "trial": false,
+  "started": "2027-01-02T00:24:51+00:00",
+  "seconds": 160,
+  "code": {
+    "commit": "9ed408017f96e57b10c284abfbc6c7294603a7f6",
+    "edited_after_commit": false
+  },
+  "python": "3.12.10",
+  "packages": {
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "pyreadstat": "1.3.9",
+    "scipy": "1.18.1"
+  },
+  "data_files_sha256": "6f39032bae55524a4df9645eca430000e9def93cb95e2973afa4f188d9b21c1a",
+  "settings": {
+    "runs": 1000,
+    "first_seed": 80000
+  },
+  "counts": {
+    "requested": 14000,
+    "finished": 14000,
+    "failed": 0
+  },
+  "files_sha256": {
+    "prediction_design.json": "a274fd195bab942a7bbd991616cacf87524ffeeecd97e01d901d0d7b9ac7d54d"
+  }
+}

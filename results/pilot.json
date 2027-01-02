@@ -17,16 +17,16 @@
       "without possible cross-hearing": 4.250146841267187
     },
     "shape": {
-      "all respondents": 1.120913486908924,
-      "without device users": 0.6283695990148102,
-      "adjusted for tinnitus": 0.6451773646880896,
-      "adjusted for tinnitus and infections": 0.6056562096128714,
-      "without possible cross-hearing": 1.2968155284798661
+      "all respondents": 1.1209134869088948,
+      "without device users": 0.6283695990148243,
+      "adjusted for tinnitus": 0.6451773646879881,
+      "adjusted for tinnitus and infections": 0.6056562096126639,
+      "without possible cross-hearing": 1.29681552847999
     }
   },
   "t_jackknife": {
     "score": 2.180558648048056,
-    "shape": 1.0985475995706961
+    "shape": 1.0985475995706944
   },
   "t_by_cutoff": {
     "score": [
@@ -36,10 +36,10 @@
       1.190348499430489
     ],
     "shape": [
-      0.006775591710182751,
-      1.9656460027639198,
-      2.396231961139316,
-      1.2492709102533994
+      0.006775591710171167,
+      1.9656460027642373,
+      2.3962319611390392,
+      1.249270910253409
     ]
   },
   "shares_allowed": {
