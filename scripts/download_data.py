@@ -1,4 +1,4 @@
-"""Downloads the nine NHANES files and checks each one against its recorded checksum."""
+"""Downloads the nine NHANES files and checks their checksums."""
 
 import json
 import sys
@@ -13,14 +13,18 @@ FOLDER = ROOT / "data" / "nhanes"
 
 
 def main() -> int:
-    """Fetch missing files, then report any file that differs from the record."""
+    """Fetch missing files, then report any that differ."""
     FOLDER.mkdir(parents=True, exist_ok=True)
-    for name, entry in json.loads(MANIFEST.read_text(encoding="utf-8"))["files"].items():
+    for name, entry in json.loads(MANIFEST.read_text(encoding="utf-8"))[
+        "files"
+    ].items():
         if not (FOLDER / name).exists():
             print(f"downloading {name}")
             urllib.request.urlretrieve(entry["url"], FOLDER / name)
     changed = changed_files(FOLDER, MANIFEST)
-    print(f"files that differ from the record: {', '.join(changed) or 'none'}")
+    print(
+        f"files that differ from the record: {', '.join(changed) or 'none'}"
+    )
     return 1 if changed else 0
 
 

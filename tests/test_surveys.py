@@ -1,4 +1,4 @@
-"""Survey tables are built from small invented files with the real column names."""
+"""Survey tables are built correctly from small invented files."""
 
 from dataclasses import replace
 from pathlib import Path
@@ -16,12 +16,17 @@ FIRST = 62161.0
 
 
 def save(table: pd.DataFrame, path: Path) -> None:
-    pyreadstat.write_xport(table, str(path), file_format_version=5, table_name="T")
+    pyreadstat.write_xport(
+        table, str(path), file_format_version=5, table_name="T"
+    )
 
 
 @pytest.fixture
 def folder(tmp_path: Path) -> Path:
-    """Four people: two complete adults, one aged 15, and one adult with an untested ear."""
+    """Five people, of whom two belong in the analysis group.
+
+    One is aged 15, one has an untested ear and one was never examined.
+    """
     ids = FIRST + np.arange(5)
     demo = pd.DataFrame(
         {
@@ -42,14 +47,17 @@ def folder(tmp_path: Path) -> Path:
             "AUQ110": [5.0, 1.0, np.nan, 9.0, 5.0],
         }
     )
-    tests = pd.DataFrame({c: np.full(5, np.nan) for c in hearing.column_names()})
+    tests = pd.DataFrame(
+        {c: np.full(5, np.nan) for c in hearing.column_names()}
+    )
     for tone in hearing.RETEST_NAMES:
         tests[f"AUXU{tone}R"] = [10.0, 60.0, 10.0, 20.0, 10.0]
         tests[f"AUXU{tone}L"] = [20.0, 30.0, 10.0, 888.0, 10.0]
     tests.insert(0, "SEQN", ids)
     save(demo, tmp_path / "DEMO_G.xpt")
     save(questions, tmp_path / "AUQ_G.xpt")
-    save(tests[:4], tmp_path / "AUX_G.xpt")  # the fifth person was never examined
+    # The fifth person was never examined.
+    save(tests[:4], tmp_path / "AUX_G.xpt")
     return tmp_path
 
 
@@ -78,40 +86,60 @@ def test_unknown_answers_stay_unknown(folder: Path) -> None:
 def test_swapping_the_ears_changes_nothing(folder: Path) -> None:
     before = surveys.load_survey(surveys.PILOT, folder, folder)
     tests, _ = pyreadstat.read_xport(str(folder / "AUX_G.xpt"))
-    swap = {c: c[:-1] + ("L" if c.endswith("R") else "R") for c in hearing.column_names()}
+    swap = {
+        c: c[:-1] + ("L" if c.endswith("R") else "R")
+        for c in hearing.column_names()
+    }
     save(tests.rename(columns=swap), folder / "AUX_G.xpt")
-    pd.testing.assert_frame_equal(before, surveys.load_survey(surveys.PILOT, folder, folder))
+    pd.testing.assert_frame_equal(
+        before, surveys.load_survey(surveys.PILOT, folder, folder)
+    )
 
 
-def test_surveys_that_skip_infections_leave_them_missing(folder: Path) -> None:
+def test_surveys_that_skip_infections_leave_them_missing(
+    folder: Path,
+) -> None:
     survey = replace(surveys.PILOT, asked_infections=False)
-    assert surveys.load_survey(survey, folder, folder)["infections"].isna().all()
+    assert (
+        surveys.load_survey(survey, folder, folder)["infections"].isna().all()
+    )
 
 
 def test_outcomes_pass_the_plan_lock(folder: Path) -> None:
     table = surveys.load_survey(surveys.PILOT, folder, folder, ("AUQ110",))
     assert table["AUQ110"].tolist()[:2] == [5.0, 1.0]
     questions, _ = pyreadstat.read_xport(str(folder / "AUQ_G.xpt"))
-    save(questions.assign(SEQN=questions["SEQN"] + 50000), folder / "AUQ_G.xpt")
+    save(
+        questions.assign(SEQN=questions["SEQN"] + 50000), folder / "AUQ_G.xpt"
+    )
     with pytest.raises(ClosedAnswersError):
         surveys.load_survey(surveys.PILOT, folder, folder, ("AUQ110",))
 
 
 def test_frustration_runs_from_never_to_always() -> None:
-    level = surveys.frustration_level(pd.Series([5.0, 3.0, 1.0, 7.0, 9.0, np.nan]))
+    level = surveys.frustration_level(
+        pd.Series([5.0, 3.0, 1.0, 7.0, 9.0, np.nan])
+    )
     assert level.tolist()[:3] == [0.0, 2.0, 4.0]
     assert level[3:].isna().all()
 
 
 @pytest.mark.parametrize("name", ["DEMO_G", "AUQ_G", "AUX_G"])
-def test_a_repeated_person_in_any_file_stops_the_load(folder: Path, name: str) -> None:
+def test_a_repeated_person_in_any_file_stops_the_load(
+    folder: Path, name: str
+) -> None:
     table, _ = pyreadstat.read_xport(str(folder / f"{name}.xpt"))
-    save(pd.concat([table, table[:1]], ignore_index=True), folder / f"{name}.xpt")
+    save(
+        pd.concat([table, table[:1]], ignore_index=True),
+        folder / f"{name}.xpt",
+    )
     with pytest.raises(DataCheckError, match=f"{name}.xpt repeats 1 people"):
         surveys.load_survey(surveys.PILOT, folder, folder)
 
 
-def test_a_test_result_for_an_unexamined_person_stops_the_load(folder: Path) -> None:
+def test_a_test_result_for_an_unexamined_person_stops_the_load(
+    folder: Path,
+) -> None:
     demo, _ = pyreadstat.read_xport(str(folder / "DEMO_G.xpt"))
     save(demo.assign(WTMEC2YR=0.0), folder / "DEMO_G.xpt")
     with pytest.raises(DataCheckError, match="never examined"):

@@ -1,4 +1,4 @@
-"""The main test must stay quiet when the formula is right and speak up when it is wrong."""
+"""The main test must find early frustration only where it exists."""
 
 from dataclasses import replace
 
@@ -11,8 +11,10 @@ from ear_rule.surveys import OLDER, YOUNGER
 from test_ear_weight import group
 
 
-def answers(g: Group, start: float, seed: int, high_tones: float = 0.0) -> Floats:
-    """Frustration that rises with two-ear hearing loss above the starting level."""
+def answers(
+    g: Group, start: float, seed: int, high_tones: float = 0.0
+) -> Floats:
+    """Frustration that rises with hearing loss above a level."""
     rng = np.random.default_rng(seed)
     both = (g.table["better"] + g.table["worse"]).to_numpy(float) / 2
     latent = np.maximum(both - start, 0) * 0.12 + rng.logistic(size=len(both))
@@ -22,7 +24,9 @@ def answers(g: Group, start: float, seed: int, high_tones: float = 0.0) -> Float
 
 def test_only_adults_with_two_ears_at_25_db_or_better_score_zero() -> None:
     g = group(1)
-    table = g.table.assign(better=[25.0, 10.0, 25.0] * 2000, worse=[25.0, 25.5, 25.0] * 2000)
+    table = g.table.assign(
+        better=[25.0, 10.0, 25.0] * 2000, worse=[25.0, 25.5, 25.0] * 2000
+    )
     table["included"] = [True, True, False] * 2000
     assert s.scores_zero(table).tolist()[:3] == [True, False, False]
 
@@ -32,15 +36,20 @@ def test_a_low_start_is_found(survey: s.Survey) -> None:
     g = group(2, survey)
     found = s.evaluate(g, answers(g, 0.0, 3))
     assert found.main is not None
-    assert found.main.value == pytest.approx(1.2, abs=0.35)  # 0.12 per dB, per 10 dB
+    # 0.12 per dB, per 10 dB.
+    assert found.main.value == pytest.approx(1.2, abs=0.35)
     assert found.conclusion is s.Conclusion.BEGINS_BELOW
 
 
 def test_a_start_at_25_db_is_rarely_reported_as_lower() -> None:
     g = group(4)
-    found = [s.hearing_effect(g, answers(g, 25.0, seed)) for seed in range(80)]
+    found = [
+        s.hearing_effect(g, answers(g, 25.0, seed)) for seed in range(80)
+    ]
     assert np.mean([f.above for f in found]) < 0.1
-    assert np.mean([abs(f.t) < f.limit for f in found]) == pytest.approx(0.95, abs=0.06)
+    assert np.mean([abs(f.t) < f.limit for f in found]) == pytest.approx(
+        0.95, abs=0.06
+    )
 
 
 def test_people_above_25_db_do_not_affect_the_result() -> None:
@@ -52,7 +61,8 @@ def test_people_above_25_db_do_not_affect_the_result() -> None:
 
 def test_high_tones_are_held_constant_in_the_adjusted_test() -> None:
     g = group(7)
-    level = answers(g, 200.0, 8, high_tones=0.08)  # only 4 to 8 kHz matters here
+    # Only 4 to 8 kHz matters here.
+    level = answers(g, 200.0, 8, high_tones=0.08)
     found = s.evaluate(g, level)
     assert found.conclusion is s.Conclusion.CAUSE_OPEN
 
@@ -85,4 +95,6 @@ def test_each_row_of_the_decision_table(
 
 def test_a_value_exactly_at_the_limit_does_not_pass() -> None:
     limit = UP.limit
-    assert s.conclude(Estimate(limit, 1.0, 40), UP) is s.Conclusion.INCONCLUSIVE
+    assert (
+        s.conclude(Estimate(limit, 1.0, 40), UP) is s.Conclusion.INCONCLUSIVE
+    )

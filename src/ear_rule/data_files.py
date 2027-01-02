@@ -11,10 +11,11 @@ def file_digest(path: Path) -> str:
 
 
 def changed_files(folder: Path, manifest: Path) -> list[str]:
-    """Return the names of files that are missing or differ from the recorded checksum."""
+    """Return the names of missing files and of changed files."""
     recorded = json.loads(manifest.read_text(encoding="utf-8"))["files"]
     return [
         name
         for name, entry in sorted(recorded.items())
-        if not (folder / name).exists() or file_digest(folder / name) != entry["sha256"]
+        if not (folder / name).exists()
+        or file_digest(folder / name) != entry["sha256"]
     ]

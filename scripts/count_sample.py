@@ -1,7 +1,8 @@
-"""Counts the people at each step and writes results/sample_counts.json and sample_steps.md.
+"""Counts the people at each step and saves the counts.
 
-The hearing tests and ages of all three surveys are open. Frustration answers are counted for the
-pilot only, because those of the two later surveys stay closed.
+The hearing tests and ages of all three surveys are open. Frustration
+answers are counted for the pilot only, because those of the two later
+surveys stay closed.
 """
 
 from typing import Any
@@ -18,9 +19,10 @@ from run_simulations import DATA, DOCS, ROOT
 ALL = (surveys.PILOT, *surveys.CONFIRMATION)
 PAGE = """# From the survey files to each analysis
 
-These tables show how many people each step keeps, with the share of the step above in brackets. \
-The frustration answers of the two later surveys stay closed until the analysis plan is tagged, \
-so their analysis counts are marked as closed.
+These tables show how many people each step keeps, with the share of the \
+step above in brackets. The frustration answers of the two later surveys \
+stay closed until the analysis plan is tagged, so their analysis counts \
+are marked as closed.
 
 {tables}
 
@@ -29,7 +31,7 @@ The counts are made by [count_sample.py](../scripts/count_sample.py).
 
 
 def retests(survey: surveys.Survey, people: pd.Series) -> dict[str, int]:
-    """Count the retests that a gap between the ears called for, and those that are absent."""
+    """Count the retests that were required and the absent ones."""
     path = DATA / f"{survey.hearing_tests}.xpt"
     table = read_columns(path, hearing.column_names(), DOCS)
     table = table[table["SEQN"].isin(people)]
@@ -39,7 +41,10 @@ def retests(survey: surveys.Survey, people: pd.Series) -> dict[str, int]:
             {
                 ear: table[f"{stem}{ear}"]
                 .mask(table[f"{stem}{ear}"] == hearing.NOT_OBTAINED_CODE)
-                .mask(table[f"{stem}{ear}"] == hearing.NO_RESPONSE_CODE, survey.no_response)
+                .mask(
+                    table[f"{stem}{ear}"] == hearing.NO_RESPONSE_CODE,
+                    survey.no_response,
+                )
                 for ear in "RL"
             }
             for stem in (f"AUXU{tone}", f"AUXR{hearing.RETEST_NAMES[tone]}")
@@ -62,14 +67,23 @@ def count(survey: surveys.Survey) -> dict[str, int]:
         "due_a_hearing_test": int(table["eligible"].sum()),
         "both_ears_complete": len(kept),
         "score_zero": int((worse <= LOW_FENCE).sum()),
-        "ears_with_unequal_scores": int((impairment(better) != impairment(worse)).sum()),
-        "possible_cross_hearing": int((kept["missing_retest"] | kept["wide_gap"]).sum()),
-        "worse_ear_80_or_more_and_better_under_35": int(((worse >= 80) & (better < 35)).sum()),
+        "ears_with_unequal_scores": int(
+            (impairment(better) != impairment(worse)).sum()
+        ),
+        "possible_cross_hearing": int(
+            (kept["missing_retest"] | kept["wide_gap"]).sum()
+        ),
+        "worse_ear_80_or_more_and_better_under_35": int(
+            ((worse >= 80) & (better < 35)).sum()
+        ),
         "hearing_device_users": int(kept["device"].sum()),
         "tinnitus_unknown": int(kept["tinnitus"].isna().sum()),
         "high_tones_incomplete": int(kept["high_worse"].isna().sum()),
         "score_zero_lost_to_the_adjusted_version": int(
-            (kept[["tinnitus", "high_worse"]].isna().any(axis=1) & (worse <= LOW_FENCE)).sum()
+            (
+                kept[["tinnitus", "high_worse"]].isna().any(axis=1)
+                & (worse <= LOW_FENCE)
+            ).sum()
         ),
         **retests(survey, kept["respondent"]),
     }
@@ -77,31 +91,44 @@ def count(survey: surveys.Survey) -> dict[str, int]:
 
 def pilot_answers() -> dict[str, int]:
     """Return the pilot counts that use the frustration answer."""
-    table = surveys.load_survey(surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,))
+    table = surveys.load_survey(
+        surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,)
+    )
     level = surveys.frustration_level(table[surveys.FRUSTRATION])
     known = table["included"] & level.notna()
     zero = known & (table["worse"] <= LOW_FENCE)
     moved = zero & (table["worse"] > 15)
-    unequal = impairment(table["better"].fillna(0)) != impairment(table["worse"].fillna(0))
+    unequal = impairment(table["better"].fillna(0)) != impairment(
+        table["worse"].fillna(0)
+    )
     names = ("never", "seldom", "about half the time", "usually", "always")
     return {
         "answered": int(known.sum()),
-        **{f"answered: {name}": int((known & (level == i)).sum()) for i, name in enumerate(names)},
+        **{
+            f"answered: {name}": int((known & (level == i)).sum())
+            for i, name in enumerate(names)
+        },
         "ears_with_unequal_scores": int((known & unequal).sum()),
         "score_zero": int(zero.sum()),
         "score_zero_ever_frustrated": int((zero & (level >= 1)).sum()),
         "score_zero_half_the_time_or_more": int((zero & (level >= 2)).sum()),
         "score_zero_always": int((zero & (level == 4)).sum()),
         "above_zero_with_a_15_db_start": int(moved.sum()),
-        "above_zero_with_a_15_db_start_ever_frustrated": int((moved & (level >= 1)).sum()),
+        "above_zero_with_a_15_db_start_ever_frustrated": int(
+            (moved & (level >= 1)).sum()
+        ),
     }
 
 
 def weighted_shares() -> dict[str, float]:
     """Return the survey-weighted pilot shares quoted in the plan."""
-    table = surveys.load_survey(surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,))
+    table = surveys.load_survey(
+        surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,)
+    )
     level = surveys.frustration_level(table[surveys.FRUSTRATION])
-    table, level = (x[table["included"] & level.notna()] for x in (table, level))
+    table, level = (
+        x[table["included"] & level.notna()] for x in (table, level)
+    )
     zero, weight = table["worse"] <= LOW_FENCE, table["weight"]
 
     def share(flag: pd.Series, among: pd.Series) -> float:
@@ -115,16 +142,21 @@ def weighted_shares() -> dict[str, float]:
         "half_the_time_or_more_if_score_zero": share(level >= 2, zero),
         "half_the_time_or_more_if_score_positive": share(level >= 2, ~zero),
         "score_zero_if_ever_frustrated": share(zero, level >= 1),
-        "score_zero_if_frustrated_half_the_time_or_more": share(zero, level >= 2),
+        "score_zero_if_frustrated_half_the_time_or_more": share(
+            zero, level >= 2
+        ),
     }
 
 
 def main() -> dict[str, Any]:
-    """Return every count, for all three surveys and for the pilot answers."""
+    """Return every count for the surveys and the pilot answers."""
     return {
         "surveys": {s.name: count(s) for s in ALL},
         "steps": {
-            s.name: sample.count_steps(s, DATA, DOCS, with_answers=s is surveys.PILOT) for s in ALL
+            s.name: sample.count_steps(
+                s, DATA, DOCS, with_answers=s is surveys.PILOT
+            )
+            for s in ALL
         },
         "pilot_answers": pilot_answers(),
         "pilot_weighted_shares": weighted_shares(),
@@ -134,6 +166,14 @@ def main() -> dict[str, Any]:
 if __name__ == "__main__":
     with record("sample_counts", ROOT) as run:
         counts = main()
-        run.counts.update({name: found["examined"] for name, found in counts["surveys"].items()})
+        run.counts.update(
+            {
+                name: found["examined"]
+                for name, found in counts["surveys"].items()
+            }
+        )
         run.save("sample_counts.json", counts)
-        run.save("sample_steps.md", PAGE.format(tables=sample.steps_table(counts["steps"])))
+        run.save(
+            "sample_steps.md",
+            PAGE.format(tables=sample.steps_table(counts["steps"])),
+        )

@@ -1,9 +1,11 @@
-"""Runs an analysis so that its results can be traced, and so that a failure leaves them intact.
+"""Runs an analysis and keeps a record of how it was made.
 
-A run starts by comparing the survey files with their recorded checksums. Results are held in
-memory and replace the earlier files only when the whole run has finished. Each finished run leaves
-a record beside its results, with the code version, settings, counts and checksums of the files it
-wrote. A local log keeps every start, finish and failure.
+A run starts by comparing the survey files with their recorded
+checksums. Results are held in memory and replace the earlier files only
+when the whole run has finished. Each finished run leaves a record
+beside its results, with the code version, settings, counts and
+checksums of the files it wrote. A local log keeps every start, finish
+and failure.
 """
 
 import hashlib
@@ -21,44 +23,56 @@ from typing import Any
 from ear_rule.data_files import changed_files
 
 PACKAGES = ("numpy", "pandas", "pyreadstat", "scipy")
-CODE = ("src", "scripts", "pyproject.toml", "uv.lock")  # what decides a result, besides the data
+# What decides a result, besides the data.
+CODE = (
+    "src",
+    "scripts",
+    "pyproject.toml",
+    "uv.lock",
+)
 
 
 class ChangedDataError(RuntimeError):
-    """Raised when a survey file is missing or differs from its recorded checksum."""
+    """Raised when a survey file is missing or has changed."""
 
 
 @dataclass
 class Run:
-    """One run in progress: what it counted, and the files it will write if it finishes."""
+    """One run in progress, with its counts and the files to write."""
 
     counts: dict[str, int] = field(default_factory=dict)
     files: dict[str, str] = field(default_factory=dict)
 
     def save(self, name: str, content: Mapping[str, Any] | str) -> None:
-        """Keep a results file, given as text or as values to store in JSON."""
+        """Keep a results file, given as text or as values for JSON."""
         if not isinstance(content, str):
             content = json.dumps(content, indent=2, default=float)
         self.files[name] = content.rstrip("\n") + "\n"
 
 
 def text_digest(text: str) -> str:
-    """Return the SHA-256 of a text, with line endings normalized across systems."""
+    """Return the SHA-256 of a text, whatever its line endings."""
     return hashlib.sha256(text.replace("\r\n", "\n").encode()).hexdigest()
 
 
 def code_version(root: Path) -> dict[str, Any]:
-    """Return the commit the code came from, and whether it was edited after that commit."""
+    """Return the commit of the code and whether it was edited since."""
 
     def git(*arguments: str) -> str | None:
         found = subprocess.run(
-            ["git", "-C", str(root), *arguments], capture_output=True, text=True, check=False
+            ["git", "-C", str(root), *arguments],
+            capture_output=True,
+            text=True,
+            check=False,
         )
         return found.stdout.strip() if found.returncode == 0 else None
 
     commit = git("rev-parse", "HEAD")
     changes = git("status", "--porcelain", "--", *CODE) if commit else None
-    return {"commit": commit, "edited_after_commit": bool(changes) if commit else None}
+    return {
+        "commit": commit,
+        "edited_after_commit": bool(changes) if commit else None,
+    }
 
 
 def _now() -> datetime:
@@ -73,10 +87,10 @@ def _log(root: Path, entry: Mapping[str, Any]) -> None:
 
 
 def _write(files: Mapping[Path, str]) -> None:
-    """Write every file in full under another name, then swap them all in.
+    """Write every file in full under another name, then swap them in.
 
-    If a swap fails, for example because the old file is open elsewhere, the new text stays on
-    disk under a name that ends in ``.part``.
+    If a swap fails, for example because the old file is open elsewhere,
+    the new text stays on disk under a name that ends in ``.part``.
     """
     drafts = {path: path.with_name(f"{path.name}.part") for path in files}
     for path, text in files.items():
@@ -88,52 +102,99 @@ def _write(files: Mapping[Path, str]) -> None:
 
 @contextmanager
 def record(
-    name: str, root: Path, settings: Mapping[str, Any] | None = None, trial: bool = False
+    name: str,
+    root: Path,
+    settings: Mapping[str, Any] | None = None,
+    trial: bool = False,
 ) -> Iterator[Run]:
-    """Check the data, run the block, and save its results with a record if it finishes.
+    """Check the data, run the block and save its results.
 
     A trial writes to ``trial/`` and leaves ``results/`` alone.
     """
-    entry: dict[str, Any] = {"run": name, "trial": trial, "started": _now().isoformat()}
+    entry: dict[str, Any] = {
+        "run": name,
+        "trial": trial,
+        "started": _now().isoformat(),
+    }
     _log(root, {**entry, "outcome": "started"})
     run = Run()
     try:
         manifest = root / "docs" / "data_files.json"
         changed = changed_files(root / "data" / "nhanes", manifest)
         if changed:
-            msg = f"These survey files are missing or changed: {', '.join(changed)}."
+            msg = (
+                "These survey files are missing or changed: "
+                f"{', '.join(changed)}."
+            )
             raise ChangedDataError(msg)
         code = code_version(root)
         yield run
         ended = _now()
         details = {
             **entry,
-            "seconds": int((ended - datetime.fromisoformat(entry["started"])).total_seconds()),
+            "seconds": int(
+                (
+                    ended - datetime.fromisoformat(entry["started"])
+                ).total_seconds()
+            ),
             "code": code,
             "python": platform.python_version(),
             "packages": {package: version(package) for package in PACKAGES},
-            "data_files_sha256": text_digest(manifest.read_text(encoding="utf-8")),
+            "data_files_sha256": text_digest(
+                manifest.read_text(encoding="utf-8")
+            ),
             "settings": dict(settings or {}),
             "counts": run.counts,
-            "files_sha256": {file: text_digest(text) for file, text in run.files.items()},
+            "files_sha256": {
+                file: text_digest(text) for file, text in run.files.items()
+            },
         }
         folder = root / ("trial" if trial else "results")
         files = {folder / file: text for file, text in run.files.items()}
-        _write({**files, folder / "runs" / f"{name}.json": json.dumps(details, indent=2) + "\n"})
+        _write(
+            {
+                **files,
+                folder / "runs" / f"{name}.json": json.dumps(
+                    details, indent=2
+                )
+                + "\n",
+            }
+        )
     except BaseException as error:
         outcome = f"stopped by {type(error).__name__}"
-        _log(root, {**entry, "ended": _now().isoformat(), "outcome": outcome, **run.counts})
+        _log(
+            root,
+            {
+                **entry,
+                "ended": _now().isoformat(),
+                "outcome": outcome,
+                **run.counts,
+            },
+        )
         raise
-    _log(root, {**entry, "ended": ended.isoformat(), "outcome": "finished", **run.counts})
+    _log(
+        root,
+        {
+            **entry,
+            "ended": ended.isoformat(),
+            "outcome": "finished",
+            **run.counts,
+        },
+    )
 
 
 def files_without_a_matching_record(results: Path) -> list[str]:
-    """Return results files that differ from the record of the run that wrote them."""
+    """Return results files that differ from their run's record."""
     wrong = []
     for path in sorted((results / "runs").glob("*.json")):
-        recorded = json.loads(path.read_text(encoding="utf-8"))["files_sha256"]
+        recorded = json.loads(path.read_text(encoding="utf-8"))[
+            "files_sha256"
+        ]
         for file, digest in recorded.items():
             found = results / file
-            if not found.exists() or text_digest(found.read_text(encoding="utf-8")) != digest:
+            if (
+                not found.exists()
+                or text_digest(found.read_text(encoding="utf-8")) != digest
+            ):
                 wrong.append(file)
     return wrong

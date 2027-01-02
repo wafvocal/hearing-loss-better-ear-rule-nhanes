@@ -8,18 +8,32 @@ from ear_rule import hearing as h
 
 
 def person(right: float, left: float, **changes: float) -> pd.DataFrame:
-    """One hearing test with the same first reading at every tone and no retests."""
+    """One hearing test with equal first readings and no retests."""
     row = dict.fromkeys(h.column_names(), np.nan)
-    row |= {f"AUXU{t}{ear}": v for t in h.RETEST_NAMES for ear, v in (("R", right), ("L", left))}
+    row |= {
+        f"AUXU{t}{ear}": v
+        for t in h.RETEST_NAMES
+        for ear, v in (("R", right), ("L", left))
+    }
     return pd.DataFrame([row | changes])
 
 
 @pytest.mark.parametrize(
     ("better", "worse", "expected"),
-    [(20, 65, 10.0), (25, 25, 0.0), (45, 45, 30.0), (35, 55, 20.0), (120, 120, 100.0)],
+    [
+        (20, 65, 10.0),
+        (25, 25, 0.0),
+        (45, 45, 30.0),
+        (35, 55, 20.0),
+        (120, 120, 100.0),
+    ],
 )
-def test_ama_score_matches_hand_calculation(better: float, worse: float, expected: float) -> None:
-    score = h.ama_score(h.impairment(np.array([better])), h.impairment(np.array([worse])))
+def test_ama_score_matches_hand_calculation(
+    better: float, worse: float, expected: float
+) -> None:
+    score = h.ama_score(
+        h.impairment(np.array([better])), h.impairment(np.array([worse]))
+    )
     assert score[0] == pytest.approx(expected)
 
 

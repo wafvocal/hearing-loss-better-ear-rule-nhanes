@@ -9,10 +9,15 @@ from test_ear_weight import answers, group
 
 
 @pytest.mark.parametrize("shape", list(s.SHAPES))
-def test_every_shape_gives_the_better_ear_five_times_the_effect(shape: str) -> None:
-    """Near the rule share, a small change in the better ear counts five times as much."""
+def test_every_shape_gives_the_better_ear_five_times_the_effect(
+    shape: str,
+) -> None:
+    """At the rule's share, the better ear counts five times as much."""
     if shape == "square root" or shape.startswith("score curve"):
-        pytest.skip("these curve the two-ear score, so the ratio holds for slopes only")
+        pytest.skip(
+            "these shapes curve the two-ear score, so the ratio "
+            "holds for slopes only"
+        )
     low, high = np.array([40.0]), np.array([41.0])
     base = s.SHAPES[shape](low, low, 1 / 6)
     better = np.subtract(s.SHAPES[shape](high, low, 1 / 6), base).sum()
@@ -24,11 +29,18 @@ def test_every_shape_gives_the_better_ear_five_times_the_effect(shape: str) -> N
 def test_drawn_answers_match_the_modelled_shares(by_cutoff: bool) -> None:
     pilot = group(1, people=4000)
     level = answers(pilot, 1 / 6, 2)
-    world = s.World("straight line", 1 / 6, tinnitus=True, by_cutoff=by_cutoff)
+    world = s.World(
+        "straight line", 1 / 6, tinnitus=True, by_cutoff=by_cutoff
+    )
     odds = s.log_odds(world, pilot, level, pilot.table)
     assert (np.diff(odds, axis=1) <= 0).all()
     rng = np.random.default_rng(0)
-    drawn = np.mean([s.draw(odds, pilot.design.unit.astype(float), rng) > 0 for _ in range(20)])
+    drawn = np.mean(
+        [
+            s.draw(odds, pilot.design.unit.astype(float), rng) > 0
+            for _ in range(20)
+        ]
+    )
     assert drawn == pytest.approx((level > 0).mean(), abs=0.03)
 
 

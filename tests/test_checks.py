@@ -1,4 +1,4 @@
-"""Bad data must stop a run, with a message that names the file and the problem."""
+"""Bad data must stop a run and name the file and the problem."""
 
 import numpy as np
 import pandas as pd
@@ -14,13 +14,21 @@ def table(**columns: list[float]) -> pd.DataFrame:
 
 
 def test_a_repeated_person_is_refused() -> None:
-    with pytest.raises(DataCheckError, match="DEMO repeats 1 people, such as 7"):
-        checks.one_row_per_person(pd.DataFrame({"SEQN": [5.0, 7.0, 7.0]}), "DEMO")
+    with pytest.raises(
+        DataCheckError, match="DEMO repeats 1 people, such as 7"
+    ):
+        checks.one_row_per_person(
+            pd.DataFrame({"SEQN": [5.0, 7.0, 7.0]}), "DEMO"
+        )
 
 
 def test_a_row_without_a_person_is_refused() -> None:
-    with pytest.raises(DataCheckError, match="1 rows without a respondent number"):
-        checks.one_row_per_person(pd.DataFrame({"SEQN": [5.0, np.nan]}), "DEMO")
+    with pytest.raises(
+        DataCheckError, match="1 rows without a respondent number"
+    ):
+        checks.one_row_per_person(
+            pd.DataFrame({"SEQN": [5.0, np.nan]}), "DEMO"
+        )
 
 
 @pytest.mark.parametrize(
@@ -38,10 +46,17 @@ def test_a_row_without_a_person_is_refused() -> None:
         ("WTMECPRP", np.inf),
     ],
 )
-def test_a_value_outside_the_list_is_refused(column: str, value: float) -> None:
-    with pytest.raises(DataCheckError, match=f"{column} in FILE holds 1 unexpected"):
+def test_a_value_outside_the_list_is_refused(
+    column: str, value: float
+) -> None:
+    with pytest.raises(
+        DataCheckError, match=f"{column} in FILE holds 1 unexpected"
+    ):
         checks.allowed_values(
-            table(**{column: [5.0 if column.startswith("AUX") else 1.0, value]}), "FILE"
+            table(
+                **{column: [5.0 if column.startswith("AUX") else 1.0, value]}
+            ),
+            "FILE",
         )
 
 
@@ -60,7 +75,9 @@ def test_known_codes_and_gaps_in_answers_pass() -> None:
 
 @pytest.mark.parametrize("column", checks.COMPLETE)
 def test_design_columns_may_have_no_gaps(column: str) -> None:
-    with pytest.raises(DataCheckError, match=f"{column} in DEMO is missing for 1"):
+    with pytest.raises(
+        DataCheckError, match=f"{column} in DEMO is missing for 1"
+    ):
         checks.allowed_values(table(**{column: [1.0, np.nan]}), "DEMO")
 
 
@@ -78,7 +95,9 @@ def test_people_missing_from_the_demographics_file_are_refused() -> None:
 
 def test_adding_columns_keeps_everyone_once() -> None:
     people = pd.DataFrame({"SEQN": [3.0, 1.0, 2.0]})
-    joined = checks.add_columns(people, pd.DataFrame({"SEQN": [2.0], "x": [9.0]}), "AUQ")
+    joined = checks.add_columns(
+        people, pd.DataFrame({"SEQN": [2.0], "x": [9.0]}), "AUQ"
+    )
     assert joined["SEQN"].tolist() == [3.0, 1.0, 2.0]
     assert joined["x"].tolist()[2] == 9.0
     assert joined["x"].isna().sum() == 2

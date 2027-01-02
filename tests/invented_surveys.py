@@ -1,8 +1,9 @@
-"""Writes a small invented version of the three surveys, in the format of the real files.
+"""Writes a small invented version of the three surveys.
 
-Every person, hearing level and answer is random. The files use the real column names, codes and
-respondent ranges, so the whole path from file to conclusion can be tested without NHANES data.
-The expected values are worked out here with separate code, so they check the package.
+Every person, hearing level and answer is random. The files use the real
+column names, codes and respondent ranges, so the whole path from file
+to conclusion can be tested without NHANES data. The expected values are
+worked out here with separate code, so they check the package.
 """
 
 import json
@@ -21,7 +22,8 @@ PEOPLE = 2400
 FIRST_TONES = ("500", "1K1", "2K", "3K", "4K", "6K", "8K")
 RETESTS = ("5C", "1K1", "2K", "3K", "4K", "6K", "8K")
 NO_RESPONSE, NOT_OBTAINED = 666.0, 888.0
-EFFECT = 0.08  # log odds of more frequent frustration per dB, from 0 dB upwards
+# Log odds of more frequent frustration per dB, from 0 dB upwards.
+EFFECT = 0.08
 
 
 @dataclass(frozen=True)
@@ -55,39 +57,58 @@ class Truth:
 
     @property
     def score_zero(self) -> int:
-        """Return how many people in the group average 25 dB or better in both ears."""
-        return sum(w <= 25 for w, kept in zip(self.worse, self.in_group, strict=True) if kept)
+        """Count people in the group with both ears at 25 dB or less."""
+        return sum(
+            w <= 25
+            for w, kept in zip(self.worse, self.in_group, strict=True)
+            if kept
+        )
 
 
 def _write(table: pd.DataFrame, path: Path) -> None:
-    pyreadstat.write_xport(table, str(path), file_format_version=5, table_name="INVENTED")
+    pyreadstat.write_xport(
+        table, str(path), file_format_version=5, table_name="INVENTED"
+    )
 
 
 def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
-    """Write the three files of one survey and return what they contain."""
+    """Write the files of one survey and return what they contain."""
     rng = np.random.default_rng(seed)
     layout = LAYOUTS[survey]
     person = layout.first_person + np.arange(PEOPLE, dtype=float)
     low, high = layout.youngest_tested, layout.oldest_tested
-    age = np.where(rng.random(PEOPLE) < 0.7, rng.integers(low, high + 1, PEOPLE), 0.0)
+    age = np.where(
+        rng.random(PEOPLE) < 0.7, rng.integers(low, high + 1, PEOPLE), 0.0
+    )
     age = np.where(age == 0, rng.integers(0, 81, PEOPLE), age).astype(float)
     examined = rng.random(PEOPLE) < 0.95
     weight = np.where(examined, rng.uniform(5e3, 2e5, PEOPLE).round(2), 0.0)
 
     usual = rng.normal(5, 7, PEOPLE) + 0.35 * np.clip(age - 20, 0, None)
     ear = usual[:, None] + rng.normal(0, 8, (PEOPLE, 2))
-    level = ear[:, None, :] + rng.normal(0, 5, (PEOPLE, 7, 2)) + np.linspace(0, 10, 7)[:, None]
+    level = (
+        ear[:, None, :]
+        + rng.normal(0, 5, (PEOPLE, 7, 2))
+        + np.linspace(0, 10, 7)[:, None]
+    )
     first = np.clip(5 * np.round(level / 5), -10, 110)
-    again = np.clip(first - rng.choice([0.0, 5.0, 10.0], first.shape), -10, 110)
+    again = np.clip(
+        first - rng.choice([0.0, 5.0, 10.0], first.shape), -10, 110
+    )
     gap = first - first[:, :, ::-1]
     called = gap >= np.array([25, 25, 40, 40, 40, 40, 40])[:, None]
     again = np.where(called & (rng.random(first.shape) < 0.55), again, np.nan)
     chance = rng.random(first.shape)
-    first = np.where(chance < 0.004, NOT_OBTAINED, np.where(chance > 0.998, NO_RESPONSE, first))
+    first = np.where(
+        chance < 0.004,
+        NOT_OBTAINED,
+        np.where(chance > 0.998, NO_RESPONSE, first),
+    )
     untested_ear = rng.random((PEOPLE, 2)) < 0.03
     first = np.where(untested_ear[:, None, :], np.nan, first)
     again = np.where(untested_ear[:, None, :], np.nan, again)
-    blank = rng.random(PEOPLE) < 0.1  # due a test that was never done, as in the real files
+    # Due a test that was never done, as in the real files.
+    blank = rng.random(PEOPLE) < 0.1
     first[blank] = again[blank] = np.nan
     due = examined & (age >= low) & (age <= high)
     tested = due & ~np.isnan(first).all(axis=(1, 2))
@@ -103,7 +124,9 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     asked = age >= 20
 
     def answer(yes: float) -> np.ndarray:
-        value = rng.choice([1.0, 2.0, 9.0], PEOPLE, p=[yes, 0.995 - yes, 0.005])
+        value = rng.choice(
+            [1.0, 2.0, 9.0], PEOPLE, p=[yes, 0.995 - yes, 0.005]
+        )
         return np.where(asked, value, np.nan)
 
     _write(
@@ -111,7 +134,8 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
             {
                 "SEQN": person,
                 survey.weight: weight,
-                "SDMVSTRA": layout.first_stratum + np.arange(PEOPLE) % layout.strata,
+                "SDMVSTRA": layout.first_stratum
+                + np.arange(PEOPLE) % layout.strata,
                 "SDMVPSU": 1.0 + np.arange(PEOPLE) // layout.strata % 2,
                 "RIDAGEYR": age,
                 "RIAGENDR": rng.integers(1, 3, PEOPLE).astype(float),
@@ -119,18 +143,30 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         ),
         folder / f"{survey.demographics}.xpt",
     )
-    questions = {"SEQN": person, survey.device: answer(0.03), "AUQ191": answer(0.15)}
+    questions = {
+        "SEQN": person,
+        survey.device: answer(0.03),
+        "AUQ191": answer(0.15),
+    }
     if survey.asked_infections:
         questions["AUQ136"] = answer(0.2)
     questions["AUQ110"] = np.where(asked, 5 - frustration, np.nan)
-    _write(pd.DataFrame(questions)[age >= 1], folder / f"{survey.questions}.xpt")
+    _write(
+        pd.DataFrame(questions)[age >= 1], folder / f"{survey.questions}.xpt"
+    )
     readings = {
         f"{stem}{tone}{side}": values[:, i, j]
-        for stem, tones, values in (("AUXU", FIRST_TONES, first), ("AUXR", RETESTS, again))
+        for stem, tones, values in (
+            ("AUXU", FIRST_TONES, first),
+            ("AUXR", RETESTS, again),
+        )
         for i, tone in enumerate(tones)
         for j, side in enumerate("RL")
     }
-    _write(pd.DataFrame({"SEQN": person, **readings})[due], folder / f"{survey.hearing_tests}.xpt")
+    _write(
+        pd.DataFrame({"SEQN": person, **readings})[due],
+        folder / f"{survey.hearing_tests}.xpt",
+    )
     return Truth(
         person[examined].tolist(),
         int(tested.sum()),
@@ -142,14 +178,22 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
 
 
 def write_project(root: Path) -> dict[str, Truth]:
-    """Write all three surveys, their checksums and a draft plan, as the repository has them."""
+    """Write three surveys, their checksums and a draft plan."""
     folder, docs = root / "data" / "nhanes", root / "docs"
     folder.mkdir(parents=True)
     docs.mkdir()
     truths = {
-        survey.name: write_survey(survey, folder, seed) for seed, survey in enumerate(LAYOUTS)
+        survey.name: write_survey(survey, folder, seed)
+        for seed, survey in enumerate(LAYOUTS)
     }
-    entries = {p.name: {"sha256": file_digest(p)} for p in sorted(folder.glob("*.xpt"))}
-    (docs / "data_files.json").write_text(json.dumps({"files": entries}), encoding="utf-8")
-    (docs / "ANALYSIS_PLAN.md").write_text("invented plan\n", encoding="utf-8")
+    entries = {
+        p.name: {"sha256": file_digest(p)}
+        for p in sorted(folder.glob("*.xpt"))
+    }
+    (docs / "data_files.json").write_text(
+        json.dumps({"files": entries}), encoding="utf-8"
+    )
+    (docs / "ANALYSIS_PLAN.md").write_text(
+        "invented plan\n", encoding="utf-8"
+    )
     return truths

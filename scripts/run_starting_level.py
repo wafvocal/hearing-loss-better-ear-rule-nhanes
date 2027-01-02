@@ -1,7 +1,8 @@
-"""Runs the main test on the pilot, then on invented answers for the confirmation surveys.
+"""Runs the main test on pilot answers and on invented ones.
 
-Writes results/starting_level.json. Each world is run the same number of times, and every run ends
-in one conclusion per survey, including a failed fit.
+Writes results/starting_level.json. Each world is run the same number of
+times, and every run ends in one conclusion per survey, including a
+failed fit.
 """
 
 import os
@@ -22,8 +23,12 @@ from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
 from run_simulations import RULE, prepare, save_runs
 
-MATCHED = World("score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True)
-WORLDS = (  # the first three have no effect of the formula's tones below 25 dB
+MATCHED = World(
+    "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True
+)
+# The first three have no effect of the formula's tones below 25 dB, and
+# the last repeats the third with HIGH_TONE_ERROR.
+WORLDS = (
     World("score curve", RULE, tinnitus=True),
     World("starts at 35 dB", RULE, tinnitus=True),
     World("score curve", RULE, tinnitus=True, high_tones=True),
@@ -31,17 +36,21 @@ WORLDS = (  # the first three have no effect of the formula's tones below 25 dB
     World("ear curve", RULE, tinnitus=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True, by_cutoff=True),
-    MATCHED,  # gives invented pilots like the real one
+    # The next world gives invented pilots like the real one.
+    MATCHED,
     replace(MATCHED, strength=0.5),
-    World("score curve", RULE, tinnitus=True, high_tones=True),  # again, with HIGH_TONE_ERROR
+    World("score curve", RULE, tinnitus=True, high_tones=True),
 )
-HIGH_TONE_ERROR = {len(WORLDS) - 1: 5.0}  # dB of random error added to 4 to 8 kHz in the analysis
+# Random error in dB added to 4 to 8 kHz in the analysis.
+HIGH_TONE_ERROR = {len(WORLDS) - 1: 5.0}
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
 
 
-def with_error(group: ear_weight.Group, index: int, rng: np.random.Generator) -> ear_weight.Group:
-    """Return the survey as analyzed, with random error in the high tones if the world has any."""
+def with_error(
+    group: ear_weight.Group, index: int, rng: np.random.Generator
+) -> ear_weight.Group:
+    """Return the survey, with random error in the high tones if set."""
     size = HIGH_TONE_ERROR.get(index, 0.0)
     if size == 0:
         return group
@@ -53,7 +62,7 @@ def with_error(group: ear_weight.Group, index: int, rng: np.random.Generator) ->
 
 
 def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
-    """Run one block of one world and count what each survey concludes."""
+    """Run one block of a world and count each survey's conclusions."""
     index, part = task
     pilot, level, groups = prepare()
     rng = np.random.default_rng([FIRST_SEED, index, part])
@@ -63,22 +72,32 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
         count: dict[str, float] = defaultdict(float)
         for _ in range(BLOCK):
             answers = draw(odds, group.design.unit.astype(float), rng)
-            found = starting_level.evaluate(with_error(group, index, rng), answers)
+            found = starting_level.evaluate(
+                with_error(group, index, rng), answers
+            )
             count[found.conclusion.value] += 1
             for name in ("main", "adjusted"):
                 estimate: Estimate | None = getattr(found, name)
-                count[f"{name} above"] += estimate is not None and estimate.above
-                count[f"{name} below"] += estimate is not None and estimate.below
+                count[f"{name} above"] += (
+                    estimate is not None and estimate.above
+                )
+                count[f"{name} below"] += (
+                    estimate is not None and estimate.below
+                )
                 count[f"{name} fitted"] += estimate is not None
-                count[f"{name} total"] += 0.0 if estimate is None else estimate.value
+                count[f"{name} total"] += (
+                    0.0 if estimate is None else estimate.value
+                )
         counts.append(dict(count))
     return index, counts
 
 
 def describe(estimate: Estimate) -> dict[str, float]:
-    """Return an estimate as an odds ratio per 10 dB with its 95% interval."""
+    """Return an odds ratio per 10 dB with its 95% interval."""
     spread = estimate.limit * estimate.error
-    low, middle, high = np.exp([estimate.value - spread, estimate.value, estimate.value + spread])
+    low, middle, high = np.exp(
+        [estimate.value - spread, estimate.value, estimate.value + spread]
+    )
     return {
         "odds_ratio": middle,
         "low": low,
@@ -89,7 +108,7 @@ def describe(estimate: Estimate) -> dict[str, float]:
 
 
 def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
-    """Return the pilot estimates and the figures that describe adults with a score of zero."""
+    """Return the pilot estimates for adults with a score of zero."""
     table = group.table
     known = table["included"].to_numpy(bool) & np.isfinite(level)
     zero = scores_zero(table).to_numpy(bool) & known
@@ -117,9 +136,13 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
     }
     for low, high in BANDS:
         among = (
-            zero & table["worse"].gt(low).to_numpy(bool) & table["worse"].le(high).to_numpy(bool)
+            zero
+            & table["worse"].gt(low).to_numpy(bool)
+            & table["worse"].le(high).to_numpy(bool)
         )
-        result["ever_frustrated_by_worse_ear_level"][f"{low} to {high} dB"] = {
+        result["ever_frustrated_by_worse_ear_level"][
+            f"{low} to {high} dB"
+        ] = {
             "people": int(among.sum()),
             "ever": share(ever, among),
             "half the time or more": share(often, among),
@@ -145,8 +168,12 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
 def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
     """Run the pilot and the simulations."""
     pilot, level, groups = prepare()
-    totals: list[list[dict[str, float]]] = [[defaultdict(float) for _ in groups] for _ in WORLDS]
-    tasks = [(i, part) for part in range(runs // BLOCK) for i in range(len(WORLDS))]
+    totals: list[list[dict[str, float]]] = [
+        [defaultdict(float) for _ in groups] for _ in WORLDS
+    ]
+    tasks = [
+        (i, part) for part in range(runs // BLOCK) for i in range(len(WORLDS))
+    ]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for index, counts in pool.map(block, tasks):
             for total, count in zip(totals[index], counts, strict=True):
@@ -154,16 +181,31 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
                     total[name] += value
     simulated = []
     failed = 0
-    for index, (world, by_survey) in enumerate(zip(WORLDS, totals, strict=True)):
-        for survey, total in zip(surveys.CONFIRMATION, by_survey, strict=True):
-            ended = sum(total.get(c.value, 0) for c in starting_level.Conclusion)
+    for index, (world, by_survey) in enumerate(
+        zip(WORLDS, totals, strict=True)
+    ):
+        for survey, total in zip(
+            surveys.CONFIRMATION, by_survey, strict=True
+        ):
+            ended = sum(
+                total.get(c.value, 0) for c in starting_level.Conclusion
+            )
             if ended != runs:
-                raise RuntimeError(survey.name)  # every run must end in one conclusion
+                raise RuntimeError(
+                    survey.name
+                )  # every run must end in one conclusion
             typical = {
-                name: float(np.exp(total.pop(f"{name} total") / total.pop(f"{name} fitted")))
+                name: float(
+                    np.exp(
+                        total.pop(f"{name} total")
+                        / total.pop(f"{name} fitted")
+                    )
+                )
                 for name in ("main", "adjusted")
             }
-            counts = {name: int(value) for name, value in sorted(total.items())}
+            counts = {
+                name: int(value) for name, value in sorted(total.items())
+            }
             failed += counts.get(starting_level.Conclusion.FAILED.value, 0)
             entry = {
                 "survey": survey.name,
@@ -174,7 +216,9 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
             simulated.append({**entry, "counts": counts})
     result = {
         "pilot": pilot_result(pilot, level),
-        "people_scoring_zero": {g.survey.name: int(scores_zero(g.table).sum()) for g in groups},
+        "people_scoring_zero": {
+            g.survey.name: int(scores_zero(g.table).sum()) for g in groups
+        },
         "runs": runs,
         "first_seed": FIRST_SEED,
         "simulated": simulated,

@@ -1,10 +1,11 @@
-"""Checks the planned prediction comparison on invented answers, then tries it on the pilot.
+"""Tries the planned prediction test on invented and pilot answers.
 
-The models are trained once on the real 2011-12 answers, as the plan asks. Each run invents answers
-for the two later surveys from a known truth and scores the trained models on them. A second check
-asks which invented truths give pilot results like the real ones. Writes
-results/prediction_design.json. The pilot part uses five folds of whole sampling units and is
-exploratory.
+The models are trained once on the real 2011-12 answers, as the plan
+asks. Each run invents answers for the two later surveys from a known
+truth and scores the trained models on them. A second check asks which
+invented truths give pilot results like the real ones. Writes
+results/prediction_design.json. The pilot part uses five folds of whole
+sampling units and is exploratory.
 """
 
 import itertools
@@ -39,9 +40,16 @@ REFERENCE, CHALLENGER = "25 dB, 5:1", "average and gap, 6 terms"
 NO_HEARING, NOTHING = "sex and age only", "no predictors"
 BANDS = (-10.0, 10.0, 20.0, 30.0, 45.0, 120.0)
 WIDE_BANDS = (-10.0, 15.0, 35.0, 120.0)
-AS_IN_PILOT = World("score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True)
-WORLDS = {  # each truth, and a shift in overall frustration after the pilot, in log odds
-    "hearing has no effect": (World("ear curve", RULE, tinnitus=True, strength=0.0), 0.0),
+AS_IN_PILOT = World(
+    "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True
+)
+# Each truth, and a shift in overall frustration after the pilot, in log
+# odds.
+WORLDS = {
+    "hearing has no effect": (
+        World("ear curve", RULE, tinnitus=True, strength=0.0),
+        0.0,
+    ),
     "25 dB, 5:1": (World("score curve", RULE, tinnitus=True), 0.0),
     "25 dB, 5:1, and high tones": (
         World("score curve", RULE, tinnitus=True, high_tones=True),
@@ -49,17 +57,27 @@ WORLDS = {  # each truth, and a shift in overall frustration after the pilot, in
     ),
     "25 dB, equal ears": (World("score curve", 0.5, tinnitus=True), 0.0),
     "15 dB, 5:1": (World("score curve from 15 dB", RULE, tinnitus=True), 0.0),
-    "15 dB, equal ears": (World("score curve from 15 dB", 0.5, tinnitus=True), 0.0),
+    "15 dB, equal ears": (
+        World("score curve from 15 dB", 0.5, tinnitus=True),
+        0.0,
+    ),
     "as in the pilot": (AS_IN_PILOT, 0.0),
     "as in the pilot, half the effect": (
         World(
-            "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True, strength=0.5
+            "score curve and a rise from 10 dB",
+            RULE,
+            tinnitus=True,
+            high_tones=True,
+            strength=0.5,
         ),
         0.0,
     ),
     "as in the pilot, more frustration": (AS_IN_PILOT, 0.4),
     "as in the pilot, less frustration": (AS_IN_PILOT, -0.4),
-    "gradual from 10 dB, 5:1": (World("ear curve", RULE, tinnitus=True, high_tones=True), 0.0),
+    "gradual from 10 dB, 5:1": (
+        World("ear curve", RULE, tinnitus=True, high_tones=True),
+        0.0,
+    ),
     "gradual from 10 dB, equal ears": (
         World("ear curve", 0.5, tinnitus=True, high_tones=True),
         0.0,
@@ -69,14 +87,22 @@ BLOCK, FIRST_SEED, FOLDS, PILOT_BLOCK = 50, 80_000, 5, 10
 
 
 def segments(level: Floats, edges: tuple[float, ...]) -> list[Floats]:
-    """Return straight segments of a hearing level, in units of 10 dB."""
-    return [(np.clip(level, low, high) - low) / 10 for low, high in itertools.pairwise(edges)]
+    """Return straight segments of a hearing level, per 10 dB."""
+    return [
+        (np.clip(level, low, high) - low) / 10
+        for low, high in itertools.pairwise(edges)
+    ]
 
 
 def models(table: pd.DataFrame) -> dict[str, Floats]:
-    """Return the columns of every model; all of them include sex and age."""
-    better, worse = table["better"].to_numpy(float), table["worse"].to_numpy(float)
-    decades = (np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45) / 10
+    """Return the columns of every model, each with sex and age."""
+    better, worse = (
+        table["better"].to_numpy(float),
+        table["worse"].to_numpy(float),
+    )
+    decades = (
+        np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45
+    ) / 10
     shared = [table["male"].to_numpy(float), decades, decades**2]
     middle, gap = (better + worse) / 2, (worse - better) / 10
     formulas = {
@@ -86,28 +112,39 @@ def models(table: pd.DataFrame) -> dict[str, Floats]:
     hearing = {
         NO_HEARING: [],
         **formulas,
-        "25 dB, free ear weight": [*formulas[REFERENCE], impairment(worse) / 10],
-        "each ear, 10 terms": segments(better, BANDS) + segments(worse, BANDS),
+        "25 dB, free ear weight": [
+            *formulas[REFERENCE],
+            impairment(worse) / 10,
+        ],
+        "each ear, 10 terms": segments(better, BANDS)
+        + segments(worse, BANDS),
         CHALLENGER: [*segments(middle, BANDS), gap],
         "average and gap, 4 terms": [*segments(middle, WIDE_BANDS), gap],
     }
-    return {name: np.column_stack(shared + terms) for name, terms in hearing.items()}
+    return {
+        name: np.column_stack(shared + terms)
+        for name, terms in hearing.items()
+    }
 
 
-def losses(terms: Floats, beta: Floats, cutoffs: Floats, level: Floats) -> Floats:
-    """Return each person's ranked probability score, where lower is better."""
+def losses(
+    terms: Floats, beta: Floats, cutoffs: Floats, level: Floats
+) -> Floats:
+    """Return each person's ranked probability score (low is good)."""
     if not np.isfinite(level).all():
         msg = "Every scored person needs an answer."
         raise ValueError(msg)
     above = 1 / (1 + np.exp(-((terms @ beta)[:, None] - cutoffs[None, :])))
-    scores: Floats = ((above - (level[:, None] > np.arange(4))) ** 2).mean(axis=1)
+    scores: Floats = ((above - (level[:, None] > np.arange(4))) ** 2).mean(
+        axis=1
+    )
     return scores
 
 
 def survey_mean(
     design: Design, values: Floats, include: NDArray[np.bool_] | None = None
 ) -> tuple[Floats, Floats]:
-    """Return the survey means of some columns and their covariance from sampling-unit totals."""
+    """Return the survey means of some columns and their covariance."""
     keep = np.ones(len(values), dtype=bool) if include is None else include
     if not np.isfinite(values[keep]).all():
         msg = "Every included person needs a value."
@@ -117,7 +154,9 @@ def survey_mean(
     mean = weight @ filled / weight.sum()
     strata = design.stratum_of_units()
     totals = np.zeros((len(strata), values.shape[1]))
-    np.add.at(totals, design.unit, weight[:, None] * (filled - mean) / weight.sum())
+    np.add.at(
+        totals, design.unit, weight[:, None] * (filled - mean) / weight.sum()
+    )
     covariance = np.zeros((values.shape[1], values.shape[1]))
     for stratum in np.unique(strata):
         rows = totals[strata == stratum]
@@ -130,17 +169,20 @@ def survey_mean(
 
 
 def limit_of(design: Design) -> float:
-    """Return the one-sided 2.5% limit of the t distribution for a survey design."""
+    """Return the one-sided 2.5% limit of t for a survey design."""
     return float(stats.t.ppf(1 - ALPHA, design.degrees_of_freedom()))
 
 
 def share_kept(
     mean: Floats, covariance: Floats, limit: float
 ) -> tuple[float, float, float] | None:
-    """Return the share of the challenger's improvement that the score keeps, by Fieller's method.
+    """Return the share of the improvement that the score keeps.
 
-    The inputs describe the score's and the challenger's improvement over sex and age. The share is
-    missing unless the challenger's improvement is above zero beyond the limit.
+    The interval comes from Fieller's method.
+
+    The inputs describe the score's and the challenger's improvement
+    over sex and age. The share is missing unless the challenger's
+    improvement is above zero beyond the limit.
     """
     top, bottom = mean
     a = bottom**2 - limit**2 * covariance[1, 1]
@@ -154,14 +196,22 @@ def share_kept(
 
 @cache
 def stored() -> tuple[Any, ...]:
-    """Return the pilot, the later surveys and the models trained on the real pilot answers."""
+    """Return the surveys and the models trained on the real pilot."""
     pilot, level, groups = prepare()
     known = pilot.table["included"].to_numpy(bool) & np.isfinite(level)
     columns = models(pilot.table)
     fits = {
-        name: fit_ordinal(terms, level, pilot.design, known) for name, terms in columns.items()
+        name: fit_ordinal(terms, level, pilot.design, known)
+        for name, terms in columns.items()
     }
-    return pilot, level, known, groups, [models(g.table) for g in groups], fits
+    return (
+        pilot,
+        level,
+        known,
+        groups,
+        [models(g.table) for g in groups],
+        fits,
+    )
 
 
 @cache
@@ -173,12 +223,17 @@ def truth(name: str, survey: int) -> Floats:
     return odds
 
 
-def score_once(name: str, survey: int, rng: np.random.Generator) -> dict[str, Any]:
+def score_once(
+    name: str, survey: int, rng: np.random.Generator
+) -> dict[str, Any]:
     """Invent one later survey and score the stored models on it."""
     _, _, _, groups, columns, fits = stored()
     group = groups[survey]
     level = draw(truth(name, survey), group.design.unit.astype(float), rng)
-    loss = {m: losses(columns[survey][m], f.beta, f.thresholds, level) for m, f in fits.items()}
+    loss = {
+        m: losses(columns[survey][m], f.beta, f.thresholds, level)
+        for m, f in fits.items()
+    }
     others = [m for m in fits if m != REFERENCE]
     zero = group.table["worse"].to_numpy(float) <= LOW_FENCE
     gains = [loss[REFERENCE] - loss[m] for m in others]
@@ -201,15 +256,19 @@ def score_once(name: str, survey: int, rng: np.random.Generator) -> dict[str, An
     }
 
 
-def score_block(task: tuple[str, int]) -> tuple[str, list[list[dict[str, Any]]]]:
+def score_block(
+    task: tuple[str, int],
+) -> tuple[str, list[list[dict[str, Any]]]]:
     """Score one block of invented surveys for one setting."""
     name, part = task
     rng = np.random.default_rng([FIRST_SEED, list(WORLDS).index(name), part])
-    return name, [[score_once(name, s, rng) for s in (0, 1)] for _ in range(BLOCK)]
+    return name, [
+        [score_once(name, s, rng) for s in (0, 1)] for _ in range(BLOCK)
+    ]
 
 
 def summary(runs: list[dict[str, Any]]) -> dict[str, Any]:
-    """Return how often each outcome of the decision table was reached."""
+    """Return how often each row of the decision table was reached."""
     above = {m: [r["t"][m] > r["limit"] for r in runs] for m in runs[0]["t"]}
     below = {m: [r["t"][m] < -r["limit"] for r in runs] for m in runs[0]["t"]}
     passed = [r["main"] is True for r in runs]
@@ -217,12 +276,16 @@ def summary(runs: list[dict[str, Any]]) -> dict[str, Any]:
     return {
         "gain_above_zero": {m: float(np.mean(v)) for m, v in above.items()},
         "gain_below_zero": {m: float(np.mean(v)) for m, v in below.items()},
-        "mean_gain": {m: float(np.mean([r["gain"][m] for r in runs])) for m in above},
+        "mean_gain": {
+            m: float(np.mean([r["gain"][m] for r in runs])) for m in above
+        },
         "main_test_passes": float(np.mean(passed)),
         "main_test_failed_fits": sum(r["main"] is None for r in runs),
         "claim": float(np.mean(np.logical_and(passed, above[CHALLENGER]))),
         "share_kept_is_shown": len(kept) / len(runs),
-        "typical_share_kept": float(np.median([k[0] for k in kept])) if kept else None,
+        "typical_share_kept": float(np.median([k[0] for k in kept]))
+        if kept
+        else None,
         "typical_width_of_its_interval": (
             float(np.median([k[2] - k[1] for k in kept])) if kept else None
         ),
@@ -232,7 +295,11 @@ def summary(runs: list[dict[str, Any]]) -> dict[str, Any]:
 def cross_validated(
     level: Floats, folds: NDArray[np.int64], names: tuple[str, ...]
 ) -> dict[str, Floats]:
-    """Return each person's error from models trained without that person's sampling unit."""
+    """Return each person's error from models that never saw them.
+
+    Training leaves out the whole fold that holds the person's sampling
+    unit.
+    """
     pilot, _, known, *_ = stored()
     fold = folds[pilot.design.unit]
     columns = models(pilot.table)
@@ -242,12 +309,20 @@ def cross_validated(
         for name in names:
             if name == NOTHING:
                 weight, answers = pilot.design.weight[train], level[train]
-                share = np.array([np.average(answers > c, weights=weight) for c in range(4)])
+                share = np.array(
+                    [
+                        np.average(answers > c, weights=weight)
+                        for c in range(4)
+                    ]
+                )
                 fitted = np.zeros(1), np.log((1 - share) / share)
                 terms = np.zeros((int(held.sum()), 1))
             else:
                 fit = fit_ordinal(columns[name], level, pilot.design, train)
-                fitted, terms = (fit.beta, fit.thresholds), columns[name][held]
+                fitted, terms = (
+                    (fit.beta, fit.thresholds),
+                    columns[name][held],
+                )
             result[name][held] = losses(terms, *fitted, level[held])
     return result
 
@@ -258,16 +333,22 @@ def folds_of(rng: np.random.Generator) -> NDArray[np.int64]:
 
 
 def pilot_split(split: int) -> dict[str, Any]:
-    """Return each model's gain over the formula on the real pilot for one way to form folds."""
+    """Return each model's pilot gain for one way to form folds."""
     pilot, level, known, *_ = stored()
     names = (*models(pilot.table), NOTHING)
-    loss = cross_validated(level, folds_of(np.random.default_rng([FIRST_SEED, split])), names)
+    loss = cross_validated(
+        level, folds_of(np.random.default_rng([FIRST_SEED, split])), names
+    )
     zero = pilot.table["worse"].to_numpy(float) <= LOW_FENCE
     others = [m for m in names if m != REFERENCE]
     gain = np.column_stack([loss[REFERENCE] - loss[m] for m in others])
     inside, outside = (np.where(f[:, None], gain, 0.0) for f in (zero, ~zero))
     limit, result = limit_of(pilot.design), {}
-    for label, values in (("all", gain), ("zero scores", inside), ("other scores", outside)):
+    for label, values in (
+        ("all", gain),
+        ("zero scores", inside),
+        ("other scores", outside),
+    ):
         mean, covariance = survey_mean(pilot.design, values, known)
         error = np.sqrt(np.diag(covariance))
         result[label] = {
@@ -278,9 +359,13 @@ def pilot_split(split: int) -> dict[str, Any]:
             }
             for i, m in enumerate(others)
         }
-    hearing = np.column_stack([loss[NO_HEARING] - loss[m] for m in (REFERENCE, CHALLENGER)])
+    hearing = np.column_stack(
+        [loss[NO_HEARING] - loss[m] for m in (REFERENCE, CHALLENGER)]
+    )
     mean, covariance = survey_mean(pilot.design, hearing, known)
-    error_of_score = survey_mean(pilot.design, loss[REFERENCE][:, None], known)[0][0]
+    error_of_score = survey_mean(
+        pilot.design, loss[REFERENCE][:, None], known
+    )[0][0]
     return {
         "gains": result,
         "kept": share_kept(mean, covariance, limit),
@@ -288,18 +373,32 @@ def pilot_split(split: int) -> dict[str, Any]:
     }
 
 
-def pilot_trial(pool: ProcessPoolExecutor, splits: int = 20) -> dict[str, Any]:
-    """Return the pilot gains averaged over several ways to form folds, and the first in full."""
+def pilot_trial(
+    pool: ProcessPoolExecutor, splits: int = 20
+) -> dict[str, Any]:
+    """Return the pilot gains over several ways to form folds.
+
+    The first way is reported in full, and the others as averages.
+    """
     found = list(pool.map(pilot_split, range(splits)))
     average = {
-        label: {m: float(np.mean([f["gains"][label][m]["gain"] for f in found])) for m in every}
+        label: {
+            m: float(np.mean([f["gains"][label][m]["gain"] for f in found]))
+            for m in every
+        }
         for label, every in found[0]["gains"].items()
     }
     spread = {
-        m: [fn(f["gains"]["all"][m]["gain"] for f in found) for fn in (min, max)]
+        m: [
+            fn(f["gains"]["all"][m]["gain"] for f in found)
+            for fn in (min, max)
+        ]
         for m in found[0]["gains"]["all"]
     }
-    without, challenger = average["all"][NO_HEARING], average["all"][CHALLENGER]
+    without, challenger = (
+        average["all"][NO_HEARING],
+        average["all"][CHALLENGER],
+    )
     return {
         "splits": splits,
         "average": average,
@@ -310,43 +409,72 @@ def pilot_trial(pool: ProcessPoolExecutor, splits: int = 20) -> dict[str, Any]:
 
 
 def like_pilot(task: tuple[str, int]) -> tuple[str, list[list[float]]]:
-    """Return what the pilot analyses find when the pilot answers are invented."""
+    """Return what the pilot analyses find in invented answers."""
     name, part = task
     pilot, real, known, *_ = stored()
-    rng = np.random.default_rng([FIRST_SEED, 1, list(WORLDS).index(name), part])
+    rng = np.random.default_rng(
+        [FIRST_SEED, 1, list(WORLDS).index(name), part]
+    )
     odds = np.nan_to_num(log_odds(WORLDS[name][0], pilot, real, pilot.table))
     found = []
     for _ in range(PILOT_BLOCK):
-        answers = np.where(known, draw(odds, pilot.design.unit.astype(float), rng), np.nan)
+        answers = np.where(
+            known, draw(odds, pilot.design.unit.astype(float), rng), np.nan
+        )
         names = (NO_HEARING, REFERENCE, CHALLENGER)
         loss = cross_validated(answers, folds_of(rng), names)
-        mean = survey_mean(pilot.design, np.column_stack([loss[m] for m in names]), known)[0]
-        effects = [hearing_effect(pilot, answers, adjusted=a).value for a in (False, True)]
+        mean = survey_mean(
+            pilot.design, np.column_stack([loss[m] for m in names]), known
+        )[0]
+        effects = [
+            hearing_effect(pilot, answers, adjusted=a).value
+            for a in (False, True)
+        ]
         found.append([*effects, mean[0] - mean[1], mean[1] - mean[2]])
     return name, found
 
 
-def main(runs: int, pilot_runs: int = 200) -> tuple[dict[str, Any], dict[str, int]]:
+def main(
+    runs: int, pilot_runs: int = 200
+) -> tuple[dict[str, Any], dict[str, int]]:
     """Run the simulations and the pilot trial."""
-    scored: dict[str, list[list[dict[str, Any]]]] = {name: [] for name in WORLDS}
-    resembling: dict[str, list[list[float]]] = {n: [] for n, (_, s) in WORLDS.items() if s == 0}
+    scored: dict[str, list[list[dict[str, Any]]]] = {
+        name: [] for name in WORLDS
+    }
+    resembling: dict[str, list[list[float]]] = {
+        n: [] for n, (_, s) in WORLDS.items() if s == 0
+    }
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for name, results in pool.map(
-            score_block, [(n, part) for part in range(runs // BLOCK) for n in WORLDS]
+            score_block,
+            [(n, part) for part in range(runs // BLOCK) for n in WORLDS],
         ):
             scored[name] += results
         for name, found in pool.map(
-            like_pilot, [(n, p) for p in range(pilot_runs // PILOT_BLOCK) for n in resembling]
+            like_pilot,
+            [
+                (n, p)
+                for p in range(pilot_runs // PILOT_BLOCK)
+                for n in resembling
+            ],
         ):
             resembling[name] += found
         pilot = pilot_trial(pool)
-    labels = ("odds_ratio_main", "odds_ratio_adjusted", "gain_of_the_score", "challenger_gain")
+    labels = (
+        "odds_ratio_main",
+        "odds_ratio_adjusted",
+        "gain_of_the_score",
+        "challenger_gain",
+    )
     result = {
         "runs": runs,
         "pilot_runs": pilot_runs,
         "first_seed": FIRST_SEED,
         "simulated": {
-            survey.name: {name: summary([run[i] for run in scored[name]]) for name in WORLDS}
+            survey.name: {
+                name: summary([run[i] for run in scored[name]])
+                for name in WORLDS
+            }
             for i, survey in enumerate(surveys.CONFIRMATION)
         },
         "invented_pilots": {
@@ -357,7 +485,10 @@ def main(runs: int, pilot_runs: int = 200) -> tuple[dict[str, Any], dict[str, in
                     "to": float(change(np.quantile(values, 0.975))),
                 }
                 for label, values, change in zip(
-                    labels, np.array(found).T, (np.exp, np.exp, float, float), strict=True
+                    labels,
+                    np.array(found).T,
+                    (np.exp, np.exp, float, float),
+                    strict=True,
                 )
             }
             for name, found in resembling.items()

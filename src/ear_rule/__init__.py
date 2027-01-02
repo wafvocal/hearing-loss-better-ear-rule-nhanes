@@ -1,1 +1,1 @@
-"""Tests the 5:1 better-ear rule against self-reported hearing difficulty in NHANES."""
+"""Tests what the AMA hearing score misses about frustration."""

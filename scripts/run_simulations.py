@@ -25,24 +25,39 @@ WORLDS = [
     *(World(shape, RULE) for shape in EAR_WEIGHT_SHAPES),
     World("score curve", RULE, by_cutoff=True),
     *(World(shape, RULE, tinnitus=True) for shape in CURVES),
-    *(World(shape, share, tinnitus=True) for share in (0.35, 0.5, 0.75) for shape in CURVES),
+    *(
+        World(shape, share, tinnitus=True)
+        for share in (0.35, 0.5, 0.75)
+        for shape in CURVES
+    ),
 ]
 FIRST_SEED = 2027
 BLOCK = 50
-FULL = 1000  # runs per setting behind every quoted figure; fewer runs count as a trial
+# Runs per setting behind every quoted figure. Fewer runs are a trial.
+FULL = 1000
 
 
 @cache
 def prepare() -> tuple[ear_weight.Group, Floats, list[ear_weight.Group]]:
-    """Load the pilot answers and the hearing tests of the confirmation surveys."""
-    table = surveys.load_survey(surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,))
-    level = surveys.frustration_level(table[surveys.FRUSTRATION]).to_numpy(float)
+    """Load the pilot answers and the later surveys' hearing tests."""
+    table = surveys.load_survey(
+        surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,)
+    )
+    level = surveys.frustration_level(table[surveys.FRUSTRATION]).to_numpy(
+        float
+    )
     groups = []
     for survey in surveys.CONFIRMATION:
         full = surveys.load_survey(survey, DATA, DOCS)
-        group = ear_weight.Group.prepare(full[full["included"]].reset_index(drop=True), survey)
-        if group.design.degrees_of_freedom() != 15 + 10 * (survey is surveys.OLDER):
-            raise RuntimeError(survey.name)  # the analysis group must keep the full design
+        group = ear_weight.Group.prepare(
+            full[full["included"]].reset_index(drop=True), survey
+        )
+        if group.design.degrees_of_freedom() != 15 + 10 * (
+            survey is surveys.OLDER
+        ):
+            raise RuntimeError(
+                survey.name
+            )  # the analysis group must keep the full design
         groups.append(group)
     return ear_weight.Group.prepare(table, surveys.PILOT), level, groups
 
@@ -61,25 +76,38 @@ def save_runs(
     size: int,
     simulate: Callable[[int], tuple[dict[str, Any], dict[str, int]]],
 ) -> None:
-    """Run the number of simulations given on the command line, then save them with a record.
+    """Run the simulations asked for, then save them with a record.
 
-    ``simulate`` returns the results, and how many runs were requested, finished and failed.
+    The number of runs comes from the command line.
+
+    ``simulate`` returns the results, and how many runs were requested,
+    finished and failed.
     """
     runs = int(sys.argv[1]) if len(sys.argv) > 1 else FULL
     if runs < size or runs % size:
-        msg = f"The number of runs must be a multiple of {size}, so that every run is counted."
+        msg = (
+            f"The number of runs must be a multiple of {size}, so that "
+            "every run is counted."
+        )
         raise ValueError(msg)
     settings = {"runs": runs, "first_seed": first_seed}
     with record(name, ROOT, settings, trial=runs < FULL) as run:
         result, run.counts = simulate(runs)
-        if run.counts["requested"] != run.counts["finished"] + run.counts["failed"]:
+        if (
+            run.counts["requested"]
+            != run.counts["finished"] + run.counts["failed"]
+        ):
             raise RuntimeError(run.counts)
         run.save(f"{name}.json", result)
 
 
 def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
     """Share the runs among processes and add up the counts."""
-    tasks = [(i, part, BLOCK) for part in range(runs // BLOCK) for i in range(len(WORLDS))]
+    tasks = [
+        (i, part, BLOCK)
+        for part in range(runs // BLOCK)
+        for i in range(len(WORLDS))
+    ]
     totals: list[dict[str, int]] = [{} for _ in WORLDS]
     with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
         for index, counts in pool.map(block, tasks):
@@ -89,8 +117,15 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
         {**asdict(world), "counts": dict(sorted(total.items()))}
         for world, total in zip(WORLDS, totals, strict=True)
     ]
-    ended = [sum(total.get(c.value, 0) for c in ear_weight.Conclusion) for total in totals]
-    counts = {"requested": runs * len(WORLDS), "finished": sum(ended), "failed": 0}
+    ended = [
+        sum(total.get(c.value, 0) for c in ear_weight.Conclusion)
+        for total in totals
+    ]
+    counts = {
+        "requested": runs * len(WORLDS),
+        "finished": sum(ended),
+        "failed": 0,
+    }
     return {"runs": runs, "first_seed": FIRST_SEED, "worlds": worlds}, counts
 
 

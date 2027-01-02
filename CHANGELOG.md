@@ -34,6 +34,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- Code lines now stay under 79 characters, and comments and docstrings under 73, as PEP 8 recommends
 - Ear weight is now reported as a range of allowed weights, and its test and decision table are gone
 - Prediction simulations now score the models trained on the real pilot, where they used to train on invented answers
 - Decision tables now refer to the whole interval, and each says which survey and version it means

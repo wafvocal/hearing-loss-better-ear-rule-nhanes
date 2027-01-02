@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ear-rule"
 version = "0.1.0"
-description = "Tests what the AMA hearing score misses about frustration in conversation, using NHANES."
+description = "Tests what the AMA hearing score misses about frustration."
 readme = "README.md"
 requires-python = ">=3.11"
 authors = [{ name = "wafvocal" }]
@@ -33,14 +33,18 @@ dev = [
 packages = ["src/ear_rule"]
 
 [tool.ruff]
-line-length = 99
+line-length = 78
 target-version = "py311"
 src = ["src", "tests", "scripts"]
-extend-exclude = ["pilot"]  # exploratory scripts, kept as they ran until the package replaces them
+# The pilot scripts stay as they ran, until the package replaces them.
+extend-exclude = ["pilot"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "C4", "RUF", "N", "PL", "PT"]
 ignore = ["PLR2004"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72  # PEP 8 limit for docstrings and comments
 
 [tool.mypy]
 python_version = "3.11"
@@ -55,7 +59,9 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["tests", "scripts"]
-addopts = "-ra -n 4 --strict-markers --cov=ear_rule --cov-branch --cov-report=term-missing"
+addopts = """
+-ra -n 4 --strict-markers
+--cov=ear_rule --cov-branch --cov-report=term-missing"""
 
 [tool.coverage.report]
 fail_under = 90

@@ -1,4 +1,4 @@
-"""What differs between the three NHANES surveys, and how each becomes one analysis table."""
+"""Turns each of the three NHANES surveys into one table."""
 
 from dataclasses import dataclass
 from pathlib import Path
@@ -9,7 +9,8 @@ import pandas as pd
 from ear_rule import checks, hearing
 from ear_rule.data_access import read_columns
 
-FRUSTRATION = "AUQ110"  # 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never
+# 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never.
+FRUSTRATION = "AUQ110"
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
 INFECTIONS = "AUQ136"  # ever had three or more ear infections
 YES, NO = 1, 2
@@ -19,7 +20,7 @@ VALID_FREQUENCY = (1, 5)  # codes above 5 mean refused or unknown
 
 @dataclass(frozen=True)
 class Survey:
-    """One NHANES survey and the choices the analysis plan fixes for it."""
+    """One NHANES survey and the choices the plan fixes for it."""
 
     name: str
     demographics: str
@@ -34,66 +35,115 @@ class Survey:
 
 
 PILOT = Survey(
-    "2011-12", "DEMO_G", "AUQ_G", "AUX_G", "WTMEC2YR", (20, 69), 125.0, "AUQ146", True, True
+    "2011-12",
+    "DEMO_G",
+    "AUQ_G",
+    "AUX_G",
+    "WTMEC2YR",
+    (20, 69),
+    125.0,
+    "AUQ146",
+    True,
+    True,
 )
 YOUNGER = Survey(
-    "2015-16", "DEMO_I", "AUQ_I", "AUX_I", "WTMEC2YR", (20, 69), 125.0, "AUQ146", True, True
+    "2015-16",
+    "DEMO_I",
+    "AUQ_I",
+    "AUX_I",
+    "WTMEC2YR",
+    (20, 69),
+    125.0,
+    "AUQ146",
+    True,
+    True,
 )
 OLDER = Survey(
-    "2017-20", "P_DEMO", "P_AUQ", "P_AUX", "WTMECPRP", (70, 150), 115.0, "AUQ147", False, False
+    "2017-20",
+    "P_DEMO",
+    "P_AUQ",
+    "P_AUX",
+    "WTMECPRP",
+    (70, 150),
+    115.0,
+    "AUQ147",
+    False,
+    False,
 )
 CONFIRMATION = (YOUNGER, OLDER)
 
 
 @dataclass(frozen=True)
 class Files:
-    """The three files of one survey after their checks, each with one row per person."""
+    """The three checked files of one survey, a row per person each."""
 
     demographics: pd.DataFrame
     answers: pd.DataFrame
     readings: pd.DataFrame
 
 
-def read_files(survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()) -> Files:
-    """Read the columns the study needs. Outcome columns are added only on request."""
+def read_files(
+    survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()
+) -> Files:
+    """Read the columns the study needs, and outcomes on request."""
     design = [survey.weight, "SDMVSTRA", "SDMVPSU", "RIDAGEYR", "RIAGENDR"]
-    asked = [survey.device, TINNITUS, *([INFECTIONS] if survey.asked_infections else [])]
+    asked = [
+        survey.device,
+        TINNITUS,
+        *([INFECTIONS] if survey.asked_infections else []),
+    ]
     return Files(
         read_columns(data / f"{survey.demographics}.xpt", design, docs),
-        read_columns(data / f"{survey.questions}.xpt", [*asked, *outcomes], docs),
-        read_columns(data / f"{survey.hearing_tests}.xpt", hearing.column_names(), docs),
+        read_columns(
+            data / f"{survey.questions}.xpt", [*asked, *outcomes], docs
+        ),
+        read_columns(
+            data / f"{survey.hearing_tests}.xpt", hearing.column_names(), docs
+        ),
     )
 
 
 def load_survey(
     survey: Survey, data: Path, docs: Path, outcomes: tuple[str, ...] = ()
 ) -> pd.DataFrame:
-    """Return every examined person, with ``included`` marking the analysis group.
+    """Return every examined person, with the analysis group marked.
 
-    Examined people outside the group stay in the table, because the survey design needs them for
-    a correct variance. The hearing file lists everyone due a test, so ``eligible`` counts them and
-    ``tested`` marks those with at least one level on record. Outcome columns are added only on
-    request and pass the plan lock.
+    Examined people outside the group stay in the table, because the
+    survey design needs them for a correct variance. The hearing file
+    lists everyone due a test, so ``eligible`` counts them and
+    ``tested`` marks those with at least one level on record. Outcome
+    columns are added only on request and pass the plan lock.
     """
     files = read_files(survey, data, docs, outcomes)
-    table = checks.add_columns(files.demographics, files.answers, survey.questions)
+    table = checks.add_columns(
+        files.demographics, files.answers, survey.questions
+    )
     readings = files.readings
     recorded = readings[hearing.column_names()].notna().any(axis=1)
     tests = readings.assign(listed=True, tested=recorded)
     table = checks.add_columns(table, tests, survey.hearing_tests)
     table[["listed", "tested"]] = table[["listed", "tested"]].eq(True)
     table = table.rename(
-        columns={survey.weight: "weight", "SDMVSTRA": "stratum", "SDMVPSU": "unit"}
+        columns={
+            survey.weight: "weight",
+            "SDMVSTRA": "stratum",
+            "SDMVPSU": "unit",
+        }
     )
     examined = table["weight"] > 0
     if (table["listed"] & ~examined).any():
-        msg = f"{survey.hearing_tests} lists people whom {survey.demographics} never examined."
+        msg = (
+            f"{survey.hearing_tests} lists people whom "
+            f"{survey.demographics} never examined."
+        )
         raise checks.DataCheckError(msg)
     table = table[examined].reset_index(drop=True)
     levels = hearing.thresholds(table, survey.no_response)
     right = hearing.ear_average(levels, "R", hearing.AMA_TONES)
     left = hearing.ear_average(levels, "L", hearing.AMA_TONES)
-    high_right, high_left = (hearing.ear_average(levels, e, hearing.HIGH_TONES) for e in "RL")
+    high_right, high_left = (
+        hearing.ear_average(levels, e, hearing.HIGH_TONES) for e in "RL"
+    )
     in_ages = table["RIDAGEYR"].between(*survey.ages)
     eligible = table["listed"] & in_ages
     return pd.DataFrame(
@@ -104,7 +154,9 @@ def load_survey(
             "unit": table["unit"],
             "age": table["RIDAGEYR"],
             "male": table["RIAGENDR"].eq(1).astype(float),
-            "better": np.fmin(right, left).where(right.notna() & left.notna()),
+            "better": np.fmin(right, left).where(
+                right.notna() & left.notna()
+            ),
             "worse": np.fmax(right, left).where(right.notna() & left.notna()),
             "high_better": np.fmin(high_right, high_left).where(
                 high_right.notna() & high_left.notna()
@@ -118,8 +170,12 @@ def load_survey(
             "device": table[survey.device].eq(YES),
             "device_or_unknown": ~table[survey.device].eq(NO),
             "tinnitus": _yes_no(table[TINNITUS]),
-            "infections": _yes_no(table[INFECTIONS]) if survey.asked_infections else np.nan,
-            "missing_retest": hearing.missing_retest(table, survey.no_response),
+            "infections": _yes_no(table[INFECTIONS])
+            if survey.asked_infections
+            else np.nan,
+            "missing_retest": hearing.missing_retest(
+                table, survey.no_response
+            ),
             "wide_gap": hearing.wide_gap(table, survey.no_response),
             **{name: table[name] for name in outcomes},
         }
@@ -132,5 +188,8 @@ def _yes_no(answer: pd.Series) -> pd.Series:
 
 
 def frustration_level(answer: pd.Series) -> pd.Series:
-    """Return frustration from 0 (never) to 4 (always), missing for unknown or refused."""
+    """Return frustration from 0 (never) to 4 (always).
+
+    Refused and unknown answers become gaps.
+    """
     return (5 - answer).where(answer.between(*VALID_FREQUENCY))
