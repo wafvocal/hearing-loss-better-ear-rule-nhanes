@@ -1,4 +1,4 @@
-"""Compares both functions with the package. Run this one last."""
+"""Both second versions must agree with the package."""
 
 import sys
 from pathlib import Path
@@ -36,8 +36,12 @@ def test_both_error_measures_give_the_same_scores() -> None:
 @pytest.mark.skipif(
     not DATA.exists(), reason="the NHANES files are kept locally"
 )
-def test_both_joins_give_the_same_pilot_table() -> None:
-    survey = surveys.PILOT
+@pytest.mark.parametrize(
+    "survey",
+    [surveys.PILOT, *surveys.CONFIRMATION],
+    ids=lambda survey: survey.name,
+)
+def test_both_joins_give_the_same_table(survey: surveys.Survey) -> None:
     people = read_columns(
         DATA / f"{survey.demographics}.xpt", ["RIDAGEYR"], DOCS
     )

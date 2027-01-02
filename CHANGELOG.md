@@ -27,7 +27,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Interval for the share of the challenger's improvement that the score keeps
 - Counts of people at each step in all three surveys, in one results file
 - Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
-- Instructions, starter files and tests for two functions that the author writes alone
+- Second versions of the error measure and the join, written with different methods and compared with the package on every push
 - Second count of the sample and of every model value in SQL, which agrees with the package on 224 figures
 - Table of how well a score above zero marks frustrated adults in the pilot, with hit and miss rates and intervals
 - Simulated settings with no link at all, larger recording errors, effects that differ by cutoff, and more frustration in the later survey

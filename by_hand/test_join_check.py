@@ -49,6 +49,20 @@ def test_someone_unknown_is_refused(people: pd.DataFrame) -> None:
         join_people(people, other)
 
 
+def test_a_column_in_both_tables_is_refused(people: pd.DataFrame) -> None:
+    other = pd.DataFrame({"SEQN": [1], "age": [10]})
+    with pytest.raises(ValueError, match="age"):
+        join_people(people, other)
+
+
+def test_rows_keep_their_labels(people: pd.DataFrame) -> None:
+    people.index = pd.Index([7, 8, 9])
+    other = pd.DataFrame({"SEQN": [2], "level": [20]})
+    found = join_people(people, other)
+    assert found.index.tolist() == [7, 8, 9]
+    assert found.loc[9, "level"] == 20
+
+
 def test_the_original_tables_stay_as_they_were(people: pd.DataFrame) -> None:
     other = pd.DataFrame({"SEQN": [1], "level": [10]})
     before = people.copy(), other.copy()

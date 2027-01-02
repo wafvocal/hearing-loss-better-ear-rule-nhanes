@@ -28,7 +28,7 @@ The analysis plan is approved for the work on the pilot, and two of its nine bui
 | [src/ear_rule/](src/ear_rule/) | Tested code for the data, the survey model, the tests and the simulations |
 | [sql/count_audit.sql](sql/count_audit.sql) | The sample and every model value counted a second time in SQL |
 | [scripts/](scripts/) and [results/](results/) | Commands that produce the quoted figures, and their output |
-| [by_hand/](by_hand/) | Two functions the author writes alone and compares with the package, in progress |
+| [by_hand/](by_hand/) | Second versions of the error measure and the join, which must agree with the package |
 | [pilot/](pilot/) | The first exploratory scripts |
 
 These results are meant for research and learning, and they offer no medical advice or determination of disability or compensation.

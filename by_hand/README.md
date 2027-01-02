@@ -1,24 +1,24 @@
-# Two pieces written by hand
+# Second versions of two functions
 
-The author of this project writes two small functions here before reading the package versions, and then compares the two. Agreement gives a second check on two places where a silent mistake would change the results. The instructions below are addressed to the author.
+This folder holds a second version of two small functions where a silent mistake would change the results. Each one follows the written rules below and uses a different method from the package. The tests require both versions to agree.
 
-| Piece | File to complete | What it protects |
+| Function | File | What it protects |
 |---|---|---|
-| 1. Error measure | [error_measure.py](error_measure.py) | Every result of the second question, which asks how well a model predicts frustration |
-| 2. Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as three files that must be matched person by person |
+| Error measure | [error_measure.py](error_measure.py) | Every result of the second question, which asks how well a model predicts frustration |
+| Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as three files that must be matched person by person |
 
-Each piece should take about an hour and a half. Until both are finished, leave these files closed: `scripts/check_prediction_design.py`, `scripts/check_formula_recovery.py`, `src/ear_rule/checks.py`, `src/ear_rule/surveys.py`, and their tests.
+The second versions were written after the package, with its code already known. Their agreement guards against slips in the code and later edits. A rule that is wrong on this page would be wrong in both versions.
 
-## Piece 1: the error measure
+## The error measure
 
 A model gives each person five probabilities, one for each answer from never (0) to always (4). The ranked probability score says how far those probabilities were from the answer the person gave. A low score is good, and predicting "seldom" for someone who said "never" costs less than predicting "always".
 
-The scale has four cutoffs: above 0, above 1, above 2 and above 3. At each one, compare two numbers:
+The scale has four cutoffs: above 0, above 1, above 2 and above 3. Two numbers are compared at each one:
 
 1. The predicted probability that the person's answer is above the cutoff
 2. What happened: 1 if the answer was above the cutoff, and 0 if it was at or below it
 
-The score is the average of the four squared differences. Here is one person worked out by hand, with predicted probabilities of 0.5, 0.2, 0.1, 0.1 and 0.1 and the answer "seldom" (1).
+The score is the average of the four squared differences. Here is one person worked out on paper, with predicted probabilities of 0.5, 0.2, 0.1, 0.1 and 0.1 and the answer "seldom" (1).
 
 | Cutoff | Predicted chance of being above | What happened | Squared difference |
 |---|---|---|---|
@@ -29,48 +29,36 @@ The score is the average of the four squared differences. Here is one person wor
 
 The four values add up to 0.39, so the score is 0.39 / 4 = 0.0975.
 
-Work out a second person on paper before writing any code: probabilities of 0.2 for every answer, and the answer "about half the time" (2). The first test holds the result. Then write the function for one person, and extend it to a whole table of people.
+The package computes the chance of being above each cutoff straight from the model. The second version adds up the five probabilities to get the chance of being at or below it. Both give the same squared difference, because each pair of chances adds up to 1.
 
-The function must also refuse input that cannot be scored. Raise a `ValueError` if an answer is missing or falls outside 0 to 4, if a probability is missing, or if a person's probabilities do not add up to 1. Computers store decimals with tiny rounding errors, so 0.5 + 0.2 + 0.1 + 0.1 + 0.1 can come out as 0.9999999999999999. Allow a small difference, such as 0.000001.
+The function refuses input that cannot be scored: a missing answer, an answer outside 0 to 4, a missing or negative probability, or probabilities that do not add up to 1. It allows a difference of 0.000001, since computers store decimals with tiny rounding errors.
 
-## Piece 2: the join check
+## The join check
 
-NHANES gives every person a number called `SEQN`, and the study matches its files on that number. Two mistakes can slip through a join without any error message. A person who appears twice in one file is counted twice, and a person in the hearing file who is absent from the demographics file disappears.
+NHANES gives every person a number called `SEQN`, and the study matches its files on that number. Two mistakes can slip through an ordinary join without an error message. A person who appears twice in one file is counted twice, and a person in the hearing file who is absent from the demographics file disappears.
 
-The function receives two tables: `people`, which lists everyone in the survey, and `other`, which covers some of them. It must follow four rules:
+The function receives two tables: `people`, which lists everyone in the survey, and `other`, which covers some of them. It follows five rules:
 
-1. Raise a `ValueError` if a number appears twice in either table
-2. Raise a `ValueError` if `other` holds a number that `people` lacks
-3. Otherwise return `people` with the columns of `other` added, in the same order and with the same number of rows
-4. Leave the added columns empty for people whom `other` leaves out
+1. Stop if a number appears twice in either table
+2. Stop if `other` holds a number that `people` lacks
+3. Stop if both tables have a column of the same name, apart from `SEQN`
+4. Otherwise return `people` with the columns of `other` added, in the same order and with the same number of rows
+5. Leave the added columns empty for people whom `other` leaves out
 
-Start by writing down, on paper, what each rule should do with a table of three people. The error messages should name the number that caused the problem, because that is the first thing you will want to know.
+The package uses a pandas merge with its checks turned on, while the second version checks the numbers itself and then looks each person up. An error message names the respondent or the column that caused it.
 
-## Running the tests
+## Running the comparison
 
-Each function starts out unfinished, so its tests fail at first. Run them as often as you like while you work.
-
-```powershell
-uv run pytest by_hand/test_error_measure.py --no-cov -n 0
-```
+These tests run with the rest of the suite on every push. The error measure is compared on 2,000 invented predictions. The join is compared on the real files of all three surveys when they are on the computer, and it is skipped elsewhere.
 
 ```powershell
-uv run pytest by_hand/test_join_check.py --no-cov -n 0
+uv run pytest by_hand --no-cov
 ```
 
-When all of them pass, compare both functions with the package. This uses 2,000 invented predictions and, if the survey files are on the computer, the real 2011-12 files.
+## Why the functions work this way
 
-```powershell
-uv run pytest by_hand/compare_with_package.py --no-cov -n 0
-```
+The score looks at cutoffs because counting correct guesses would reward a useless model. In the pilot, 73% of people said "never", so a model that always predicts "never" would be right 73% of the time without using any information about hearing.
 
-A disagreement is worth as much as a match. Work out which version follows the rules above, and write down what the other one did differently.
+Equal chances of 0.2 for every answer give a score that depends on what the person said. It is 0.30 for "never" or "always", 0.15 for "seldom" or "usually", and 0.10 for "about half the time".
 
-## Questions to answer afterwards
-
-Each question below tests whether the reasoning is clear, so answer it aloud with the page closed.
-
-1. Why does the score look at cutoffs, when it could count how often the top prediction was right? About 73% of the pilot said "never", so what would a model score on that count if it always predicted "never"?
-2. What score does a model get if it gives every answer a chance of 0.2, whatever the person said?
-3. What would happen to the sample size if one person appeared twice in both files?
-4. Why does the function return people who are missing from the hearing file, when they have no hearing levels?
+A person who appears twice in both files would become four rows after an ordinary join, which adds three people who do not exist. People without a hearing record stay in the table because the survey design needs every examined person for a correct variance, and because the count at each step starts from them.

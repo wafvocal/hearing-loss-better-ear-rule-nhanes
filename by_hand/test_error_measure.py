@@ -53,6 +53,26 @@ def test_a_missing_probability_is_refused() -> None:
         score([0.5, 0.2, 0.1, 0.1, np.nan], 1)
 
 
+def test_a_negative_probability_is_refused() -> None:
+    with pytest.raises(ValueError, match="not valid"):
+        score([1.2, -0.2, 0.0, 0.0, 0.0], 1)
+
+
+def test_an_answer_without_probabilities_is_refused() -> None:
+    with pytest.raises(ValueError, match="one row"):
+        ranked_probability_score(np.array([EVEN]), np.array([1, 2]))
+
+
+@pytest.mark.parametrize(
+    ("answer", "expected"),
+    [(0, 0.3), (1, 0.15), (2, 0.1), (3, 0.15), (4, 0.3)],
+)
+def test_even_chances_cost_most_at_the_ends(
+    answer: int, expected: float
+) -> None:
+    assert score(EVEN, answer) == pytest.approx(expected)
+
+
 def test_probabilities_must_add_up_to_one() -> None:
     with pytest.raises(ValueError):  # noqa: PT011
         score([0.5, 0.2, 0.1, 0.1, 0.0], 1)

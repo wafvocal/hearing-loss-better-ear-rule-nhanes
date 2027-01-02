@@ -50,8 +50,13 @@ max-doc-length = 72  # PEP 8 limit for docstrings and comments
 [tool.mypy]
 python_version = "3.11"
 strict = true
-files = ["src", "scripts"]
-mypy_path = ["src", "scripts"]
+files = [
+    "src",
+    "scripts",
+    "by_hand/error_measure.py",
+    "by_hand/join_check.py",
+]
+mypy_path = ["src", "scripts", "by_hand"]
 explicit_package_bases = true
 
 [[tool.mypy.overrides]]
@@ -59,8 +64,8 @@ module = "pyreadstat.*"
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["tests", "scripts"]
+testpaths = ["tests", "by_hand"]
+pythonpath = ["tests", "scripts", "by_hand"]
 addopts = """
 -ra -n 4 --strict-markers
 --cov=ear_rule --cov-branch --cov-report=term-missing"""
