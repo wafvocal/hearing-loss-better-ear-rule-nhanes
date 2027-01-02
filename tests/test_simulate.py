@@ -13,11 +13,8 @@ def test_every_shape_gives_the_better_ear_five_times_the_effect(
     shape: str,
 ) -> None:
     """At the rule's share, the better ear counts five times as much."""
-    if shape == "square root" or shape.startswith("score curve"):
-        pytest.skip(
-            "these shapes curve the two-ear score, so the ratio "
-            "holds for slopes only"
-        )
+    if shape == "square root":
+        pytest.skip("a square root bends within each ear, so 1 dB differs")
     low, high = np.array([40.0]), np.array([41.0])
     base = s.SHAPES[shape](low, low, 1 / 6)
     better = np.subtract(s.SHAPES[shape](high, low, 1 / 6), base).sum()

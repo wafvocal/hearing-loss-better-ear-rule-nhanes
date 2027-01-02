@@ -170,7 +170,7 @@ def run_world(  # noqa: PLR0913, PLR0917
     pilot_level: Floats,
     groups: Sequence[ear_weight.Group],
     runs: int,
-    seed: int,
+    seed: int | Sequence[int],
 ) -> dict[str, int]:
     """Count how often each test passes and each conclusion occurs."""
     rng = np.random.default_rng(seed)

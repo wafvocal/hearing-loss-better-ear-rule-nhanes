@@ -1,4 +1,5 @@
-"""The main test must find early frustration only where it exists."""
+"""The main test must find early frustration where it exists, and seldom
+where it does not."""
 
 from dataclasses import replace
 
@@ -7,6 +8,7 @@ import pytest
 
 from ear_rule import starting_level as s
 from ear_rule.ear_weight import Estimate, Floats, Group
+from ear_rule.ordinal import FitError
 from ear_rule.surveys import OLDER, YOUNGER
 from test_ear_weight import group
 
@@ -46,7 +48,9 @@ def test_a_start_at_25_db_is_rarely_reported_as_lower() -> None:
     found = [
         s.hearing_effect(g, answers(g, 25.0, seed)) for seed in range(80)
     ]
-    assert np.mean([f.above for f in found]) < 0.1
+    # A one-sided 2.5% test passes 5 times or fewer in 80 runs 98% of
+    # the time.
+    assert sum(f.above for f in found) <= 5
     assert np.mean([abs(f.t) < f.limit for f in found]) == pytest.approx(
         0.95, abs=0.06
     )
@@ -98,3 +102,38 @@ def test_a_value_exactly_at_the_limit_does_not_pass() -> None:
     assert (
         s.conclude(Estimate(limit, 1.0, 40), UP) is s.Conclusion.INCONCLUSIVE
     )
+
+
+def test_people_flagged_to_drop_are_left_out() -> None:
+    g = group(2)
+    level = answers(g, 0.0, 5)
+    flag = np.arange(len(g.table)) % 3 == 0
+    dropped = s.hearing_effect(
+        Group(g.table.assign(flag=flag), g.survey, g.design),
+        level,
+        drop=["flag"],
+    )
+    kept = s.hearing_effect(
+        Group(
+            g.table.assign(included=g.table["included"] & ~flag),
+            g.survey,
+            g.design,
+        ),
+        level,
+    )
+    assert dropped.value == pytest.approx(kept.value)
+    assert dropped.value != pytest.approx(s.hearing_effect(g, level).value)
+
+
+def test_a_tested_term_without_spread_is_refused() -> None:
+    g = group(2)
+    flat = g.table.assign(better=10.0, worse=10.0)
+    with pytest.raises(FitError, match="same value"):
+        s.hearing_effect(Group(flat, g.survey, g.design), answers(g, 0.0, 5))
+
+
+def test_a_group_with_nobody_in_it_is_refused() -> None:
+    g = group(2)
+    empty = g.table.assign(included=False)
+    with pytest.raises(FitError, match="nobody"):
+        s.hearing_effect(Group(empty, g.survey, g.design), answers(g, 0.0, 5))

@@ -68,7 +68,7 @@ def block(task: tuple[int, int, int]) -> tuple[int, dict[str, int]]:
     """Run one block of one world."""
     index, part, runs = task
     pilot, level, groups = prepare()
-    seed = FIRST_SEED + 1000 * index + part
+    seed = (FIRST_SEED, index, part)
     return index, run_world(WORLDS[index], pilot, level, groups, runs, seed)
 
 
@@ -126,6 +126,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
     counts = {
         "requested": runs * len(WORLDS),
         "finished": sum(ended),
+        # A failed fit stops the whole script, so none is ever counted.
         "failed": 0,
     }
     return {"runs": runs, "first_seed": FIRST_SEED, "worlds": worlds}, counts

@@ -94,7 +94,9 @@ def test_unknown_tinnitus_is_left_out_of_that_check_only() -> None:
 def test_a_true_rule_is_rarely_rejected(curved: bool) -> None:
     g = group(1)
     hits = [g.estimate(answers(g, 1 / 6, s, curved)).above for s in range(60)]
-    assert np.mean(hits) < 0.12
+    # A one-sided 2.5% test passes 4 times or fewer in 60 runs 98% of
+    # the time.
+    assert sum(hits) <= 4
 
 
 @pytest.mark.parametrize("test", ["score", "shape"])

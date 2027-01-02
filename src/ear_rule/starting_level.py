@@ -83,6 +83,9 @@ def hearing_effect(
         include = include & ~group.table[flag].to_numpy(bool)
     terms = main_terms(group.table, group.survey, adjusted)
     include = include & np.isfinite(terms).all(axis=1) & np.isfinite(level)
+    if not include.any():
+        msg = "The group holds nobody with a score of zero and an answer."
+        raise FitError(msg)
     # Some high-tone bands hold nobody in this group.
     varies = np.ptp(terms[include], axis=0) > 0
     # The tested term always stays, so a constant one is reported as an

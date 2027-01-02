@@ -34,26 +34,6 @@ MATCHED = World(
     "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True
 )
 HIGH_TONES_ONLY = World("score curve", RULE, tinnitus=True, high_tones=True)
-# The formula's tones have an effect below 25 dB in the fourth to the
-# ninth. New settings go last, because the position sets the seed.
-WORLDS = (
-    World("score curve", RULE, tinnitus=True),
-    World("starts at 35 dB", RULE, tinnitus=True),
-    HIGH_TONES_ONLY,
-    World("score curve from 15 dB", RULE, tinnitus=True),
-    World("ear curve", RULE, tinnitus=True),
-    World("ear curve", RULE, tinnitus=True, high_tones=True),
-    World("ear curve", RULE, tinnitus=True, high_tones=True, by_cutoff=True),
-    # The next world gives invented pilots like the real one.
-    MATCHED,
-    replace(MATCHED, strength=0.5),
-    HIGH_TONES_ONLY,
-    # Nothing about hearing or tinnitus raises frustration.
-    World("score curve", RULE, strength=0.0),
-    HIGH_TONES_ONLY,
-    HIGH_TONES_ONLY,
-    replace(HIGH_TONES_ONLY, by_cutoff=True),
-)
 
 
 @dataclass(frozen=True)
@@ -67,12 +47,36 @@ class RecordedError:
 
 
 EXACT = RecordedError()
-# The settings analyzed with error, by position in WORLDS.
-ERRORS = {
-    9: RecordedError(high_tone_error=5.0),
-    11: RecordedError(high_tone_error=8.0),
-    12: RecordedError(high_tone_error=5.0, tinnitus_error=0.2),
-}
+# Each world with the error in its recorded answers. The formula's tones
+# have an effect below 25 dB in the fourth to the ninth. New settings go
+# last, because the position sets the seed.
+SETTINGS: tuple[tuple[World, RecordedError], ...] = (
+    (World("score curve", RULE, tinnitus=True), EXACT),
+    (World("starts at 35 dB", RULE, tinnitus=True), EXACT),
+    (HIGH_TONES_ONLY, EXACT),
+    (World("score curve from 15 dB", RULE, tinnitus=True), EXACT),
+    (World("ear curve", RULE, tinnitus=True), EXACT),
+    (World("ear curve", RULE, tinnitus=True, high_tones=True), EXACT),
+    (
+        World(
+            "ear curve", RULE, tinnitus=True, high_tones=True, by_cutoff=True
+        ),
+        EXACT,
+    ),
+    # The next world gives invented pilots like the real one.
+    (MATCHED, EXACT),
+    (replace(MATCHED, strength=0.5), EXACT),
+    (HIGH_TONES_ONLY, RecordedError(high_tone_error=5.0)),
+    # Nothing about hearing or tinnitus raises frustration.
+    (World("score curve", RULE, strength=0.0), EXACT),
+    (HIGH_TONES_ONLY, RecordedError(high_tone_error=8.0)),
+    (
+        HIGH_TONES_ONLY,
+        RecordedError(high_tone_error=5.0, tinnitus_error=0.2),
+    ),
+    (replace(HIGH_TONES_ONLY, by_cutoff=True), EXACT),
+)
+WORLDS = tuple(world for world, _ in SETTINGS)
 Flags = NDArray[np.bool_]
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
@@ -82,7 +86,7 @@ def with_error(
     group: ear_weight.Group, index: int, rng: np.random.Generator
 ) -> ear_weight.Group:
     """Return the survey, with random error if the setting has it."""
-    error, table = ERRORS.get(index, EXACT), group.table
+    error, table = SETTINGS[index][1], group.table
     noisy = {}
     if error.high_tone_error:
         for ear in ("high_better", "high_worse"):
@@ -303,15 +307,14 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
             if ended != runs:
                 msg = f"A {survey.name} run ended without a conclusion."
                 raise RuntimeError(msg)
-            typical = {
-                name: float(
-                    np.exp(
-                        total.pop(f"{name} total")
-                        / total.pop(f"{name} fitted")
-                    )
+            # Geometric means over the fitted runs; none if none fitted.
+            typical: dict[str, float | None] = {}
+            for name in ("main", "adjusted"):
+                summed = total.pop(f"{name} total")
+                fitted = total.pop(f"{name} fitted")
+                typical[name] = (
+                    float(np.exp(summed / fitted)) if fitted else None
                 )
-                for name in ("main", "adjusted")
-            }
             whole = {
                 name: int(value) for name, value in sorted(total.items())
             }
@@ -319,7 +322,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
             entry = {
                 "survey": survey.name,
                 **asdict(world),
-                **asdict(ERRORS.get(index, EXACT)),
+                **asdict(SETTINGS[index][1]),
                 "typical_odds_ratio": typical,
             }
             simulated.append({**entry, "counts": whole})
