@@ -42,6 +42,9 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Simulated settings in which high tones act through a form the adjusted version lacks
 - Test of equal slopes across the cutoffs, Korn-Graubard intervals and a glossary in the plan
 - Full review of the repository from seven angles
+- Prediction module in the package, with the trained models in one file and a check of predicted against reported shares
+- Test that compares the plan's tables with the stored results, and one that checks every code name and file on the settings page
+- Simulation of the false alarms of every version of the main test
 - Run guide in the README, and the system, folder, workers and threads in each run record
 
 ### Changed

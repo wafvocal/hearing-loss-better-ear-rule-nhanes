@@ -16,9 +16,9 @@ This page lists the work that turns the [analysis plan](ANALYSIS_PLAN.md) into r
 | 8. Lock and confirmation | Tag the plan, record the lock file, open the frustration answers and run the questions once | The run refuses any change to the plan, code, models, packages or data files |
 | 9. Release | Final report that follows the STROBE checklist for cross-sectional studies, a model description that follows the TRIPOD+AI checklist, and limits | A clean copy reproduces the report |
 
-The simulation scripts in `scripts/` are tested only in part, about half of their lines, while the package in `src/` is held to 90%. Stages 3 and 4 move the prediction and formula code into the package, where that rule applies.
+The simulation scripts in `scripts/` are tested only in part, while the package in `src/` is held to 90%. Stage 3 moved the prediction code into the package, and stage 4 does the same for the formula code.
 
-Stages 1 to 7 use the pilot and invented answers only. The plan is approved for that work, and stages 1 and 2 are finished. Stage 8 waits for a second approval.
+Stages 1 to 7 use the pilot and invented answers only. The plan is approved for that work, and stages 1 to 3 are finished. Stage 8 waits for a second approval.
 
 ## What the lock covers
 

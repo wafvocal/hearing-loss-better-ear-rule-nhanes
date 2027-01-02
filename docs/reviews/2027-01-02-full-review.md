@@ -28,7 +28,7 @@ The reviews made two suggestions that were not taken. An outside registry for th
 | The adjusted version's false alarm rates assumed the right form | The invented answers used the same high-tone curve as the model | Two settings with high tones acting through another form |
 | Folds ignored the strata | Some strata fell wholly in one fold, and fold sizes varied | Units are dealt out a stratum at a time |
 | Two run records were older than their code | The ear-weight simulations and the pilot record came from earlier commits | Every result was run again from one commit |
-| The test for ages 70 and over passes more often than 2.5% with no link | 40 of 1,000 runs | The plan states about 4% |
+| The test for ages 70 and over passes more often than 2.5% with no link | 40 of 1,000 runs | The plan states 3% to 4%, from a larger simulation |
 
 ## Data
 
@@ -51,7 +51,7 @@ The reviews confirmed the rest of the data layer against the CDC documentation: 
 | Some tests could not fail, or allowed four times the nominal error rate | Five planted errors survived | Tighter bounds and tests for the surviving errors |
 | Error settings were tied to list positions | A world listed four times was told apart by its position | Each error setting sits beside its world |
 
-The scripts remain tested only in part, about half of their lines; stages 3 and 4 move them into the package.
+The scripts were tested only in part, about half of their lines. The prediction code has since moved into the package, and stage 4 moves the formula code.
 
 ## Writing
 
@@ -68,7 +68,7 @@ The changes above were checked again on the same day, and the check found faults
 | Figures in the text had gone stale | The range of ear weights the pilot allows and the counts of possible cross-hearing still included answers given by someone else | Corrected, and a test now compares the plan's tables with the stored results |
 | The Python 3.11 job tested on 3.12 | The file that pins 3.12 applied to every job | Each job sets its own version |
 | Run records gave a folder path on the author's computer | The full path was written to four public files | Records name the project folder alone |
-| The older survey raises slightly too many false alarms | In 2,000 trial runs without a link, 3.0% for the main test and 3.9% for the adjusted version | A stored simulation measures it for every version |
+| The older survey raises slightly too many false alarms | In 2,000 runs without a link, 3.0% to 4.1% in each direction, against 2.5% by design and 2.4% to 3.1% in 2015-16 | A stored simulation measures it for every version, and the plan states it |
 
 ## Contact with the closed answers
 
@@ -79,5 +79,5 @@ The codebook pages of the confirmation questionnaires print how many people gave
 | Point | Reason |
 |---|---|
 | A license | The author has not chosen one yet |
-| Tests for the scripts | Stages 3 and 4 move the code into the package |
+| Tests for the remaining scripts | Stage 4 moves the formula code into the package |
 | The full lock | Stage 5 |
