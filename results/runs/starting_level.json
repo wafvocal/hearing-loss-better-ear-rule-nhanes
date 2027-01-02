@@ -1,14 +1,15 @@
 {
   "run": "starting_level",
   "trial": false,
-  "started": "2027-01-02T00:19:37+00:00",
-  "seconds": 108,
+  "started": "2027-01-02T05:08:13+00:00",
+  "seconds": 203,
   "code": {
-    "commit": "9ed408017f96e57b10c284abfbc6c7294603a7f6",
+    "commit": "6a462a3983fda5bc266bca33ed26df1f0eb8dc49",
     "edited_after_commit": false
   },
   "python": "3.12.10",
   "packages": {
+    "duckdb": "2.0.1",
     "numpy": "2.6.0",
     "pandas": "3.1.2",
     "pyreadstat": "1.3.9",
@@ -20,11 +21,11 @@
     "first_seed": 60000
   },
   "counts": {
-    "requested": 20000,
-    "finished": 20000,
+    "requested": 28000,
+    "finished": 28000,
     "failed": 0
   },
   "files_sha256": {
-    "starting_level.json": "3f32ff93ea10348d3690a3fab53838d4ac92f848a638b3aeb1f77d6b30f7605c"
+    "starting_level.json": "ac087243d3ded4992d9f9c1397758f33be0b693f5780a295a0ff751aeeaf18e2"
   }
 }

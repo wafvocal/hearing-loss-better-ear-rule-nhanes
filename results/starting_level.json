@@ -33,22 +33,210 @@
       "-20 to 10 dB": {
         "people": 1808,
         "ever": 0.21604315735618662,
-        "half the time or more": 0.05883219885907969
+        "half the time or more": 0.05883219885907969,
+        "ever, with interval": {
+          "share": 0.2160431573561866,
+          "low": 0.18616410982251547,
+          "high": 0.24592220488985772
+        },
+        "half the time or more, with interval": {
+          "share": 0.058832198859079685,
+          "low": 0.042608792349291456,
+          "high": 0.0750556053688679
+        }
       },
       "10 to 15 dB": {
         "people": 744,
         "ever": 0.2475937914898389,
-        "half the time or more": 0.07649403113266282
+        "half the time or more": 0.07649403113266282,
+        "ever, with interval": {
+          "share": 0.24759379148983887,
+          "low": 0.21098220583384045,
+          "high": 0.2842053771458373
+        },
+        "half the time or more, with interval": {
+          "share": 0.07649403113266283,
+          "low": 0.05468586122325769,
+          "high": 0.09830220104206797
+        }
       },
       "15 to 20 dB": {
         "people": 507,
         "ever": 0.34708619293997145,
-        "half the time or more": 0.14219328484841978
+        "half the time or more": 0.14219328484841978,
+        "ever, with interval": {
+          "share": 0.34708619293997145,
+          "low": 0.272318150054761,
+          "high": 0.4218542358251819
+        },
+        "half the time or more, with interval": {
+          "share": 0.1421932848484198,
+          "low": 0.10466489749507467,
+          "high": 0.17972167220176494
+        }
       },
       "20 to 25 dB": {
         "people": 278,
         "ever": 0.37928982949777834,
-        "half the time or more": 0.13269873798966864
+        "half the time or more": 0.13269873798966864,
+        "ever, with interval": {
+          "share": 0.37928982949777834,
+          "low": 0.30124180461107763,
+          "high": 0.45733785438447905
+        },
+        "half the time or more, with interval": {
+          "share": 0.13269873798966864,
+          "low": 0.059085727451631376,
+          "high": 0.2063117485277059
+        }
+      }
+    },
+    "score_as_classifier": {
+      "start at 25 dB, ever": {
+        "counts": {
+          "flagged and frustrated": 234,
+          "flagged, never that frustrated": 264,
+          "missed": 790,
+          "unflagged, never that frustrated": 2547
+        },
+        "flagged": {
+          "share": 0.12905966661270193,
+          "low": 0.10762991159995072,
+          "high": 0.15048942162545315
+        },
+        "sensitivity": {
+          "share": 0.25442327499360395,
+          "low": 0.20791021167682,
+          "high": 0.3009363383103879
+        },
+        "specificity": {
+          "share": 0.9235570692396003,
+          "low": 0.906201397534705,
+          "high": 0.9409127409444957
+        },
+        "positive predictive value": {
+          "share": 0.5827981438343538,
+          "low": 0.4964141723993808,
+          "high": 0.6691821152693268
+        },
+        "negative predictive value": {
+          "share": 0.746921181149446,
+          "low": 0.7179331163249034,
+          "high": 0.7759092459739885
+        }
+      },
+      "start at 25 dB, half the time or more": {
+        "counts": {
+          "flagged and frustrated": 128,
+          "flagged, never that frustrated": 370,
+          "missed": 269,
+          "unflagged, never that frustrated": 3068
+        },
+        "flagged": {
+          "share": 0.12905966661270193,
+          "low": 0.10762991159995072,
+          "high": 0.15048942162545315
+        },
+        "sensitivity": {
+          "share": 0.3469633440854579,
+          "low": 0.26616251778032385,
+          "high": 0.427764170390592
+        },
+        "specificity": {
+          "share": 0.896815315985618,
+          "low": 0.8784650156307703,
+          "high": 0.9151656163404658
+        },
+        "positive predictive value": {
+          "share": 0.2853497108631688,
+          "low": 0.21938587161700607,
+          "high": 0.3513135501093315
+        },
+        "negative predictive value": {
+          "share": 0.9204145755073966,
+          "low": 0.9075906912204679,
+          "high": 0.9332384597943253
+        }
+      },
+      "start at 15 dB, ever": {
+        "counts": {
+          "flagged and frustrated": 472,
+          "flagged, never that frustrated": 811,
+          "missed": 552,
+          "unflagged, never that frustrated": 2000
+        },
+        "flagged": {
+          "share": 0.31168288356445484,
+          "low": 0.27839010489202665,
+          "high": 0.34497566223688303
+        },
+        "sensitivity": {
+          "share": 0.4759905739303312,
+          "low": 0.4299681223523578,
+          "high": 0.5220130255083045
+        },
+        "specificity": {
+          "share": 0.7572791896730624,
+          "low": 0.7213604333327461,
+          "high": 0.7931979460133787
+        },
+        "positive predictive value": {
+          "share": 0.45147869335769886,
+          "low": 0.3848434446788809,
+          "high": 0.5181139420365168
+        },
+        "negative predictive value": {
+          "share": 0.7749378879355606,
+          "low": 0.7511103875712847,
+          "high": 0.7987653882998366
+        }
+      },
+      "start at 15 dB, half the time or more": {
+        "counts": {
+          "flagged and frustrated": 231,
+          "flagged, never that frustrated": 1052,
+          "missed": 166,
+          "unflagged, never that frustrated": 2386
+        },
+        "flagged": {
+          "share": 0.31168288356445484,
+          "low": 0.27839010489202665,
+          "high": 0.34497566223688303
+        },
+        "sensitivity": {
+          "share": 0.5857375711430396,
+          "low": 0.4874259023110308,
+          "high": 0.6840492399750484
+        },
+        "specificity": {
+          "share": 0.7208597534131632,
+          "low": 0.689183659127139,
+          "high": 0.7525358476991875
+        },
+        "positive predictive value": {
+          "share": 0.19946858627622066,
+          "low": 0.1575391760393694,
+          "high": 0.24139799651307192
+        },
+        "negative predictive value": {
+          "share": 0.9361190511010503,
+          "low": 0.9211751636419903,
+          "high": 0.9510629385601104
+        }
+      }
+    },
+    "moved_above_zero_by_a_15_dB_start": {
+      "people": 785,
+      "never frustrated": 547,
+      "ever": {
+        "share": 0.3586753533379149,
+        "low": 0.3014675557660422,
+        "high": 0.4158831509097876
+      },
+      "ever, among those still at zero": {
+        "share": 0.22506211206443952,
+        "low": 0.20123461170016363,
+        "high": 0.2488896124287154
       }
     },
     "odds_ratio_by_cutoff": [
@@ -98,6 +286,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.0835393653093233,
         "adjusted": 1.002541627789054
@@ -123,6 +312,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.1096336951353696,
         "adjusted": 0.9843527472030956
@@ -148,6 +338,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.0941926814373186,
         "adjusted": 1.0032825719172291
@@ -173,6 +364,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.1256877874135212,
         "adjusted": 0.9945364519928632
@@ -198,6 +390,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.3636856742076122,
         "adjusted": 0.9995766909868637
@@ -222,6 +415,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.4094781573453645,
         "adjusted": 1.0091421398993436
@@ -247,6 +441,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.556814980957127,
         "adjusted": 1.4250557733540494
@@ -271,6 +466,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 2.446854233444909,
         "adjusted": 2.303280070147544
@@ -294,6 +490,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.7159317406082162,
         "adjusted": 1.567759794420868
@@ -317,6 +514,7 @@
       "high_tones": false,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 2.393319374160886,
         "adjusted": 2.2660878326877874
@@ -340,6 +538,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.7900683552232106,
         "adjusted": 1.4192815551080218
@@ -362,6 +561,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 2.3431459920848208,
         "adjusted": 1.8483259443889355
@@ -386,6 +586,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.8081263036661883,
         "adjusted": 1.4266725277650536
@@ -409,6 +610,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 2.4259205719126364,
         "adjusted": 1.8300821080788738
@@ -432,6 +634,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.594983738295105,
         "adjusted": 1.2465393835963154
@@ -455,6 +658,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.9313679709528797,
         "adjusted": 1.5033580464551142
@@ -478,6 +682,7 @@
       "high_tones": true,
       "strength": 0.5,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.3003055169639197,
         "adjusted": 1.1134077379293303
@@ -502,6 +707,7 @@
       "high_tones": true,
       "strength": 0.5,
       "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.454926157753278,
         "adjusted": 1.2181859525886278
@@ -527,6 +733,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 5.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.363871014473682,
         "adjusted": 1.0348969005119404
@@ -551,6 +758,7 @@
       "high_tones": true,
       "strength": 1.0,
       "high_tone_error": 5.0,
+      "tinnitus_error": 0.0,
       "typical_odds_ratio": {
         "main": 1.384164511731903,
         "adjusted": 1.0169064707173912
@@ -565,6 +773,211 @@
         "little or no effect below 25 dB": 12,
         "main above": 152,
         "main below": 1
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 0.0,
+      "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 0.9959155078381462,
+        "adjusted": 0.9917755106359831
+      },
+      "counts": {
+        "adjusted above": 20,
+        "adjusted below": 30,
+        "frustration falls as hearing worsens": 26,
+        "frustration rises below 25 dB, also after adjustment": 10,
+        "frustration rises below 25 dB, before adjustment only": 15,
+        "inconclusive": 400,
+        "little or no effect below 25 dB": 549,
+        "main above": 25,
+        "main below": 26
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": false,
+      "by_cutoff": false,
+      "high_tones": false,
+      "strength": 0.0,
+      "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 1.0144845410077157,
+        "adjusted": 0.9989141320903954
+      },
+      "counts": {
+        "adjusted above": 37,
+        "adjusted below": 32,
+        "frustration falls as hearing worsens": 27,
+        "frustration rises below 25 dB, also after adjustment": 19,
+        "frustration rises below 25 dB, before adjustment only": 21,
+        "inconclusive": 852,
+        "little or no effect below 25 dB": 81,
+        "main above": 40,
+        "main below": 27
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 8.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 1.3564909253485877,
+        "adjusted": 1.0620383096050772
+      },
+      "counts": {
+        "adjusted above": 70,
+        "adjusted below": 5,
+        "frustration rises below 25 dB, also after adjustment": 70,
+        "frustration rises below 25 dB, before adjustment only": 698,
+        "inconclusive": 231,
+        "little or no effect below 25 dB": 1,
+        "main above": 768,
+        "main below": 0
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 8.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 1.405175615230235,
+        "adjusted": 1.0687089811031107
+      },
+      "counts": {
+        "adjusted above": 51,
+        "adjusted below": 24,
+        "frustration falls as hearing worsens": 1,
+        "frustration rises below 25 dB, also after adjustment": 48,
+        "frustration rises below 25 dB, before adjustment only": 113,
+        "inconclusive": 824,
+        "little or no effect below 25 dB": 14,
+        "main above": 161,
+        "main below": 1
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 5.0,
+      "tinnitus_error": 0.2,
+      "typical_odds_ratio": {
+        "main": 1.3574754922019847,
+        "adjusted": 1.0386038297312097
+      },
+      "counts": {
+        "adjusted above": 54,
+        "adjusted below": 11,
+        "frustration rises below 25 dB, also after adjustment": 54,
+        "frustration rises below 25 dB, before adjustment only": 725,
+        "inconclusive": 215,
+        "little or no effect below 25 dB": 6,
+        "main above": 779,
+        "main below": 0
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": false,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 5.0,
+      "tinnitus_error": 0.2,
+      "typical_odds_ratio": {
+        "main": 1.4232190141070713,
+        "adjusted": 1.1072201397083028
+      },
+      "counts": {
+        "adjusted above": 56,
+        "adjusted below": 23,
+        "frustration falls as hearing worsens": 2,
+        "frustration rises below 25 dB, also after adjustment": 54,
+        "frustration rises below 25 dB, before adjustment only": 115,
+        "inconclusive": 816,
+        "little or no effect below 25 dB": 13,
+        "main above": 169,
+        "main below": 2
+      }
+    },
+    {
+      "survey": "2015-16",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": true,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 1.3715898603470433,
+        "adjusted": 1.0008186896847833
+      },
+      "counts": {
+        "adjusted above": 30,
+        "adjusted below": 20,
+        "frustration rises below 25 dB, also after adjustment": 30,
+        "frustration rises below 25 dB, before adjustment only": 772,
+        "inconclusive": 197,
+        "little or no effect below 25 dB": 1,
+        "main above": 802,
+        "main below": 0
+      }
+    },
+    {
+      "survey": "2017-20",
+      "shape": "score curve",
+      "share": 0.16666666666666666,
+      "tinnitus": true,
+      "by_cutoff": true,
+      "high_tones": true,
+      "strength": 1.0,
+      "high_tone_error": 0.0,
+      "tinnitus_error": 0.0,
+      "typical_odds_ratio": {
+        "main": 1.437223884711945,
+        "adjusted": 0.9917296312191108
+      },
+      "counts": {
+        "adjusted above": 37,
+        "adjusted below": 25,
+        "frustration falls as hearing worsens": 2,
+        "frustration rises below 25 dB, also after adjustment": 37,
+        "frustration rises below 25 dB, before adjustment only": 141,
+        "inconclusive": 812,
+        "little or no effect below 25 dB": 8,
+        "main above": 178,
+        "main below": 2
       }
     }
   ]
