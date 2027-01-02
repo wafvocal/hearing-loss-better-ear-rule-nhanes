@@ -48,6 +48,11 @@ def test_a_missing_or_impossible_answer_is_refused(answer: float) -> None:
         score(EVEN, answer)
 
 
+def test_a_missing_probability_is_refused() -> None:
+    with pytest.raises(ValueError):  # noqa: PT011
+        score([0.5, 0.2, 0.1, 0.1, np.nan], 1)
+
+
 def test_probabilities_must_add_up_to_one() -> None:
     with pytest.raises(ValueError):  # noqa: PT011
         score([0.5, 0.2, 0.1, 0.1, 0.0], 1)

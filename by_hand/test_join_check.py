@@ -30,15 +30,16 @@ def test_people_without_a_match_stay_with_an_empty_cell(
 def test_a_repeated_person_in_the_second_table_is_refused(
     people: pd.DataFrame,
 ) -> None:
-    other = pd.DataFrame({"SEQN": [1, 2, 2], "level": [10, 20, 25]})
-    with pytest.raises(ValueError, match="2"):
+    people["SEQN"] = [3, 1, 41]
+    other = pd.DataFrame({"SEQN": [1, 41, 41], "level": [10, 20, 25]})
+    with pytest.raises(ValueError, match="41"):
         join_people(people, other)
 
 
 def test_a_repeated_person_in_the_first_table_is_refused() -> None:
-    people = pd.DataFrame({"SEQN": [7, 7], "age": [30, 31]})
-    other = pd.DataFrame({"SEQN": [7], "level": [10]})
-    with pytest.raises(ValueError, match="7"):
+    people = pd.DataFrame({"SEQN": [58, 58], "age": [30, 31]})
+    other = pd.DataFrame({"SEQN": [58], "level": [10]})
+    with pytest.raises(ValueError, match="58"):
         join_people(people, other)
 
 

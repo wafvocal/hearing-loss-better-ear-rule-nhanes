@@ -7,7 +7,7 @@ The author of this project writes two small functions here before reading the pa
 | 1. Error measure | [error_measure.py](error_measure.py) | Every result of the second question, which asks how well a model predicts frustration |
 | 2. Join check | [join_check.py](join_check.py) | Every table, because each survey arrives as three files that must be matched person by person |
 
-Each piece should take about an hour and a half. Until both are finished, leave these files closed: `scripts/check_prediction_design.py`, `src/ear_rule/checks.py`, `src/ear_rule/surveys.py`, and their tests.
+Each piece should take about an hour and a half. Until both are finished, leave these files closed: `scripts/check_prediction_design.py`, `scripts/check_formula_recovery.py`, `src/ear_rule/checks.py`, `src/ear_rule/surveys.py`, and their tests.
 
 ## Piece 1: the error measure
 
@@ -31,7 +31,7 @@ The four values add up to 0.39, so the score is 0.39 / 4 = 0.0975.
 
 Work out a second person on paper before writing any code: probabilities of 0.2 for every answer, and the answer "about half the time" (2). The first test holds the result. Then write the function for one person, and extend it to a whole table of people.
 
-The function must also refuse input that cannot be scored. Raise a `ValueError` if an answer is missing or falls outside 0 to 4, or if a person's probabilities do not add up to 1.
+The function must also refuse input that cannot be scored. Raise a `ValueError` if an answer is missing or falls outside 0 to 4, if a probability is missing, or if a person's probabilities do not add up to 1. Computers store decimals with tiny rounding errors, so 0.5 + 0.2 + 0.1 + 0.1 + 0.1 can come out as 0.9999999999999999. Allow a small difference, such as 0.000001.
 
 ## Piece 2: the join check
 
