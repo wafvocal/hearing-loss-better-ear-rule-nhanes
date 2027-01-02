@@ -1,10 +1,10 @@
 {
   "run": "sample_counts",
   "trial": false,
-  "started": "2027-01-02T11:04:31+00:00",
+  "started": "2027-01-02T11:10:13+00:00",
   "seconds": 6,
   "code": {
-    "commit": "b586910b24025d5a2706c49ddc6da8622e6eda54",
+    "commit": "090adde3eace82811d8a66002d13b5e780e25a18",
     "edited_after_commit": false
   },
   "python": "3.12.10",
@@ -31,7 +31,7 @@
     "2017-20": 14300
   },
   "files_sha256": {
-    "sample_counts.json": "8b10cebf4b5fa63aec06dbb7352e85313e7ed5ca2bc7afcc3ce9c4beb1b59a7b",
-    "sample_steps.md": "57bc28f650d8cae045631f47a239af67a464182ab1666bc2bb0a513e32820187"
+    "sample_counts.json": "4d407ef9974658259bb5e0b08452b1ccc1a3e9527d8a36ee69f48147e44afc60",
+    "sample_steps.md": "43e5e028a7d06a0d7d16573cd50f52780d73adfa698e7e381ee02ea3601922b8"
   }
 }

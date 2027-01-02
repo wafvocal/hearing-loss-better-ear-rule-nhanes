@@ -1,10 +1,10 @@
 {
   "run": "count_audit",
   "trial": false,
-  "started": "2027-01-02T11:04:41+00:00",
+  "started": "2027-01-02T11:10:24+00:00",
   "seconds": 3,
   "code": {
-    "commit": "b586910b24025d5a2706c49ddc6da8622e6eda54",
+    "commit": "090adde3eace82811d8a66002d13b5e780e25a18",
     "edited_after_commit": false
   },
   "python": "3.12.10",
@@ -26,10 +26,10 @@
   "data_files_sha256": "6f39032bae55524a4df9645eca430000e9def93cb95e2973afa4f188d9b21c1a",
   "settings": {},
   "counts": {
-    "figures_that_agree": 296,
+    "figures_that_agree": 302,
     "figures_still_closed": 6
   },
   "files_sha256": {
-    "count_audit.json": "9e590e3258ecd523bd864a78e1fe4ad6e518d0c6b81869888a9fb2769e0f1da4"
+    "count_audit.json": "06412ef965e69afcccaf32f7c01f83c9d2ee2d5d87d42c5fd3421adf46fdb215"
   }
 }
