@@ -40,7 +40,7 @@ def test_both_versions_agree_on_the_invented_surveys(
     stored = tmp_path / "sample_counts.json"
     stored.write_text(json.dumps(count_sample.main()), encoding="utf-8")
     found = audit_counts.audit(stored, project.data, project.docs)
-    assert found["figures_that_agree"] == 224
+    assert found["figures_that_agree"] == 296
     assert found["figures_still_closed"] == 6
 
 
@@ -122,6 +122,23 @@ def test_an_error_in_a_model_value_is_caught(
     assert "total_by_respondent" in disputed(project.data, project.docs)
 
 
+def test_a_gap_read_as_zero_is_caught(
+    project: Project, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    original = surveys.load_survey
+
+    def spoiled(*arguments: Any) -> pd.DataFrame:
+        table = original(*arguments)
+        assert table["tinnitus"].isna().any()
+        return table.assign(tinnitus=table["tinnitus"].fillna(0))
+
+    monkeypatch.setattr(surveys, "load_survey", spoiled)
+    found = disputed(project.data, project.docs)
+    # Only the count of known values can tell the two apart.
+    assert "known" in found
+    assert "total" not in found
+
+
 def test_a_difference_stops_the_audit(
     project: Project, tmp_path: Path
 ) -> None:
@@ -160,7 +177,7 @@ def test_the_real_counts_agree_with_the_stored_ones() -> None:
     found = audit_counts.audit(
         RESULTS / "sample_counts.json", REAL, audit_counts.DOCS
     )
-    assert found["figures_that_agree"] == 224
+    assert found["figures_that_agree"] == 296
 
 
 @pytest.mark.parametrize("name", ["AUQ_I.xpt", "P_AUQ.xpt"])

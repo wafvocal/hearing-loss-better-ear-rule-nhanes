@@ -151,7 +151,8 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
     questions = {
         "SEQN": person,
         survey.device: answer(0.03),
-        "AUQ191": answer(0.15),
+        # Every 50th tinnitus answer is "don't know".
+        "AUQ191": np.where(np.arange(PEOPLE) % 50 == 7, 9.0, answer(0.15)),
     }
     if survey.asked_infections:
         questions["AUQ136"] = answer(0.2)

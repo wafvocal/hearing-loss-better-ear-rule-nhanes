@@ -100,7 +100,8 @@ def model_inputs(survey: surveys.Survey) -> dict[str, Any]:
     """Return totals of every value the models use, in two groups.
 
     The second total multiplies each value by the respondent number, so
-    it changes when a value is matched to the wrong person.
+    it changes when a value is matched to the wrong person. The count of
+    known values tells a gap from a zero, which add the same to a total.
     """
     answers = (surveys.FRUSTRATION,) if survey is surveys.PILOT else ()
     table = surveys.load_survey(survey, DATA, DOCS, answers)
@@ -118,6 +119,7 @@ def model_inputs(survey: surveys.Survey) -> dict[str, Any]:
     return {
         name: {
             column: {
+                "known": int(values[column][kept].notna().sum()),
                 "total": float(values[column][kept].sum()),
                 "total_by_respondent": float(
                     (values[column] * table["respondent"])[kept].sum()

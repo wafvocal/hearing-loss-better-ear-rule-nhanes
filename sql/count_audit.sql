@@ -160,8 +160,10 @@ SELECT
     coalesce(a.tinnitus IN (1, 2), false) AS tinnitus_known,
     coalesce(a.device = 1, false) AS device_user,
     a.device IS DISTINCT FROM 2 AS device_or_unknown,
-    a.tinnitus = 1 AS tinnitus,
-    a.infections = 1 AS infections,
+    -- Yes or no; refused and unknown answers become gaps.
+    CASE WHEN a.tinnitus IN (1, 2) THEN a.tinnitus = 1 END AS tinnitus,
+    CASE WHEN a.infections IN (1, 2) THEN a.infections = 1 END
+        AS infections,
     t.required,
     t.absent,
     t.wide_gap,
@@ -260,6 +262,8 @@ SELECT
     survey,
     people,
     variable,
+    -- The gaps were dropped above, so this counts the known values.
+    count(amount) AS known,
     sum(amount) AS total,
     sum(amount * id) AS total_by_respondent
 FROM grouped
