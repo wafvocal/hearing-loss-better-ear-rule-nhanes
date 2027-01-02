@@ -376,15 +376,18 @@ def score_once(
         for m, f in fits.items()
     }
     zero = group.table["worse"].to_numpy(float) <= LOW_FENCE
-    try:
-        main: bool | None = hearing_effect(group, level).above
-    except (FitError, np.linalg.LinAlgError):
-        main = None
+    passes: list[bool | None] = []
+    for adjusted in (False, True):
+        try:
+            passes.append(hearing_effect(group, level, adjusted).above)
+        except (FitError, np.linalg.LinAlgError):
+            passes.append(None)
     return {
         "raw": gains_of(raw, zero, group.design),
         "recalibrated": gains_of(refitted, zero, group.design),
         "limit": limit_of(group.design),
-        "main": main,
+        "main": passes[0],
+        "adjusted": passes[1],
     }
 
 
@@ -406,6 +409,8 @@ def rates(runs: list[dict[str, Any]], kind: str) -> dict[str, Any]:
     t = [r[kind]["t"] for r in runs]
     limit = [r["limit"] for r in runs]
     passed = [r["main"] is True for r in runs]
+    # The tests run in a fixed order: main, adjusted, then prediction.
+    in_order = [r["main"] is True and r["adjusted"] is True for r in runs]
     pairs = list(zip(t, limit, strict=True))
     above = {m: [x[m] > c for x, c in pairs] for m in t[0]}
     below = {m: [x[m] < -c for x, c in pairs] for m in t[0]}
@@ -417,7 +422,10 @@ def rates(runs: list[dict[str, Any]], kind: str) -> dict[str, Any]:
             m: float(np.mean([r[kind]["gain"][m] for r in runs]))
             for m in above
         },
-        "claim": float(np.mean(np.logical_and(passed, above[CHALLENGER]))),
+        "claim": float(np.mean(np.logical_and(in_order, above[CHALLENGER]))),
+        "claim_if_the_main_test_alone_passes": float(
+            np.mean(np.logical_and(passed, above[CHALLENGER]))
+        ),
         "share_kept_is_shown": len(kept) / len(runs),
         "typical_share_kept": float(np.median([k[0] for k in kept]))
         if kept
@@ -437,6 +445,14 @@ def summary(runs: list[dict[str, Any]]) -> dict[str, Any]:
     passed = [r["main"] is True for r in runs]
     return {
         "main_test_passes": float(np.mean(passed)),
+        "adjusted_version_passes_too": float(
+            np.mean(
+                [
+                    p and r["adjusted"] is True
+                    for p, r in zip(passed, runs, strict=True)
+                ]
+            )
+        ),
         "main_test_failed_fits": sum(r["main"] is None for r in runs),
         "recalibrated": rates(runs, "recalibrated"),
         "as_trained": rates(runs, "raw"),
