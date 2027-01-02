@@ -1,7 +1,7 @@
-import pyreadstat
 import re
 src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'bias_checks.py'),encoding='utf-8').read().split("if job=='floor'")[0].replace('job=sys.argv[1]','job="x"').replace("sys.argv[1]=='x'","False")
 exec(src)
+import pyreadstat
 sub=np.minimum(lo,25)/10; Z=np.c_[base,X[:,4],X[:,5],sub]; ever=(x.AUQ146==1).values
 def run(name,m):
     global w,st,cl

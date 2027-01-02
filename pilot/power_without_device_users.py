@@ -1,5 +1,5 @@
-import pyreadstat
 import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import pyreadstat
 import pandas as pd,numpy as np,sys,warnings
 warnings.filterwarnings('ignore'); d='data/nhanes'; R=lambda n:pd.read_sas(f'{d}/{n}.xpt')
 x=R('DEMO_G').merge(R('AUQ_G'),on='SEQN').merge(R('AUX_G'),on='SEQN'); x=x[x.RIDAGEYR>=20].copy()

@@ -1,5 +1,5 @@
-import pyreadstat
 import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
+import pyreadstat
 import sys,warnings,numpy as np,pandas as pd
 from scipy.stats import t as T
 warnings.filterwarnings('ignore'); R=lambda n,c:pyreadstat.read_xport(f'data/nhanes/{n}.xpt',usecols=c)[0][c]; K=4
