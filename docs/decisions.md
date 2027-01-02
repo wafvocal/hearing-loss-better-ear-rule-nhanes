@@ -4,18 +4,18 @@
 |---|---|---|
 | 2027-01-02 | Approve the changes of draft 0.7, with a third version of the main test, the adjusted version as a second main result, and a prediction claim that rests on refitted cutoffs | The author chose these three options after a full review of the repository; the license stays undecided for now |
 | 2027-01-02 | Add a third version of the main test with noise exposure, race and Hispanic origin, education and interview language | NHANES measured them in all three surveys, and the plan had wrongly said that noise exposure was not measured |
-| 2027-01-02 | Report the adjusted odds ratio as a second main result with its interval | The main test passes in 77% to 80% of simulated runs when only tinnitus and high tones matter, so the adjusted version carries the information about the formula's own tones |
+| 2027-01-02 | Report the adjusted odds ratio as a second main result with its interval | The main test passes in 78% to 83% of simulated runs when only tinnitus and high tones matter, so the adjusted version carries the information about the formula's own tones |
 | 2027-01-02 | Let a prediction claim rest on the gain after refitting each model's cutoffs on 2015-16 | A shift in overall frustration between the surveys moved the share of runs with a gain from 13% to 60% in simulations, and from 27% to 47% after refitting |
 | 2027-01-02 | Train the prediction models on an invented pilot in every simulated run | Scoring models trained on the real pilot against a different invented truth understated false claims |
 | 2027-01-02 | Leave answers given by someone else out of every analysis | Another person cannot report how often someone feels frustrated |
 | 2027-01-02 | Give a no-response reading 5 dB above the loudest level recorded at that tone | One level for the whole survey put 8 kHz at 115 dB in 2017-2020, where the audiometer reached 95 dB |
 | 2027-01-02 | Report a test of equal slopes across the cutoffs beside every main result | The pilot odds ratio runs from 1.58 for ever frustrated to 5.06 for always frustrated |
 | 2027-01-02 | Give no ear-weight range for both surveys together | The two surveys describe different age groups, so a combined range would describe neither |
-| 2027-01-02 | Base the weights for people left out on background and the general hearing rating, in place of device use and tinnitus | Adults without a complete hearing test differ from the rest in interview language, noise exposure and depression, and hardly in device use or tinnitus |
+| 2027-01-02 | Base the weights for people left out on background and the general hearing rating, in place of device use and tinnitus | Adults without a complete hearing test differ from the rest in interview language, noise exposure and depression, and hardly in device use or tinnitus. Depression is left out of the weights because half of these adults lack a score |
 | 2027-01-02 | State the gain at each cutoff beside any claim on prediction, and check it with a log score | More than half of the error measure comes from "ever" against "never", so a gain could hide a loss at the rare strong answers |
 | 2027-01-02 | Add the PHQ-9 depression score as a labeled check, apart from the third version | Low mood can follow from hearing trouble as well as cause frustration, so holding it constant could remove part of a real effect |
 | 2027-01-02 | Approve draft 0.6 of the analysis plan for the work on the pilot and on invented answers | The three questions, both decision tables and the build stages were read and accepted. The tag and the confirmation answers wait for a second approval after the code review and the rehearsal |
-| 2027-01-02 | Describe a link found before adjustment as a link, without saying that the formula misses frustration | In simulations the main test passes in 77% to 80% of runs when high tones explain the whole link. The tests and the order of the rows are unchanged |
+| 2027-01-02 | Describe a link found before adjustment as a link, without saying that the formula misses frustration | In simulations the main test passes in 78% to 83% of runs when high tones explain the whole link. The tests and the order of the rows are unchanged |
 | 2027-01-02 | Report a prediction gain as a percentage of the score's error in the same sentence as the claim | The gain in the pilot is under 1% of that error, so a claim alone could sound larger than it is |
 | 2027-01-02 | Report the ear weight as a range of allowed weights, without a pass or fail | The test ended inconclusive in most simulated settings, and no result of it changes the other two questions |
 | 2027-01-02 | Review the code and rehearse the full run before the plan is tagged | An error found after the answers open can no longer be fixed without affecting the result |
@@ -34,7 +34,7 @@
 | 2027-01-02 | Repeat the main test with tinnitus and 4 to 8 kHz hearing held constant | Either one can produce frustration in people the formula scores as zero |
 | 2027-01-02 | Describe the noise, whisper and general hearing questions without testing them | Three questions are enough for the time available, and the general ratings were already seen |
 | 2027-01-02 | Take the range of ear weights from the flexible model | The score model misled when frustration started below 25 dB, the pattern the pilot supports |
-| 2027-01-01 | Let the AMA score follow a curve in every test | The straight-line version rejected a true 5:1 rule in 60% to 94% of simulations with a curved effect |
+| 2027-01-01 | Let the AMA score follow a curve in every test | The straight-line version rejected a true 5:1 rule in 60% to 94% of simulations with a curved effect, in a run made before results were stored (first review) |
 | 2027-01-01 | Report the range of shares the data allow | The pilot allows shares from 0.08 to 0.91, or 0.06 to 0.92 with tinnitus held constant |
 | 2027-01-01 | Treat the whisper question as a comparison | It differs from the frustration question in setting, wording and answer format |
 | 2027-01-01 | Drop the Bayesian model | It lacked defined priors and answered no stated question |

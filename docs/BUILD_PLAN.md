@@ -54,7 +54,6 @@ Anything dropped is removed from the analysis plan before the tag, and everythin
 2. Results by age group and by difference between the ears
 3. The comparison of starting levels
 4. Scoring the 2017-2020 survey with the stored models
-5. The pilot comparison of 30 formulas, which shrinks to the four main ones
 
 The data checks, question 1 with its adjusted version, the single scoring of 2015-16 and the formula simulations all stay.
 

@@ -23,7 +23,7 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Large share to rule out | 0.35 | Chosen | About twice the formula's share. Used by the earlier ear-weight test, which is now a description | `ear_weight.LARGE_SHARE` |
 | Main error rate | 2.5%, one-sided | Convention | Equals a two-sided 5% test | `ear_weight.ALPHA` |
 | Error rate for survey differences | 5%, two-sided | Convention | Used by the earlier ear-weight test | `ear_weight.DIFFERENCE_ALPHA` |
-| Degrees of freedom | 17, 15 and 25 | Data | Sampling units minus strata in 2011-12, 2015-16 and 2017-2020; Welch-Satterthwaite when surveys are combined | `ordinal.Design` |
+| Degrees of freedom | 17, 15 and 25 | Data | Sampling units minus strata in 2011-12, 2015-16 and 2017-2020; Welch-Satterthwaite for a difference between two surveys | `ordinal.Design` |
 | Bends in the challenger model | 10, 20, 30 and 45 dB | Chosen | The same bands as the flexible ear-weight model | `prediction.BANDS` |
 | Groups for cross-validation | 5, of whole sampling units | Convention | Keeps people from one sampling unit on one side of each split | `prediction.FOLDS` |
 | Formulas compared | 25 or 15 dB start, with a worse-ear share of 1/6 or 1/2 | Chosen | The rule, the start proposed in 1998 and 2013, and equal ears | `prediction.FORMULAS` |
@@ -36,13 +36,13 @@ Each setting below has a source, so a reader can tell a published rule from a ch
 | Random error in high tones | 5 or 8 dB in each ear's average | Assumed | Checks how far measurement error weakens the adjusted version | `run_starting_level.SETTINGS` |
 | Wrong tinnitus answers | 20%, chosen at random | Assumed | Checks the same for the tinnitus question | `run_starting_level.SETTINGS` |
 | Spread between sampling units | 0.2 log odds | Assumed | Used only for invented answers | `simulate.UNIT_SPREAD` |
-| Weights for people left out | A logistic model on background and the general hearing rating | Chosen | These differ most between adults with and without a complete test | `balance.completeness_weights` |
+| Weights for people left out | A logistic model on background and the general hearing rating | Chosen | Several of these differ between adults with and without a complete test | `balance.completeness_weights` |
 | Groups in the calibration check | 5, of about equal survey weight | Convention | Fine enough to show a trend, with enough people in each | `prediction.GROUPS` |
 | First simulation seeds | 2027, 60000, 70000, 75000, 80000 and 90000 | Chosen | Any fixed value makes the runs repeatable | `scripts/` |
 
 ## Figures
 
-Every figure quoted in the plan comes from one of these files, and each can be rebuilt with the command shown. A few figures in the reviews describe checks that were run once, and those say so.
+The figures quoted in the plan come from these files, and each can be rebuilt with the command shown. One exception is the note that the two 1 kHz readings differ by more than 10 dB for one ear, which was counted once from the hearing files. A few figures in the reviews describe checks that were run once, and those say so.
 
 | File | Holds | Command |
 |---|---|---|

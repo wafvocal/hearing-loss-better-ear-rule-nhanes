@@ -65,7 +65,6 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Build plan now gives the lock its own tested stage and reruns the simulations with package code before the tag
 - Code lines now stay within 78 characters, and comments and docstrings within 72, inside the limits of PEP 8
 - Ear weight is now reported as a range of allowed weights, and its test and decision table are gone
-- Prediction simulations now score the models trained on the real pilot, where they used to train on invented answers
 - Decision tables now refer to the whole interval, and each says which survey and version it means
 - Conclusions of the main test now speak of a link that remains after adjustment, where they used to name a cause
 - Code review and a full rehearsal now come before the plan is tagged
@@ -95,14 +94,14 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Statement that most runs with no effect end as inconclusive, which described tinnitus-only settings
 - Table of survey sizes in the plan, which counted everyone due a hearing test as tested; 629 of the 4,500 people in the pilot have a blank hearing record
 - Claim that prediction favors equal ears under a true 5:1 rule, which came from high-tone hearing in the simulated setting
-- Chance of a prediction claim, given as 43% and now 29%
+- Chance of a prediction claim, given as 43%, then 29%, and now 17%
 - Effect described as half the pilot's, which was 72% of it
 - Prediction check, which counted a missing answer as "never" and skipped a stratum with one sampling unit; no quoted figure was affected
 - Descriptions of two earlier studies, and the stated purpose of the 1979 formula
 - Pilot intervals, which were too narrow
 - Data loader, which a renamed file could have bypassed
 - Two rows of the decision table that could give a confident wrong conclusion
-- Pilot value for the flexible test, reported as 2.07 and now 1.12
+- Pilot value for the flexible test, reported as 2.07, then 1.12, and now 1.13
 - Nine unknown answers on tinnitus or hearing devices that were counted as no (the commit message says seven)
 - Simulation runner, which could record more runs than it did when the count was uneven
-- Count of possible cross-hearing in 2017-2020, reported as 83 and now 82
+- Count of possible cross-hearing in 2017-2020, reported as 83, then 82, and now 78
