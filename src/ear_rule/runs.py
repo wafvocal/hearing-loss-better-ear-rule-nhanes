@@ -2,7 +2,8 @@
 
 A run starts by comparing the survey files with their recorded
 checksums. Results are held in memory and replace the earlier files only
-when the whole run has finished. Each finished run leaves a record
+when the whole run has finished. If a file cannot be replaced, the
+earlier files are put back. Each finished run leaves a record
 beside its results, with the code version, settings, counts and
 checksums of the files it wrote. A local log keeps every start, finish
 and failure.
@@ -16,7 +17,7 @@ from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
-from importlib.metadata import version
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
@@ -47,7 +48,9 @@ class Run:
     def save(self, name: str, content: Mapping[str, Any] | str) -> None:
         """Keep a results file, given as text or as values for JSON."""
         if not isinstance(content, str):
-            content = json.dumps(content, indent=2, default=float)
+            content = json.dumps(
+                content, indent=2, default=float, allow_nan=False
+            )
         self.files[name] = content.rstrip("\n") + "\n"
 
 
@@ -56,24 +59,46 @@ def text_digest(text: str) -> str:
     return hashlib.sha256(text.replace("\r\n", "\n").encode()).hexdigest()
 
 
+def _git(root: Path, *arguments: str) -> str | None:
+    """Return what a git command prints, or None if it fails."""
+    found = subprocess.run(
+        ["git", "-C", str(root), *arguments],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return found.stdout.strip() if found.returncode == 0 else None
+
+
+def edited_since(root: Path, commit: str) -> bool | None:
+    """Return whether the code differs from a commit, if known."""
+    changed = _git(root, "diff", "--name-only", commit, "--", *CODE)
+    added = _git(
+        root, "ls-files", "--others", "--exclude-standard", "--", *CODE
+    )
+    if changed is None or added is None:
+        return None
+    return bool(changed or added)
+
+
 def code_version(root: Path) -> dict[str, Any]:
     """Return the commit of the code and whether it was edited since."""
-
-    def git(*arguments: str) -> str | None:
-        found = subprocess.run(
-            ["git", "-C", str(root), *arguments],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        return found.stdout.strip() if found.returncode == 0 else None
-
-    commit = git("rev-parse", "HEAD")
-    changes = git("status", "--porcelain", "--", *CODE) if commit else None
+    commit = _git(root, "rev-parse", "HEAD")
     return {
         "commit": commit,
-        "edited_after_commit": bool(changes) if commit else None,
+        "edited_after_commit": edited_since(root, commit) if commit else None,
     }
+
+
+def package_versions() -> dict[str, str | None]:
+    """Return the version of each package, None if it is absent."""
+    versions: dict[str, str | None] = {}
+    for package in PACKAGES:
+        try:
+            versions[package] = version(package)
+        except PackageNotFoundError:
+            versions[package] = None
+    return versions
 
 
 def _now() -> datetime:
@@ -91,14 +116,30 @@ def _write(files: Mapping[Path, str]) -> None:
     """Write every file in full under another name, then swap them in.
 
     If a swap fails, for example because the old file is open elsewhere,
-    the new text stays on disk under a name that ends in ``.part``.
+    every earlier file is put back. The new text stays on disk under a
+    name that ends in ``.part``.
     """
+    earlier = {p: p.read_bytes() if p.exists() else None for p in files}
     drafts = {path: path.with_name(f"{path.name}.part") for path in files}
     for path, text in files.items():
         path.parent.mkdir(parents=True, exist_ok=True)
         drafts[path].write_text(text, encoding="utf-8", newline="\n")
-    for path, draft in drafts.items():
-        draft.replace(path)
+    swapped = []
+    try:
+        for path, draft in drafts.items():
+            draft.replace(path)
+            swapped.append(path)
+    except OSError:
+        for path in swapped:
+            drafts[path].write_text(
+                files[path], encoding="utf-8", newline="\n"
+            )
+            old = earlier[path]
+            if old is None:
+                path.unlink()
+            else:
+                path.write_bytes(old)
+        raise
 
 
 @contextmanager
@@ -128,9 +169,13 @@ def record(
                 f"{', '.join(changed)}."
             )
             raise ChangedDataError(msg)
-        code = code_version(root)
+        code, packages = code_version(root), package_versions()
         yield run
         ended = _now()
+        run.counts = {name: int(n) for name, n in run.counts.items()}
+        if code["edited_after_commit"] is False:
+            # The code may have been edited while the run was going on.
+            code["edited_after_commit"] = edited_since(root, code["commit"])
         details = {
             **entry,
             "seconds": int(
@@ -140,7 +185,7 @@ def record(
             ),
             "code": code,
             "python": platform.python_version(),
-            "packages": {package: version(package) for package in PACKAGES},
+            "packages": packages,
             "data_files_sha256": text_digest(
                 manifest.read_text(encoding="utf-8")
             ),
@@ -169,7 +214,7 @@ def record(
                 **entry,
                 "ended": _now().isoformat(),
                 "outcome": outcome,
-                **run.counts,
+                **{name: int(n) for name, n in run.counts.items()},
             },
         )
         raise
@@ -199,3 +244,28 @@ def files_without_a_matching_record(results: Path) -> list[str]:
             ):
                 wrong.append(file)
     return wrong
+
+
+def unsuitable_records(results: Path) -> list[str]:
+    """Return records of trials and of code that was not committed."""
+    return [
+        path.stem
+        for path in sorted((results / "runs").glob("*.json"))
+        for kept in [json.loads(path.read_text(encoding="utf-8"))]
+        if kept["trial"]
+        or not kept["code"]["commit"]
+        or kept["code"]["edited_after_commit"] is not False
+    ]
+
+
+def files_without_a_record(results: Path) -> list[str]:
+    """Return results files that no run record mentions."""
+    recorded: set[str] = set()
+    for path in (results / "runs").glob("*.json"):
+        kept = json.loads(path.read_text(encoding="utf-8"))
+        recorded |= set(kept["files_sha256"])
+    return sorted(
+        path.name
+        for path in results.iterdir()
+        if path.is_file() and path.name not in recorded
+    )

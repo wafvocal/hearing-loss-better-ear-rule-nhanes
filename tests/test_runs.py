@@ -1,7 +1,12 @@
 """A finished run leaves a record; a failed one changes nothing."""
 
 import json
+import platform
+import subprocess
+from datetime import UTC, datetime
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -34,9 +39,9 @@ def outcomes(root: Path) -> list[str]:
     return [json.loads(line)["outcome"] for line in lines]
 
 
-def finish(root: Path, value: int, trial: bool = False) -> None:
+def finish(root: Path, value: float, trial: bool = False) -> None:
     with runs.record("demo", root, {"first_seed": 7}, trial) as run:
-        run.counts["finished"] = value
+        run.counts["finished"] = 1
         run.save("demo.json", {"value": value})
         run.save("demo.md", "A table")
 
@@ -129,6 +134,29 @@ def test_new_results_survive_when_the_old_file_cannot_be_replaced(
     assert outcomes(root)[-1] == "stopped by PermissionError"
 
 
+def test_a_failed_swap_puts_the_earlier_files_back(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    finish(root, 1)
+    original = Path.replace
+
+    def refuse_the_table(self: Path, target: Path) -> Path:
+        if target.name == "demo.md":
+            raise PermissionError(target)
+        return original(self, target)
+
+    monkeypatch.setattr(Path, "replace", refuse_the_table)
+    with pytest.raises(PermissionError):
+        finish(root, 2)
+    monkeypatch.undo()
+    results = root / "results"
+    assert json.loads((results / "demo.json").read_text()) == {"value": 1}
+    assert json.loads((results / "demo.json.part").read_text()) == {
+        "value": 2
+    }
+    assert runs.files_without_a_matching_record(results) == []
+
+
 def test_an_edited_results_file_is_noticed(root: Path) -> None:
     finish(root, 1)
     (root / "results" / "demo.json").write_text('{"value": 3}\n')
@@ -145,6 +173,124 @@ def test_the_code_version_is_known_only_inside_a_repository(
         "edited_after_commit": None,
     }
     assert len(str(runs.code_version(ROOT)["commit"])) == 40
+
+
+def git(root: Path, *arguments: str) -> None:
+    who = ["-c", "user.name=test", "-c", "user.email=test@example.org"]
+    subprocess.run(
+        ["git", "-C", str(root), *who, *arguments],
+        check=True,
+        capture_output=True,
+    )
+
+
+@pytest.fixture
+def repository(root: Path) -> Path:
+    """The same project folder with its code committed."""
+    for folder in ("src", "scripts", "sql"):
+        (root / folder).mkdir()
+        (root / folder / "code.txt").write_text("one\n")
+    for file in ("pyproject.toml", "uv.lock"):
+        (root / file).write_text("one\n")
+    git(root, "init", "-q")
+    git(root, "add", "src", "scripts", "sql", "pyproject.toml", "uv.lock")
+    git(root, "commit", "-q", "--no-verify", "-m", "code")
+    return root
+
+
+def kept_record(root: Path, folder: str = "results") -> dict[str, Any]:
+    path = root / folder / "runs" / "demo.json"
+    found: dict[str, Any] = json.loads(path.read_text())
+    return found
+
+
+def test_a_record_describes_the_run(
+    repository: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    clock = iter([1_000, 1_042])
+    monkeypatch.setattr(
+        runs, "_now", lambda: datetime.fromtimestamp(next(clock), UTC)
+    )
+    finish(repository, 1)
+    kept = kept_record(repository)
+    manifest = repository / "docs" / "data_files.json"
+    assert kept["trial"] is False
+    assert kept["seconds"] == 42
+    assert len(kept["code"]["commit"]) == 40
+    assert kept["code"]["edited_after_commit"] is False
+    assert kept["python"] == platform.python_version()
+    assert kept["packages"]["numpy"] == version("numpy")
+    assert kept["data_files_sha256"] == runs.text_digest(manifest.read_text())
+    assert runs.unsuitable_records(repository / "results") == []
+
+
+@pytest.mark.parametrize("folder", ["src", "scripts", "sql"])
+@pytest.mark.parametrize("new", [True, False])
+def test_edited_code_is_recorded(
+    repository: Path, folder: str, new: bool
+) -> None:
+    name = "new.txt" if new else "code.txt"
+    (repository / folder / name).write_text("two\n")
+    finish(repository, 1)
+    assert kept_record(repository)["code"]["edited_after_commit"] is True
+    assert runs.unsuitable_records(repository / "results") == ["demo"]
+
+
+def test_an_edit_during_the_run_is_recorded(repository: Path) -> None:
+    with runs.record("demo", repository) as run:
+        (repository / "src" / "code.txt").write_text("two\n")
+        run.save("demo.json", {"value": 1})
+    assert kept_record(repository)["code"]["edited_after_commit"] is True
+
+
+def test_a_git_failure_leaves_the_edit_status_unknown(
+    repository: Path,
+) -> None:
+    (repository / ".git" / "index").write_bytes(b"damaged")
+    found = runs.code_version(repository)
+    assert found["commit"]
+    assert found["edited_after_commit"] is None
+
+
+def test_a_trial_says_so_and_is_unsuitable(repository: Path) -> None:
+    finish(repository, 1, trial=True)
+    assert kept_record(repository, "trial")["trial"] is True
+    assert runs.unsuitable_records(repository / "trial") == ["demo"]
+
+
+def test_an_absent_package_leaves_the_results_intact(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def find(package: str) -> str:
+        if package == "duckdb":
+            raise PackageNotFoundError(package)
+        return "1.0"
+
+    monkeypatch.setattr(runs, "version", find)
+    finish(root, 1)
+    assert kept_record(root)["packages"]["duckdb"] is None
+
+
+def test_a_missing_number_is_refused(root: Path) -> None:
+    with pytest.raises(ValueError, match="JSON"):
+        finish(root, float("nan"))
+
+
+def test_a_results_file_without_a_record_is_noticed(root: Path) -> None:
+    finish(root, 1)
+    (root / "results" / "stray.json").write_text("{}")
+    assert runs.files_without_a_record(root / "results") == ["stray.json"]
+
+
+def test_stored_results_come_from_committed_code() -> None:
+    """Four files were kept from drafts made before records existed."""
+    assert runs.unsuitable_records(ROOT / "results") == []
+    assert runs.files_without_a_record(ROOT / "results") == [
+        "prediction_design_draft_0.5.json",
+        "simulations_draft_0.2_table.json",
+        "simulations_draft_0.3_table.json",
+        "starting_level_first_check.json",
+    ]
 
 
 def test_stored_results_match_the_runs_that_wrote_them() -> None:
