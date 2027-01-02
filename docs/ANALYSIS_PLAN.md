@@ -60,8 +60,9 @@ People with higher hearing levels are also older, so the main test holds age and
 | Also without hearing-device users | 1.63 (1.35 to 1.97) |
 | Also adjusted for tinnitus and hearing at 4 to 8 kHz | 1.27 (0.99 to 1.62) |
 | Third version, also adjusted for noise exposure, race and Hispanic origin, education and interview language | 1.24 (0.95 to 1.61) |
+| Third version with the PHQ-9 depression score | 1.26 (0.95 to 1.67) |
 
-Read through the decision table below, the pilot would fall in the row for a link before adjustment only. The third version leaves out 5 of the 3,334 adults, whose answers to one of its questions are unknown, and moves the estimate little. Tinnitus and high-tone hearing remain possible explanations. The adjusted estimate lies 2.06 standard errors above no link, where 2.11 is needed (the 97.5% point of the t distribution with 17 degrees of freedom). The pilot prompted the question, so this result is exploratory.
+Read through the decision table below, the pilot would fall in the row for a link before adjustment only. The third version leaves out 5 of the 3,334 adults, whose answers to one of its questions are unknown, and moves the estimate little. Adding depression leaves out 228 people without a complete score and moves it little as well. Tinnitus and high-tone hearing remain possible explanations. The adjusted estimate lies 2.06 standard errors above no link, where 2.11 is needed (the 97.5% point of the t distribution with 17 degrees of freedom). The pilot prompted the question, so this result is exploratory.
 
 The odds ratio also grows along the scale, so the single number hides a stronger link with frequent frustration. It is 1.58 (1.31 to 1.91) for ever being frustrated and 5.06 (2.68 to 9.55) for always being frustrated. Only 32 people in this group answered "always", which explains the wide second interval.
 
@@ -160,7 +161,7 @@ A test passes when its one-sided p value is below 2.5%. That is the same as a tw
 
 The 2015-16 main test is the primary test of the study, and its adjusted version is a second main result, reported with its interval and the range of odds ratios it rules out. The tests on 2015-16 run in a fixed order: the main test, then the adjusted version, then the prediction gain of question 2. Each is tested at 2.5% only if the one before it passed, so the chance of any false claim among them stays at 2.5%. The conclusion for ages 70 and over is secondary and has its own error rate, which the simulations below put at 3% to 4%.
 
-The third version is reported beside the adjusted one with its interval and carries no row of its own. If it would put a survey in a different row, the summary names it in the same sentence. NHANES also measured depression with the PHQ-9 questionnaire, in files this project has not yet downloaded. If they are added before the tag, a version with the PHQ-9 score is reported as a labeled check, since mood may also lie between hearing and frustration.
+The third version is reported beside the adjusted one with its interval and carries no row of its own. If it would put a survey in a different row, the summary names it in the same sentence. Depression gets a labeled check of its own, which adds the PHQ-9 score (0 to 27) to the third version for people who answered all nine items. It stays apart because low mood can follow from hearing trouble as well as cause frustration, so holding it constant could remove part of a real effect.
 
 The limit of 1.25 is a judgment made for this project, with no published standard behind it. The single odds ratio assumes the same link at every cutoff of the scale, which the pilot puts in doubt. A survey-weighted test of equal slopes across the four cutoffs is therefore reported beside every result, and "small or absent" is read together with the odds ratio at each cutoff. In a group where 25% are ever frustrated, that odds ratio would raise the share to 29% for a 10 dB difference in hearing.
 
@@ -189,7 +190,7 @@ These simulations separate the two kinds of error that a test can make. A false 
 
 The main test alone is a weaker guide to the cause. With no link of any kind, it passes in 2.9% of the 2015-16 runs and 3.0% of the older survey's, against the 2.5% it was designed for. An earlier run of the same settings gave 4.0% for the older survey, so its true rate may lie a little above the design. The main test passes in 9% to 12% of runs when only tinnitus matters, and in 78% to 83% when high tones matter too. A link found before adjustment says that frustration rises with hearing level, and leaves the reason open.
 
-These rates also show how often a positive result would be right, in one illustration. Suppose that a remaining effect as large as in the pilot, and an effect of tinnitus and high tones alone, were equally likely beforehand. A link that remains after adjustment would then be real about 91% of the time, or 87% with 5 dB of error in the high tones. A pass of the main test alone would point to the formula's own tones only 55% of the time. Causes that no model here includes, such as mood or attention, are outside all of these rates.
+These rates also show how often a positive result would be right, in one illustration. Suppose that a remaining effect as large as in the pilot, and an effect of tinnitus and high tones alone, were equally likely beforehand. A link that remains after adjustment would then be real about 91% of the time, or 87% with 5 dB of error in the high tones. A pass of the main test alone would point to the formula's own tones only 55% of the time. Causes that the simulations leave out, such as noise exposure, mood or attention, are outside all of these rates.
 
 If the link is as large as in the pilot, the main test detects it in 98% of runs and the adjusted version in 37%. The true effect may be smaller, because the pilot suggested the question. With every hearing effect halved, the rates are 64% and 13%. An adjusted result that falls short is therefore weak evidence that tinnitus or high tones explain the link.
 
@@ -209,8 +210,11 @@ The second test asks whether a model that keeps both ears' hearing levels predic
 | Included in both | Sex, age and age squared |
 | Prediction | The chance of each of the five answers, from a survey-weighted proportional-odds model |
 | Error measure | Ranked probability score, the average squared gap between predicted and actual answers over the four cutoffs of the scale; lower is better |
-| Gain | The reference's error minus the challenger's for the same person, averaged with survey weights |
+| Refitted cutoffs | Before scoring, the four cutoffs of each trained model are fitted again on 2015-16, with its slopes unchanged. Each person is scored with cutoffs fitted to other sampling units |
+| Gain | The reference's error minus the challenger's for the same person, averaged with survey weights. The refitted models decide, and the gain of the models as trained is reported beside it |
 | Interval | 95%, from sampling units within strata and the t distribution with 15 degrees of freedom |
+
+Refitting the cutoffs separates two things that a raw gain mixes. Adults in 2015-16 may report more or less frustration overall than in the pilot, for reasons unrelated to hearing, and the trained models would carry the old level with them. With the cutoffs refitted, a gain has to come from the hearing levels.
 
 The challenger was chosen by simulation from three versions. It finds a real gain more often than a four-term version, and a ten-term version overtakes it only in settings with a stronger effect. Its changes of slope match those of the gradual settings, which favors it slightly there. In the pilot it ranked below both other versions, so the choice works against a flattering result.
 
@@ -219,9 +223,9 @@ The first row that applies gives the conclusion.
 | Result in 2015-16 | Conclusion |
 |---|---|
 | A stored file fails its checksum, or a predicted chance is missing, outside 0 to 1, or out of order | Reported as a failure, and no replacement is chosen |
-| The whole interval is below zero | This trained challenger predicts worse than the score, which says nothing about the information in the hearing levels |
-| The whole interval is above zero, and the main test of question 1 passes in 2015-16 | The challenger predicts frustration better than the score does, stated with the gain as a percentage of the score's error and its interval |
-| The whole interval is above zero, and that test falls short or fails to fit | The gain is shown as a description, without a claim |
+| The whole interval is below zero | This trained challenger predicts worse than the score, which leaves open whether the hearing levels carry more information |
+| The whole interval is above zero, and the main test of question 1 and its adjusted version both pass in 2015-16 | The challenger predicts frustration better than the score does, stated with the gain as a percentage of the score's error and its interval |
+| The whole interval is above zero, and either of them falls short or fails to fit | The gain is shown as a description, without a claim |
 | Any other result | Inconclusive, reported with the interval |
 
 Question 1 can pass beside an inconclusive or negative gain without contradiction, because the score can miss a link that is too weak to improve prediction. A claimed gain would leave its cause open, since the challenger differs from the score in its starting level, ear weight and shape together.
@@ -350,7 +354,7 @@ These smaller choices could each move a result slightly, so they are settled her
 4. Have the code reviewed independently and rehearse the full run on invented answers. Remove from this plan anything that lacks tested code.
 5. Tag this plan `plan-v1.0` and record the lock file, which build stage 5 completes. The data loader then refuses the confirmation answers until the plan, models, code, packages and data files all match it.
 6. Run question 1 in each survey, then question 2 on 2015-16, each once, and read the conclusions from the tables.
-7. Repeat question 1 without device users and without possible cross-hearing. Repeat it with exclusion weights, at each cutoff of the frustration scale with the test of equal slopes, leaving out one person at a time, and with the third version. Describe it separately for adults who rated their hearing as excellent and for the rest.
+7. Repeat question 1 without device users and without possible cross-hearing. Repeat it with exclusion weights, at each cutoff of the frustration scale with the test of equal slopes, leaving out one person at a time, with the third version, and with depression added to it. Describe it separately for adults who rated their hearing as excellent and for the rest.
 8. Repeat question 2 with hearing alone, at each cutoff of the scale, and with the other formulas. Check calibration, show results by age group and by difference between the ears, and describe how the stored models do on 2017-2020.
 9. Report the range of ear weights, draw the frustration curve from 0 to 60 dB, and compare starting levels.
 
@@ -366,7 +370,7 @@ The main test can show that frustration rises with hearing loss below 25 dB, whi
 
 The main conclusion is partly predictable from work that others have published. General hearing difficulty below 25 dB was already published for the 2015-16 survey, and frustration is likely to follow it. The adjusted version is the harder test, and the pilot fell just short of passing it.
 
-Reported frustration depends on more than hearing, and a survey taken at one time shows association only. Tinnitus and high-tone loss may share a cause with hearing loss at the formula's tones, so adjusting for them could remove part of a real effect. The third version adds the noise exposure, race and Hispanic origin, education and interview language that NHANES measured. Hearing in noise, attention and mood stay out of every model and could explain part of the link. The adjusted version also assumes that high tones act through its own curve, and two simulated settings with another form left its false alarm rate unchanged.
+Reported frustration depends on more than hearing, and a survey taken at one time shows association only. Tinnitus and high-tone loss may share a cause with hearing loss at the formula's tones, so adjusting for them could remove part of a real effect. The third version adds the noise exposure, race and Hispanic origin, education and interview language that NHANES measured. Depression enters one labeled check. Hearing in noise and attention stay out of every model and could explain part of the link. The adjusted version also assumes that high tones act through its own curve, and two simulated settings with another form left its false alarm rate unchanged.
 
 Small errors in the hearing test matter more below 25 dB, where people differ by only a few decibels. Random error in the tested term usually weakens the link. Random error in tinnitus or high-tone hearing works the other way, because the adjustment then removes too little. Background noise during testing could raise the recorded levels of some people.
 

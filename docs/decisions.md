@@ -11,7 +11,7 @@
 | 2027-01-02 | Give a no-response reading 5 dB above the loudest level recorded at that tone | One level for the whole survey put 8 kHz at 115 dB in 2017-2020, where the audiometer reached 95 dB |
 | 2027-01-02 | Report a test of equal slopes across the cutoffs beside every main result | The pilot odds ratio runs from 1.58 for ever frustrated to 5.06 for always frustrated |
 | 2027-01-02 | Give no ear-weight range for both surveys together | The two surveys describe different age groups, so a combined range would describe neither |
-| 2027-01-02 | Keep the PHQ-9 depression score as a labeled check, pending the download of three more files | New data files are downloaded only with the author's approval |
+| 2027-01-02 | Add the PHQ-9 depression score as a labeled check, apart from the third version | Low mood can follow from hearing trouble as well as cause frustration, so holding it constant could remove part of a real effect |
 | 2027-01-02 | Approve draft 0.6 of the analysis plan for the work on the pilot and on invented answers | The three questions, both decision tables and the build stages were read and accepted. The tag and the confirmation answers wait for a second approval after the code review and the rehearsal |
 | 2027-01-02 | Describe a link found before adjustment as a link, without saying that the formula misses frustration | In simulations the main test passes in 77% to 80% of runs when high tones explain the whole link. The tests and the order of the rows are unchanged |
 | 2027-01-02 | Report a prediction gain as a percentage of the score's error in the same sentence as the claim | The gain in the pilot is under 1% of that error, so a claim alone could sound larger than it is |

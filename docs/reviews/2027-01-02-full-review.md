@@ -6,7 +6,7 @@ January 2, 2027, after the audit of the second day. Seven automated reviews, run
 
 | Finding | Evidence | Change |
 |---|---|---|
-| The plan said noise exposure was not measured | The pilot and both confirmation questionnaires ask about firearms, loud noise at work and very loud noise outside work | A third version of the main test adds noise exposure, race and Hispanic origin, education and interview language |
+| The plan said noise exposure was not measured | The pilot and both confirmation questionnaires ask about firearms, loud noise at work and very loud noise outside work | A third version of the main test adds noise exposure, race and Hispanic origin, education and interview language, and a labeled check adds the PHQ-9 depression score |
 | The main test says little about the formula's own tones | It passes in 77% to 80% of simulated runs when only tinnitus and high tones matter, and the adjusted version passes in 37% of runs of the setting that matches the pilot | The adjusted odds ratio becomes a second main result with its interval |
 | Several tests shared the error rate loosely | The adjusted version and question 2 each kept 2.5%, so a false claim could approach 5% | The tests on 2015-16 run in a fixed order: main, adjusted, then prediction |
 | Answers given by someone else were in every analysis | 5, 6 and 32 adults with both ears complete had a proxy respondent | They are left out; the survey design keeps them for the variance |
@@ -65,7 +65,6 @@ The codebook pages of the confirmation questionnaires print how many people gave
 
 | Point | Reason |
 |---|---|
-| The PHQ-9 depression check | Three more files need the author's approval to download |
 | A license | The author has not chosen one yet |
 | Tests for the scripts | Stages 3 and 4 move the code into the package |
 | The full lock | Stage 5 |

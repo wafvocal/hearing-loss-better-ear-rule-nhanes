@@ -37,7 +37,7 @@ Changes to this project are listed below in the format of [Keep a Changelog](htt
 - Record of each run, with its code version, settings, counts and checksums
 - Invented version of the three surveys, used to test the path from file to conclusion
 - Table of the people left at each step, from the survey files to each analysis
-- Third version of the main test, adding noise exposure, race and Hispanic origin, education and interview language
+- Third version of the main test, adding noise exposure, race and Hispanic origin, education and interview language, and a check that also adds depression
 - Recalibrated prediction gain, with each model's cutoffs refitted on the later survey by cross-fitting
 - Simulated settings in which high tones act through a form the adjusted version lacks
 - Test of equal slopes across the cutoffs, Korn-Graubard intervals and a glossary in the plan
