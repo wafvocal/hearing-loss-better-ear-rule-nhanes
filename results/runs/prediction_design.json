@@ -1,13 +1,21 @@
 {
   "run": "prediction_design",
   "trial": false,
-  "started": "2027-01-02T05:28:04+00:00",
-  "seconds": 160,
+  "started": "2027-01-02T11:47:24+00:00",
+  "seconds": 1847,
   "code": {
-    "commit": "7627d932fd7ec32a417299394209206abd53501f",
+    "commit": "8b4c001262576adf31c8ba9f2e4fb5700234d6f7",
     "edited_after_commit": false
   },
   "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "folder": "hearing-loss-better-ear-rule-nhanes",
+  "workers": 4,
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
   "packages": {
     "duckdb": "2.0.1",
     "numpy": "2.6.0",
@@ -27,6 +35,6 @@
     "main_tests_that_failed_to_fit": 0
   },
   "files_sha256": {
-    "prediction_design.json": "44534703e3f67687e228a6e5bd06a79efca8d8a92c9e77a8152fe33c866e7c1f"
+    "prediction_design.json": "8f6fb5e70e8acb2b0e544de9cadfa94df4c3c5457a365c09eeef920d71a38bcb"
   }
 }

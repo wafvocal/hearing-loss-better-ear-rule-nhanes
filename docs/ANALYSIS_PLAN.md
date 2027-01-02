@@ -216,7 +216,7 @@ The second test asks whether a model that keeps both ears' hearing levels predic
 
 Refitting the cutoffs separates two things that a raw gain mixes. Adults in 2015-16 may report more or less frustration overall than in the pilot, for reasons unrelated to hearing, and the trained models would carry the old level with them. With the cutoffs refitted, a gain has to come from the hearing levels.
 
-The challenger was chosen by simulation from three versions. It finds a real gain more often than a four-term version, and a ten-term version overtakes it only in settings with a stronger effect. Its changes of slope match those of the gradual settings, which favors it slightly there. In the pilot it ranked below both other versions, so the choice works against a flattering result.
+The challenger was chosen by simulation from three versions, with four, six and ten terms. In the setting that matches the pilot and in both gradual ones, it finds a gain at least as often as the other two. The four-term version does better when frustration starts at 15 dB. The bends of the challenger match those of the gradual settings, which favors it slightly there. In the pilot it ranked below both other versions, so the choice works against a flattering result.
 
 The first row that applies gives the conclusion.
 
@@ -236,59 +236,65 @@ The size of a gain is reported as the share of the challenger's improvement that
 
 | Model in the pilot trial | Gain over the AMA score (x 100,000) | Range over 20 ways to form the groups | From people with a score of zero | From everyone else |
 |---|---|---|---|---|
-| No information about the person | -602 | -636 to -567 | -112 | -490 |
-| Sex and age, without hearing | -419 | -451 to -392 | -89 | -329 |
-| 25 dB start, equal ears | -14 | -32 to 6 | -1 | -14 |
-| 25 dB start, any weight for the worse ear | 9 | 2 to 18 | 0 | 8 |
-| 15 dB start, 5:1 | 21 | -9 to 59 | 57 | -36 |
-| Average of both ears and their gap, six terms (the challenger) | 46 | 3 to 79 | 62 | -16 |
-| The same with four terms | 63 | 23 to 102 | 63 | 1 |
-| 15 dB start, equal ears | 72 | 46 to 115 | 68 | 4 |
-| Each ear separately, ten terms | 85 | 55 to 123 | 46 | 39 |
+| No information about the person | -598 | -623 to -569 | -112 | -485 |
+| Sex and age, without hearing | -415 | -440 to -381 | -90 | -326 |
+| 25 dB start, equal ears | -14 | -35 to 8 | 0 | -13 |
+| 25 dB start, any weight for the worse ear | 7 | -3 to 17 | 0 | 7 |
+| 15 dB start, 5:1 | 20 | -7 to 46 | 54 | -34 |
+| Average of both ears and their gap, six terms (the challenger) | 44 | 20 to 67 | 61 | -18 |
+| The same with four terms | 66 | 44 to 86 | 62 | 4 |
+| 15 dB start, equal ears | 80 | 62 to 106 | 72 | 8 |
+| Each ear separately, ten terms | 90 | 61 to 114 | 46 | 44 |
 
-The trial shows where the score loses accuracy. Compared with knowing nothing about a person, sex, age and the score together remove 602 units of error, and the challenger removes 46 more. That extra comes from people with a score of zero (62), while everyone else adds a small loss (-16). Keeping the 25 dB start and letting the worse ear take any weight gains 9, less than the 21 gained from a 15 dB start at 5:1. The two choices interact, because equal ears lose 14 at a 25 dB start and add 51 at 15 dB. These differences are small and uncertain.
+The trial shows where the score loses accuracy. Compared with knowing nothing about a person, sex, age and the score together remove 598 units of error, and the challenger removes 44 more. That extra comes from people with a score of zero (61), while everyone else adds a small loss (-18). Keeping the 25 dB start and letting the worse ear take any weight gains 7, less than the 20 gained from a 15 dB start at 5:1. The two choices interact, because equal ears lose 14 at a 25 dB start and add 60 at 15 dB. These differences are small and uncertain.
 
-The figures in this table come from five-fold cross-validation, where the people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 56 (-24 to 135), which is compatible with no gain. The score keeps 90% of the challenger's improvement on average, and 88% in the first grouping, with an interval from 63% to 106%.
+The figures in this table come from five-fold cross-validation, where the people are divided into five groups, and each group is predicted by models trained on the other four. People from one sampling unit, the local area where NHANES recruits, stay in the same group. The score's own error is 0.083, or about 8,300 in the units of the table. The gains are exploratory, because they were seen before this plan was final. Every gain over the score is about 1% of that error or less. In the first of the 20 groupings, the challenger's gain is 37 (-47 to 121), which is compatible with no gain. The score keeps 91% of the challenger's improvement on average, and 92% in the first grouping, with an interval from 66% to 113%.
 
-Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain. They use the models trained on the real pilot answers and invent only the later survey.
+Simulations with 1,000 runs per row show how often the 2015-16 test would report a gain. Each run invents a pilot and a 2015-16 survey from the same truth, trains the models on the invented pilot and scores them on the invented survey. The columns use the refitted cutoffs unless they say otherwise.
 
-| What raises frustration | Gain above zero | Claim, with question 1 passing too | Gain below zero |
-|---|---|---|---|
-| Tinnitus only, with no effect of hearing | 0% | 0% | 9% |
-| Score as written: 25 dB, 5:1 | 0% | 0% | 56% |
-| Score as written, and high tones | 2% | 2% | 3% |
-| Start at 25 dB, equal ears | 0% | 0% | 10% |
-| Start at 15 dB, 5:1 | 75% | 74% | 0% |
-| Start at 15 dB, equal ears | 60% | 59% | 0% |
-| Setting that matches the pilot | 29% | 29% | 0% |
-| The same with every hearing effect halved | 4% | 4% | 1% |
-| The same, with more frustration overall in 2015-16 | 58% | 58% | 0% |
-| The same, with less frustration overall in 2015-16 | 8% | 8% | 0% |
-| Score as written, and high tones, with more frustration overall in 2015-16 | 6% | 6% | 0% |
-| Gradual rise from 10 dB, 5:1, with high tones | 70% | 70% | 0% |
-| Gradual rise from 10 dB, equal ears, with high tones | 65% | 65% | 0% |
+| What raises frustration | Gain above zero | Gain above zero, models as trained | Claim | Claim, if the adjusted version were not needed | Gain below zero |
+|---|---|---|---|---|---|
+| Tinnitus only, with no effect of hearing | 3% | 3% | 0% | 1% | 5% |
+| Score as written: 25 dB, 5:1 | 0% | 0% | 0% | 0% | 30% |
+| Score as written, and high tones | 5% | 5% | 1% | 5% | 2% |
+| The same, with more frustration overall in 2015-16 | 6% | 9% | 0% | 6% | 1% |
+| Start at 25 dB, equal ears | 3% | 2% | 0% | 0% | 6% |
+| Start at 15 dB, 5:1 | 68% | 66% | 55% | 68% | 0% |
+| Start at 15 dB, equal ears | 48% | 46% | 39% | 47% | 0% |
+| Gradual rise from 10 dB, 5:1, with high tones | 75% | 74% | 61% | 75% | 0% |
+| Gradual rise from 10 dB, equal ears, with high tones | 70% | 69% | 56% | 70% | 0% |
+| Setting that matches the pilot | 33% | 33% | 17% | 33% | 0% |
+| The same with every hearing effect halved | 15% | 14% | 4% | 14% | 0% |
+| Setting that matches the pilot, with more frustration overall in 2015-16 | 47% | 60% | 26% | 47% | 0% |
+| Setting that matches the pilot, with less frustration overall in 2015-16 | 27% | 13% | 13% | 27% | 0% |
 
-The test seldom claims a gain that is absent, and it often misses one that is present. In the first four settings, where the formula's tones have no effect below 25 dB, a claim appears in at most 2% of runs. The rate rises to 6% if high tones matter and adults in 2015-16 also report more frustration overall. The requirement that question 1 passes adds little to this, because a trained model with six terms predicts slightly worse than the score when it has nothing to add. For the same reason the whole interval falls below zero in 56% of runs when the score is right.
+Under these rules, the simulations seldom end in a false claim. In the first five settings, where the formula's tones have no effect below 25 dB, a claim appears in at most 1% of runs. The gain alone is above zero in up to 6% of them, because the challenger picks up some of the effect of high tones. The adjusted test of question 1 screens most of those out.
 
-The pilot leaves the chance of a claim wide open. Six settings give invented pilots compatible with the real one on all four figures in the next table, and their chance of a claim runs from 2% to 74%. The setting closest to the pilot on average gives 29%. That figure moves to 8% or 58% if adults in 2015-16 report less or more frustration overall, and to 4% with every hearing effect halved.
+The same screening also hides some gains that are real. In the setting that matches the pilot, a claim appears in 17% of runs, against 33% if the adjusted test were not needed. This is the price of holding the chance of any false claim on 2015-16 at 2.5%, and a gain that fails to reach a claim is still reported with its interval.
 
-The share the score keeps could be shown in nearly all runs of the matching setting, with an interval typically 44 points wide. With every hearing effect halved, it could be shown in only 2% of runs. The range of possible gains is therefore the expected product of this question.
+Refitting the cutoffs limits the influence of overall frustration. With more frustration in 2015-16, the refitted gain is above zero in 47% of runs, and with less in 27%, against 60% and 13% for the models as trained. Part of the remaining difference is real, because more varied answers carry more information.
 
-Four pilot figures were used to judge how realistic a setting is. Each row below shows the average over 200 pilots invented from that setting, with the range that holds 95% of them. All six settings listed include the real pilot in all four ranges.
+A model with six terms also pays for fitting noise in the pilot. When the score is exactly right, the whole interval falls below zero in 30% of runs.
 
-| Setting | Odds ratio, main test | Odds ratio, adjusted | The score's gain over sex and age (x 100,000) | The challenger's gain over the score (x 100,000) |
-|---|---|---|---|---|
-| Real pilot | 1.63 | 1.27 | 419 | 46 |
-| 25 dB, 5:1, and high tones | 1.37 (1.10 to 1.66) | 1.02 (0.78 to 1.27) | 389 (218 to 554) | 15 (-61 to 92) |
-| 15 dB, 5:1 | 1.51 (1.27 to 1.77) | 1.43 (1.15 to 1.80) | 337 (198 to 485) | 90 (21 to 175) |
-| 15 dB, equal ears | 1.52 (1.22 to 1.86) | 1.42 (1.10 to 1.85) | 384 (230 to 559) | 72 (-20 to 171) |
-| Gradual rise from 10 dB, 5:1, with high tones | 1.73 (1.35 to 2.10) | 1.43 (1.12 to 1.80) | 363 (196 to 545) | 107 (4 to 213) |
-| Gradual rise from 10 dB, equal ears, with high tones | 1.71 (1.42 to 2.14) | 1.42 (1.13 to 1.95) | 377 (207 to 566) | 105 (15 to 232) |
-| Setting that matches the pilot | 1.55 (1.30 to 1.86) | 1.25 (0.99 to 1.62) | 400 (249 to 568) | 62 (-25 to 159) |
+The pilot leaves the chance of a claim wide open. Five settings are compatible with the real pilot on the four figures in the next table taken together, and their chance of a claim runs from 1% to 61%. The setting closest to the pilot gives 17%.
 
-The first of these settings has no effect of the formula's own tones below 25 dB. The pilot therefore cannot rule out that tinnitus and high tones explain the whole link, although the real adjusted odds ratio of 1.27 lies at the edge of that range.
+The share the score keeps could be shown in 99% of runs of the matching setting, with an interval typically 45 points wide. With every hearing effect halved, it could be shown in 55% of runs. The range of possible gains is therefore the expected product of this question.
 
-The 2017-2020 survey is scored with the same stored models as a description only. Its adults are all older than those the models learned from, and in simulations the challenger appeared to win in all 1,000 runs where hearing had no effect at all.
+Four pilot figures were used to judge how realistic a setting is. Each row below shows the average over 200 pilots invented from that setting, with the range that holds 95% of them. The last column measures how far the real pilot lies from them on all four figures at once. A setting counts as compatible below 9.5, the distance that about 95% of its own pilots stay within. The settings left out of the table lie above 20.
+
+| Setting | Odds ratio, main test | Odds ratio, adjusted | The score's gain over sex and age (x 100,000) | The challenger's gain over the score (x 100,000) | Distance from the real pilot |
+|---|---|---|---|---|---|
+| Real pilot, first way of forming the groups | 1.63 | 1.27 | 405 | 37 | |
+| Setting that matches the pilot | 1.55 (1.25 to 1.88) | 1.24 (0.98 to 1.54) | 395 (245 to 589) | 63 (-20 to 153) | 1.3 |
+| Gradual rise from 10 dB, equal ears, with high tones | 1.72 (1.38 to 2.10) | 1.42 (1.06 to 1.79) | 385 (218 to 577) | 105 (-2 to 203) | 2.2 |
+| Gradual rise from 10 dB, 5:1, with high tones | 1.74 (1.40 to 2.14) | 1.44 (1.11 to 1.88) | 357 (210 to 522) | 109 (4 to 219) | 2.4 |
+| Score as written, and high tones | 1.35 (1.09 to 1.67) | 1.00 (0.76 to 1.31) | 396 (260 to 563) | 10 (-72 to 98) | 3.2 |
+| Start at 15 dB, equal ears | 1.52 (1.20 to 1.89) | 1.42 (1.10 to 1.81) | 405 (201 to 600) | 70 (-7 to 151) | 9.0 |
+| Start at 15 dB, 5:1 | 1.52 (1.24 to 1.84) | 1.44 (1.14 to 1.85) | 344 (201 to 543) | 91 (15 to 187) | 10.3 (too far) |
+
+The setting with the score as written and high tones has no effect of the formula's own tones below 25 dB, and it is compatible with the pilot. The pilot therefore cannot rule out that tinnitus and high tones explain the whole link.
+
+The 2017-2020 survey is scored with the same stored models as a description only. Its adults are all older than those the models learned from, which makes a gain less trustworthy there. In simulations without any effect of hearing, the challenger's gain is above zero in 17% of runs, where a fair test would give 2.5%.
 
 ## The third question: telling formulas apart
 
