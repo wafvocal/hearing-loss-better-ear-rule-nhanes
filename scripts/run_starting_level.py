@@ -11,13 +11,15 @@ os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict, replace
+from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 import numpy as np
 
+from check_prediction_design import limit_of, survey_mean
 from ear_rule import ear_weight, starting_level, surveys
 from ear_rule.ear_weight import Estimate
+from ear_rule.hearing import impairment
 from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
@@ -26,12 +28,13 @@ from run_simulations import RULE, prepare, save_runs
 MATCHED = World(
     "score curve and a rise from 10 dB", RULE, tinnitus=True, high_tones=True
 )
-# The first three have no effect of the formula's tones below 25 dB, and
-# the last repeats the third with HIGH_TONE_ERROR.
+HIGH_TONES_ONLY = World("score curve", RULE, tinnitus=True, high_tones=True)
+# The formula's tones have an effect below 25 dB in the fourth to the
+# ninth. New settings go last, because the position sets the seed.
 WORLDS = (
     World("score curve", RULE, tinnitus=True),
     World("starts at 35 dB", RULE, tinnitus=True),
-    World("score curve", RULE, tinnitus=True, high_tones=True),
+    HIGH_TONES_ONLY,
     World("score curve from 15 dB", RULE, tinnitus=True),
     World("ear curve", RULE, tinnitus=True),
     World("ear curve", RULE, tinnitus=True, high_tones=True),
@@ -39,10 +42,32 @@ WORLDS = (
     # The next world gives invented pilots like the real one.
     MATCHED,
     replace(MATCHED, strength=0.5),
-    World("score curve", RULE, tinnitus=True, high_tones=True),
+    HIGH_TONES_ONLY,
+    # Nothing about hearing or tinnitus raises frustration.
+    World("score curve", RULE, strength=0.0),
+    HIGH_TONES_ONLY,
+    HIGH_TONES_ONLY,
+    replace(HIGH_TONES_ONLY, by_cutoff=True),
 )
-# Random error in dB added to 4 to 8 kHz in the analysis.
-HIGH_TONE_ERROR = {len(WORLDS) - 1: 5.0}
+
+
+@dataclass(frozen=True)
+class RecordedError:
+    """Random error in what the survey recorded."""
+
+    # Spread in dB added to each ear's level at 4 to 8 kHz.
+    high_tone_error: float = 0.0
+    # Share of tinnitus answers turned into their opposite.
+    tinnitus_error: float = 0.0
+
+
+EXACT = RecordedError()
+# The settings analyzed with error, by position in WORLDS.
+ERRORS = {
+    9: RecordedError(high_tone_error=5.0),
+    11: RecordedError(high_tone_error=8.0),
+    12: RecordedError(high_tone_error=5.0, tinnitus_error=0.2),
+}
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
 
@@ -50,14 +75,18 @@ BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
 def with_error(
     group: ear_weight.Group, index: int, rng: np.random.Generator
 ) -> ear_weight.Group:
-    """Return the survey, with random error in the high tones if set."""
-    size = HIGH_TONE_ERROR.get(index, 0.0)
-    if size == 0:
-        return group
-    noisy = {
-        ear: group.table[ear] + rng.normal(0, size, len(group.table))
-        for ear in ("high_better", "high_worse")
-    }
+    """Return the survey, with random error if the setting has it."""
+    error, table = ERRORS.get(index, EXACT), group.table
+    noisy = {}
+    if error.high_tone_error:
+        for ear in ("high_better", "high_worse"):
+            noisy[ear] = table[ear] + rng.normal(
+                0, error.high_tone_error, len(table)
+            )
+    if error.tinnitus_error:
+        wrong = rng.random(len(table)) < error.tinnitus_error
+        answer = table["tinnitus"].astype(float)
+        noisy["tinnitus"] = answer.where(~wrong, 1 - answer)
     return replace(group, table=group.table.assign(**noisy))
 
 
@@ -107,6 +136,54 @@ def describe(estimate: Estimate) -> dict[str, float]:
     }
 
 
+def share_with_interval(
+    group: ear_weight.Group, flag: Floats, among: Floats
+) -> dict[str, float]:
+    """Return a weighted share in a subgroup with its 95% interval."""
+    mean, covariance = survey_mean(
+        group.design, flag.astype(float)[:, None], among
+    )
+    share = float(mean[0])
+    spread = float(limit_of(group.design) * covariance[0, 0] ** 0.5)
+    return {"share": share, "low": share - spread, "high": share + spread}
+
+
+def classifier(
+    group: ear_weight.Group,
+    flagged: Floats,
+    frustrated: Floats,
+    known: Floats,
+) -> dict[str, Any]:
+    """Return how well a score above zero marks frustrated adults.
+
+    The four counts are people. The rates use the survey weights.
+    """
+    return {
+        "counts": {
+            "flagged and frustrated": int(
+                (known & flagged & frustrated).sum()
+            ),
+            "flagged, never that frustrated": int(
+                (known & flagged & ~frustrated).sum()
+            ),
+            "missed": int((known & ~flagged & frustrated).sum()),
+            "unflagged, never that frustrated": int(
+                (known & ~flagged & ~frustrated).sum()
+            ),
+        },
+        **{
+            name: share_with_interval(group, flag, known & among)
+            for name, flag, among in (
+                ("flagged", flagged, known),
+                ("sensitivity", flagged, frustrated),
+                ("specificity", ~flagged, ~frustrated),
+                ("positive predictive value", frustrated, flagged),
+                ("negative predictive value", ~frustrated, ~flagged),
+            )
+        },
+    }
+
+
 def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
     """Return the pilot estimates for adults with a score of zero."""
     table = group.table
@@ -147,6 +224,32 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
             "ever": share(ever, among),
             "half the time or more": share(often, among),
         }
+        for name, flag in (("ever", ever), ("half the time or more", often)):
+            result["ever_frustrated_by_worse_ear_level"][
+                f"{low} to {high} dB"
+            ][f"{name}, with interval"] = share_with_interval(
+                group, flag, among
+            )
+    gains = {
+        start: impairment(table["worse"].to_numpy(float), start)
+        for start in (25.0, 15.0)
+    }
+    result["score_as_classifier"] = {
+        f"start at {start:.0f} dB, {name}": classifier(
+            group, worse > 0, flag, known
+        )
+        for start, worse in gains.items()
+        for name, flag in (("ever", ever), ("half the time or more", often))
+    }
+    moved = zero & (gains[15.0] > 0)
+    result["moved_above_zero_by_a_15_dB_start"] = {
+        "people": int(moved.sum()),
+        "never frustrated": int((moved & ~ever).sum()),
+        "ever": share_with_interval(group, ever, moved),
+        "ever, among those still at zero": share_with_interval(
+            group, ever, zero & ~moved
+        ),
+    }
     terms = starting_level.main_terms(table, group.survey, adjusted=False)
     result["odds_ratio_by_cutoff"] = [
         describe(
@@ -210,7 +313,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
             entry = {
                 "survey": survey.name,
                 **asdict(world),
-                "high_tone_error": HIGH_TONE_ERROR.get(index, 0.0),
+                **asdict(ERRORS.get(index, EXACT)),
                 "typical_odds_ratio": typical,
             }
             simulated.append({**entry, "counts": counts})

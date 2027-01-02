@@ -166,6 +166,7 @@ def summary(runs: list[dict[str, Any] | None]) -> dict[str, Any]:
     """Return how often each formula was picked and the cost."""
     found = [r for r in runs if r is not None]
     folded = [r for r in found if "cross-validation" in r]
+    costly = [r["regret"] for r in found if r["regret"] > 0]
 
     def rates(key: str, among: list[dict[str, Any]]) -> dict[str, float]:
         return {
@@ -179,6 +180,9 @@ def summary(runs: list[dict[str, Any] | None]) -> dict[str, Any]:
         "picked_on_later_survey": rates("later survey", found),
         "truly_best": rates("truly best", found),
         "mean_regret": float(np.mean([r["regret"] for r in found])),
+        "picked_another_than_the_best": len(costly),
+        "mean_regret_of_those": float(np.mean(costly)),
+        "highest_tenth_of_those_starts_at": float(np.quantile(costly, 0.9)),
         "lead_within_one_standard_error": float(
             np.mean([r["close"] for r in found])
         ),
@@ -201,6 +205,17 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
             collected[name] += results
     settings = {name: summary(found) for name, found in collected.items()}
     result = {
+        "chance_a_pick_is_right": {
+            way: {
+                m: settings[m][way][m]
+                / sum(settings[t][way][m] for t in NAMES)
+                for m in NAMES
+            }
+            for way in (
+                "picked_on_later_survey",
+                "picked_by_cross_validation",
+            )
+        },
         "runs": runs,
         "first_seed": FIRST_SEED,
         "folds": FOLDS,

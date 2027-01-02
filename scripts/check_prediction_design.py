@@ -82,6 +82,11 @@ WORLDS = {
         World("ear curve", 0.5, tinnitus=True, high_tones=True),
         0.0,
     ),
+    # New settings go last, because the position sets the seed.
+    "25 dB, 5:1, and high tones, more frustration": (
+        World("score curve", RULE, tinnitus=True, high_tones=True),
+        0.4,
+    ),
 }
 BLOCK, FIRST_SEED, FOLDS, PILOT_BLOCK = 50, 80_000, 5, 10
 
