@@ -86,15 +86,41 @@ class World:
     high_tones: bool = False
     # Size of every hearing effect, as a multiple of the pilot's.
     strength: float = 1.0
+    # How hearing at 4 to 8 kHz acts: through the bends of the adjusted
+    # model ("bands"), through the square of the worse ear's level
+    # ("square"), or more strongly with age ("grows with age"). The last
+    # two test an adjustment of the wrong form.
+    high_tone_form: str = "bands"
 
 
 def hearing_columns(table: pd.DataFrame, world: World) -> list[Floats]:
     """Return the hearing columns, which come last in a model."""
     ears = table["better"].to_numpy(float), table["worse"].to_numpy(float)
-    high = (
-        list(high_tone_curves(table.fillna(0)).T) if world.high_tones else []
-    )
-    return [*SHAPES[world.shape](*ears, world.share), *high]
+    return [
+        *SHAPES[world.shape](*ears, world.share),
+        *high_tones(table, world),
+    ]
+
+
+def high_tones(table: pd.DataFrame, world: World) -> list[Floats]:
+    """Return the 4 to 8 kHz columns of a world, if it has them.
+
+    The few people without a level there are given 0 dB.
+    """
+    if not world.high_tones:
+        return []
+    filled = table.fillna(0)
+    curves = list(high_tone_curves(filled).T)
+    if world.high_tone_form == "bands":
+        return curves
+    if world.high_tone_form == "square":
+        worse = filled["high_worse"].to_numpy(float) / 10
+        return [filled["high_better"].to_numpy(float) / 10, worse, worse**2]
+    if world.high_tone_form == "grows with age":
+        decades = (filled["age"].to_numpy(float) - 45) / 10
+        return [*curves, *(c * decades for c in curves)]
+    msg = f"Unknown form of the high-tone effect: {world.high_tone_form}."
+    raise ValueError(msg)
 
 
 def model_columns(table: pd.DataFrame, world: World) -> Floats:
@@ -105,8 +131,8 @@ def model_columns(table: pd.DataFrame, world: World) -> Floats:
     decades = (
         np.minimum(table["age"].to_numpy(float), OLDEST_PILOT_AGE) - 45
     ) / 10
-    # The three people with an unknown tinnitus answer are simulated as
-    # having none
+    # The few people with an unknown tinnitus answer are simulated as
+    # having none.
     extra = (
         [table["tinnitus"].fillna(0).to_numpy(float)]
         if world.tinnitus

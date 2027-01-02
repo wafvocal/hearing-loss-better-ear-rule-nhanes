@@ -75,6 +75,9 @@ SETTINGS: tuple[tuple[World, RecordedError], ...] = (
         RecordedError(high_tone_error=5.0, tinnitus_error=0.2),
     ),
     (replace(HIGH_TONES_ONLY, by_cutoff=True), EXACT),
+    # High tones act through a form the adjusted model lacks.
+    (replace(HIGH_TONES_ONLY, high_tone_form="square"), EXACT),
+    (replace(HIGH_TONES_ONLY, high_tone_form="grows with age"), EXACT),
 )
 WORLDS = tuple(world for world, _ in SETTINGS)
 Flags = NDArray[np.bool_]
@@ -128,6 +131,12 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
                 count[f"{name} total"] += (
                     0.0 if estimate is None else estimate.value
                 )
+            # Part of "before adjustment only", counted apart as well.
+            count["main passes, adjusted failed to fit"] += (
+                found.main is not None
+                and found.main.above
+                and found.adjusted is None
+            )
         counts.append(dict(count))
     return index, counts
 
