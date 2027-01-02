@@ -24,7 +24,7 @@ from ear_rule import ear_weight, starting_level, surveys
 from ear_rule.ear_weight import Estimate
 from ear_rule.hearing import impairment
 from ear_rule.ordinal import Floats, fit_ordinal
-from ear_rule.prediction import limit_of, survey_mean
+from ear_rule.prediction import survey_share
 from ear_rule.runs import WORKERS
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
@@ -159,14 +159,9 @@ def describe(estimate: Estimate) -> dict[str, float]:
 
 def share_with_interval(
     group: ear_weight.Group, flag: Flags, among: Flags
-) -> dict[str, float]:
+) -> dict[str, Any]:
     """Return a weighted share in a subgroup with its 95% interval."""
-    mean, covariance = survey_mean(
-        group.design, flag.astype(float)[:, None], among
-    )
-    share = float(mean[0])
-    spread = float(limit_of(group.design) * covariance[0, 0] ** 0.5)
-    return {"share": share, "low": share - spread, "high": share + spread}
+    return survey_share(group.design, flag, among)
 
 
 def classifier(

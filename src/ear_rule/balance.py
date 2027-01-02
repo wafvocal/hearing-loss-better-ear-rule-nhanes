@@ -49,15 +49,21 @@ def differences(
             )
         spread = float(np.mean(spreads)) ** 0.5
         gap = float(means[1] - means[0])
+        if not spread and gap:
+            msg = f"{name} differs between groups and never varies in them."
+            raise ValueError(msg)
         found[name] = gap / spread if spread else 0.0
     return found
 
 
-def completeness_terms(table: pd.DataFrame) -> Floats:
+def completeness_terms(
+    table: pd.DataFrame, depression: bool = False
+) -> Floats:
     """Return what the chance of a complete hearing test depends on.
 
     An unknown answer counts as no, and one further column marks people
-    with any unknown answer.
+    with any unknown answer. ``depression`` adds the PHQ-9 score and a
+    mark for people without one.
     """
     decades = (table["age"].to_numpy(float) - 45) / 10
     causes = table[list(CONFOUNDERS)]
@@ -74,12 +80,20 @@ def completeness_terms(table: pd.DataFrame) -> Floats:
             causes.fillna(0).to_numpy(float),
             *ratings,
             (~known).to_numpy(float),
+            *(
+                [
+                    table["depression"].fillna(0).to_numpy(float),
+                    table["depression"].isna().to_numpy(float),
+                ]
+                if depression
+                else []
+            ),
         ]
     )
 
 
 def completeness_weights(
-    table: pd.DataFrame, design: Design
+    table: pd.DataFrame, design: Design, depression: bool = False
 ) -> tuple[Floats, Floats]:
     """Return weights that stand for everyone due a hearing test.
 
@@ -90,7 +104,7 @@ def completeness_weights(
     """
     due = table["eligible"].to_numpy(bool)
     done = table["complete"].to_numpy(bool)
-    terms = completeness_terms(table)
+    terms = completeness_terms(table, depression)
     varies: NDArray[np.bool_] = np.ptp(terms[due], axis=0) > 0
     terms = terms[:, varies]
     fit = fit_ordinal(terms, done.astype(float), design, due)

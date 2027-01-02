@@ -203,7 +203,24 @@ def groups_compared(
     pilot = tables[0]
     due = pilot["eligible"]
     weight, chance = completeness_weights(pilot, group.design)
-    corrected = replace(group, design=replace(group.design, weight=weight))
+    with_depression, rough = completeness_weights(
+        pilot, group.design, depression=True
+    )
+
+    def corrected(by: Floats) -> dict[str, dict[str, float]]:
+        """Return both versions of the main test under other weights."""
+        other = replace(group, design=replace(group.design, weight=by))
+        found = {}
+        for version, adjusted in (("main", False), ("adjusted", True)):
+            e = hearing_effect(other, level, adjusted)
+            found[version] = {
+                "odds_ratio": float(np.exp(e.value)),
+                "low": float(np.exp(e.value - e.limit * e.error)),
+                "high": float(np.exp(e.value + e.limit * e.error)),
+            }
+        return found
+
+    complete = (due & pilot["complete"]).to_numpy(bool)
     return {
         "effective_people": {
             s.name: {
@@ -230,16 +247,22 @@ def groups_compared(
             pilot[due & ~pilot["complete"]],
             BACKGROUND,
         ),
-        "smallest_chance_of_a_complete_test": np.nanmin(chance),
-        "odds_ratios_corrected_for_people_left_out": {
-            version: {
-                "odds_ratio": np.exp(e.value),
-                "low": np.exp(e.value - e.limit * e.error),
-                "high": np.exp(e.value + e.limit * e.error),
-            }
-            for version, adjusted in (("main", False), ("adjusted", True))
-            for e in [hearing_effect(corrected, level, adjusted)]
+        "depression_score_unknown": {
+            "complete test": pilot.loc[complete, "depression"].isna().mean(),
+            "no complete test": pilot.loc[
+                due & ~pilot["complete"], "depression"
+            ]
+            .isna()
+            .mean(),
         },
+        "largest_weight_factor": {
+            "without depression": 1 / np.min(chance[complete]),
+            "with depression": 1 / np.min(rough[complete]),
+        },
+        "odds_ratios_corrected_for_people_left_out": corrected(weight),
+        "odds_ratios_corrected_with_depression_as_well": corrected(
+            with_depression
+        ),
     }
 
 

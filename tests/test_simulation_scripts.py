@@ -6,9 +6,10 @@ from typing import Any
 
 import pytest
 
+import check_prediction_design
 import run_simulations
 import run_starting_level
-from ear_rule import surveys
+from ear_rule import prediction, surveys
 from ear_rule.starting_level import Conclusion
 
 
@@ -122,3 +123,26 @@ def test_failed_fits_are_counted_for_both_versions(
         "adjusted_versions_that_failed_to_fit": 4 * places,
     }
     assert result["simulated"][0]["counts"]["adjusted failed to fit"] == 4
+
+
+@pytest.mark.parametrize(
+    ("main", "adjusted", "claim", "earlier_rule"),
+    [
+        (True, True, 1.0, 1.0),
+        (True, False, 0.0, 1.0),
+        (False, True, 0.0, 0.0),
+    ],
+)
+def test_a_claim_needs_both_parts_of_question_one(
+    main: bool, adjusted: bool, claim: float, earlier_rule: float
+) -> None:
+    gain = {prediction.CHALLENGER: 3.0, "zero scores": 1.0}
+    run = {
+        "recalibrated": {"gain": gain, "t": gain, "kept": None},
+        "limit": 2.1,
+        "main": main,
+        "adjusted": adjusted,
+    }
+    found = check_prediction_design.rates([run, run], "recalibrated")
+    assert found["claim"] == claim
+    assert found["claim_if_the_main_test_alone_passes"] == earlier_rule

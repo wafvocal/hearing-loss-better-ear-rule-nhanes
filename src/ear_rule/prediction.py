@@ -20,7 +20,7 @@ from scipy import special, stats
 from ear_rule import ear_weight
 from ear_rule.ear_weight import ALPHA, RULE_SHARE
 from ear_rule.hearing import impairment
-from ear_rule.ordinal import Design, Floats, fit_ordinal
+from ear_rule.ordinal import Design, FitError, Floats, fit_ordinal
 from ear_rule.simulate import OLDEST_PILOT_AGE
 
 FORMULAS = {  # start in dB and the worse ear's share
@@ -54,8 +54,12 @@ def segments(level: Floats, edges: Sequence[float]) -> list[Floats]:
     ]
 
 
-def models(table: pd.DataFrame) -> dict[str, Floats]:
-    """Return the columns of every model, each with sex and age."""
+def models(table: pd.DataFrame, background: bool = True) -> dict[str, Floats]:
+    """Return the columns of every model, each with sex and age.
+
+    Without ``background`` the models keep their hearing columns alone,
+    and the model without hearing is left out.
+    """
     better, worse = (
         table["better"].to_numpy(float),
         table["worse"].to_numpy(float),
@@ -81,6 +85,9 @@ def models(table: pd.DataFrame) -> dict[str, Floats]:
         CHALLENGER: [*segments(middle, BANDS), gap],
         "average and gap, 4 terms": [*segments(middle, WIDE_BANDS), gap],
     }
+    if not background:
+        del hearing[NO_HEARING]
+        shared = []
     return {
         name: np.column_stack(shared + terms)
         for name, terms in hearing.items()
@@ -146,9 +153,13 @@ def refit_cutoffs(
     ``link`` is each person's linear predictor from the trained model.
     Newton steps from ``start`` maximize the weighted likelihood; each
     answer involves only the cutoffs on either side of it, so the
-    second derivatives form a band.
+    second derivatives form a band. Every answer must occur, since a
+    cutoff beyond the last one given has no finite value.
     """
     codes = level.astype(np.int64)
+    if (np.bincount(codes, weights=weight, minlength=5) <= 0).any():
+        msg = "An answer that nobody gave leaves a cutoff undefined."
+        raise FitError(msg)
     below, above = codes - 1, codes  # the cutoffs on either side
 
     def likelihood(cut: Floats) -> tuple[float, Floats, Floats, Floats]:
@@ -188,11 +199,17 @@ def refit_cutoffs(
                     break
             size /= 2
             if size < 1e-6:
-                return cut
+                # Rounding can stop the last step; the rest have failed.
+                if float(np.max(np.abs(gradient))) < 1e-6 * weight.sum():
+                    return cut
+                msg = "The cutoffs stopped improving before they fitted."
+                raise FitError(msg)
         cut, (value, low, high, chance) = trial, found
         if float(np.max(np.abs(size * step))) < 1e-8:
-            break
-    return cut
+            fitted: Floats = cut
+            return fitted
+    msg = "The cutoffs did not converge in 50 steps."
+    raise FitError(msg)
 
 
 def survey_mean(
@@ -220,6 +237,44 @@ def survey_mean(
         spread = rows - rows.mean(axis=0)
         covariance += len(rows) / (len(rows) - 1) * spread.T @ spread
     return mean, covariance
+
+
+def survey_share(
+    design: Design, flag: NDArray[np.bool_], among: NDArray[np.bool_]
+) -> dict[str, Any]:
+    """Return a weighted share with its 95% Korn-Graubard interval.
+
+    The interval is the exact one for the number of people that would
+    give the same precision in a simple sample. ``reliable`` follows the
+    NCHS rules on how wide an interval may be for a share to be shown.
+    """
+    people = int(among.sum())
+    mean, covariance = survey_mean(design, flag.astype(float)[:, None], among)
+    share, variance = float(mean[0]), float(covariance[0, 0])
+    worth = float(people)
+    if 0 < share < 1 and variance > 0:
+        worth = min(worth, share * (1 - share) / variance)
+    tail = 1 - ALPHA
+    shrink = stats.t.ppf(tail, people - 1) / stats.t.ppf(
+        tail, design.degrees_of_freedom()
+    )
+    size = min(float(people), worth * float(shrink) ** 2)
+    yes = share * size
+    low = float(stats.beta.ppf(ALPHA, yes, size - yes + 1)) if yes else 0.0
+    high = (
+        float(stats.beta.ppf(tail, yes + 1, size - yes)) if share < 1 else 1.0
+    )
+    width = high - low
+    narrow = width <= 0.05 or (
+        width < 0.30 and width <= 1.3 * min(share, 1 - share)
+    )
+    return {
+        "people": people,
+        "share": share,
+        "low": low,
+        "high": high,
+        "reliable": bool(worth >= 30 and narrow),
+    }
 
 
 def limit_of(design: Design) -> float:
@@ -309,45 +364,46 @@ def held_out_chances(
     return result
 
 
+def equal_groups(
+    chance: Floats, weight: Floats, include: NDArray[np.bool_]
+) -> NDArray[np.int64]:
+    """Divide people by predicted chance into groups of equal weight.
+
+    People with the same chance stay together, so the order of the file
+    has no say. Everyone outside ``include`` gets -1.
+    """
+    place = np.unique(chance[include], return_inverse=True)[1]
+    total = np.bincount(place, weights=weight[include])
+    middle = (np.cumsum(total) - total / 2) / total.sum()
+    group = np.full(len(chance), -1)
+    number = np.minimum(GROUPS * middle, GROUPS - 1).astype(np.int64)
+    group[include] = number[place]
+    return group
+
+
 def calibration(
     chance: Floats,
     level: Floats,
     design: Design,
     include: NDArray[np.bool_],
-) -> list[list[dict[str, float]]]:
-    """Compare predicted with reported shares at each cutoff.
-
-    At every cutoff the people are divided by predicted chance into five
-    groups of about equal survey weight.
-    """
+) -> list[list[dict[str, Any]]]:
+    """Compare predicted with reported shares at each cutoff."""
     result = []
-    limit = limit_of(design)
     for cutoff in CUTOFFS:
-        predicted = np.where(include, chance[:, cutoff], 0.0)
-        above = np.where(include, level > cutoff, False).astype(float)
-        order = np.argsort(
-            np.where(include, predicted, np.inf), kind="stable"
-        )
-        order = order[: int(include.sum())]
-        reached = np.cumsum(design.weight[order])
-        group = np.full(len(level), -1)
-        middle = reached - design.weight[order] / 2
-        group[order] = np.minimum(
-            (GROUPS * middle / reached[-1]).astype(int), GROUPS - 1
-        )
+        group = equal_groups(chance[:, cutoff], design.weight, include)
         rows = []
-        for g in range(GROUPS):
-            mean, covariance = survey_mean(
-                design, np.column_stack([predicted, above]), group == g
-            )
-            half = limit * float(covariance[1, 1]) ** 0.5
+        for g in np.unique(group[include]):
+            among = group == g
+            reported = survey_share(design, level > cutoff, among)
             rows.append(
                 {
-                    "people": int((group == g).sum()),
-                    "predicted": float(mean[0]),
-                    "reported": float(mean[1]),
-                    "low": max(0.0, float(mean[1]) - half),
-                    "high": min(1.0, float(mean[1]) + half),
+                    "predicted": float(
+                        np.average(
+                            chance[among, cutoff],
+                            weights=design.weight[among],
+                        )
+                    ),
+                    **reported,
                 }
             )
         result.append(rows)
@@ -420,13 +476,16 @@ def recalibrated(
 
 
 def gains_of(
-    loss: Mapping[str, Floats], zero: NDArray[np.bool_], design: Design
+    loss: Mapping[str, Floats],
+    zero: NDArray[np.bool_],
+    design: Design,
+    include: NDArray[np.bool_] | None = None,
 ) -> dict[str, Any]:
     """Return each model's gain over the score, with its t and share."""
     others = [m for m in loss if m != REFERENCE]
     gains = [loss[REFERENCE] - loss[m] for m in others]
     gains.append(np.where(zero, gains[others.index(CHALLENGER)], 0.0))
-    mean, covariance = survey_mean(design, np.column_stack(gains))
+    mean, covariance = survey_mean(design, np.column_stack(gains), include)
     limit, error = limit_of(design), np.sqrt(np.diag(covariance))
     turn = np.zeros((2, len(mean)))  # the two improvements over sex and age
     turn[:, others.index(NO_HEARING)] = -1

@@ -48,6 +48,7 @@ from ear_rule.prediction import (
     survey_mean,
     train,
 )
+from ear_rule.question_two import Conclusion, conclude
 from ear_rule.runs import WORKERS
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect
@@ -198,7 +199,13 @@ def rates(runs: list[dict[str, Any]], kind: str) -> dict[str, Any]:
     limit = [r["limit"] for r in runs]
     passed = [r["main"] is True for r in runs]
     # The tests run in a fixed order: main, adjusted, then prediction.
-    in_order = [r["main"] is True and r["adjusted"] is True for r in runs]
+    claimed = [
+        conclude(
+            x[CHALLENGER] > c, x[CHALLENGER] < -c, r["main"], r["adjusted"]
+        )
+        is Conclusion.BETTER
+        for r, (x, c) in zip(runs, zip(t, limit, strict=True), strict=True)
+    ]
     pairs = list(zip(t, limit, strict=True))
     above = {m: [x[m] > c for x, c in pairs] for m in t[0]}
     below = {m: [x[m] < -c for x, c in pairs] for m in t[0]}
@@ -210,7 +217,7 @@ def rates(runs: list[dict[str, Any]], kind: str) -> dict[str, Any]:
             m: float(np.mean([r[kind]["gain"][m] for r in runs]))
             for m in above
         },
-        "claim": float(np.mean(np.logical_and(in_order, above[CHALLENGER]))),
+        "claim": float(np.mean(claimed)),
         "claim_if_the_main_test_alone_passes": float(
             np.mean(np.logical_and(passed, above[CHALLENGER]))
         ),

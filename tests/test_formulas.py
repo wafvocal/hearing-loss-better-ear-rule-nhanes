@@ -6,7 +6,7 @@ import pytest
 from ear_rule import formulas as f
 from ear_rule import prediction as p
 from ear_rule.ear_weight import score_curve
-from ear_rule.ordinal import Floats
+from ear_rule.ordinal import Design, Floats
 from test_ear_weight import answers, group
 
 
@@ -115,6 +115,34 @@ def test_the_pick_ignores_the_answers_it_is_judged_on() -> None:
     ]
     assert picks[0].any()
     np.testing.assert_array_equal(*picks)
+
+
+def test_the_inner_comparison_uses_the_survey_weights() -> None:
+    """The nested result equals one worked out fold by fold."""
+    g = group(7, people=1200)
+    level = answers(g, 1 / 6, 3)
+    weight = np.where(level > 0, 8.0, 0.3)
+    design = Design(weight, g.design.stratum, g.design.unit)
+    shared = g.table[["male"]].to_numpy(float)
+    columns = [f.formula_terms(shared, *ears(g), x) for x in f.GRID[::6]]
+    known = np.ones(len(level), dtype=bool)
+    folds = p.folds_of(design, np.random.default_rng(3))
+    fold = folds[design.unit]
+    _, best = f.grouped_errors(columns, level, design, known, folds)
+    for k in range(p.FOLDS):
+        total = np.zeros(len(columns))
+        for j in set(range(p.FOLDS)) - {k}:
+            fitted, judged = (fold != k) & (fold != j), fold == j
+            for i, terms in enumerate(columns):
+                model = p.train({"m": terms}, level, design, fitted)["m"]
+                loss = p.losses(terms[judged], *model, level[judged])
+                total[i] += weight[judged] @ loss
+        terms = columns[int(np.argmin(total))]
+        model = p.train({"m": terms}, level, design, fold != k)["m"]
+        np.testing.assert_allclose(
+            best[fold == k],
+            p.losses(terms[fold == k], *model, level[fold == k]),
+        )
 
 
 def test_rate_intervals_match_known_values() -> None:

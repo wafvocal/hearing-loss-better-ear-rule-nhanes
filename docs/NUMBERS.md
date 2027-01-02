@@ -58,6 +58,8 @@ The figures quoted in the plan come from these files, and each can be rebuilt wi
 | `results/error_rates.json` | How often each version of the main test passes when there is no link | `uv run python scripts/check_error_rates.py 2000` |
 | `results/leakage_and_balance.json` | Checks for leakage, rare answers, differences between surveys and people left out | `uv run python scripts/check_leakage_and_balance.py` |
 | `results/models.json` | The prediction models trained on the pilot, which the later surveys are scored with | `uv run python scripts/train_models.py` |
+| `results/models_hearing_alone.json` | The same models without sex and age | Written by `train_models.py` |
+| `results/refit_folds.json` | The group of every sampling unit in which the cutoffs are refitted | Written by `train_models.py` |
 | `results/pilot_calibration.json` | Predicted beside reported shares for pilot people the models never saw | Written by `train_models.py` |
 | `results/sample_counts.json` | Counts of people at each step in all three surveys, totals of every model value, and weighted pilot shares | `uv run python scripts/count_sample.py` |
 | `results/sample_steps.md` | The counts at each step as a table | Written by `count_sample.py` |

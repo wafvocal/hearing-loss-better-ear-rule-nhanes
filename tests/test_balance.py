@@ -47,3 +47,45 @@ def test_weights_restore_what_the_people_left_out_had() -> None:
     assert after == pytest.approx(target, abs=0.003)
     assert np.isfinite(chance[due]).all()
     assert np.isnan(chance[~due]).all()
+
+
+def left_out_by(reason: str) -> pd.DataFrame:
+    """A group where one answer decides who misses the hearing test."""
+    rng = np.random.default_rng(3)
+    people = 12_000
+    table = pd.DataFrame(
+        {name: rng.integers(0, 2, people) * 1.0 for name in CONFOUNDERS}
+    )
+    table["male"] = rng.integers(0, 2, people).astype(float)
+    table["age"] = rng.uniform(20, 69, people)
+    table["rating"] = rng.integers(1, 7, people).astype(float)
+    unknown = rng.random(people) < 0.3
+    table.loc[unknown, "firearms"] = np.nan
+    table["eligible"] = rng.random(people) < 0.5
+    marked = unknown if reason == "unknown" else table["rating"].ge(4)
+    marked = marked if reason == "unknown" else marked.to_numpy(bool)
+    table["marked"] = marked.astype(float)
+    stays = rng.random(people) > np.where(marked, 0.6, 0.05)
+    table["complete"] = table["eligible"] & stays
+    return table
+
+
+@pytest.mark.parametrize("reason", ["rating", "unknown"])
+def test_each_reason_for_a_missing_test_is_used(reason: str) -> None:
+    table = left_out_by(reason)
+    unit = np.arange(len(table)) % 30
+    design = Design(np.ones(len(table)), unit // 2, unit)
+    weight, chance = b.completeness_weights(table, design)
+    due, done = table["eligible"], table["complete"]
+    target = table["marked"][due].mean()
+    after = np.average(table["marked"][done], weights=weight[done])
+    assert after == pytest.approx(target, abs=0.01)
+    # Only people who were due a test shape the chances.
+    assert chance[due].mean() == pytest.approx(done[due].mean(), abs=0.01)
+
+
+def test_groups_that_never_vary_but_differ_are_refused() -> None:
+    first = pd.DataFrame({"weight": [1.0, 1.0], "x": [0.0, 0.0]})
+    with pytest.raises(ValueError, match="x differs"):
+        b.differences(first, first.assign(x=1.0), ["x"])
+    assert b.differences(first, first, ["x"]) == {"x": 0.0}

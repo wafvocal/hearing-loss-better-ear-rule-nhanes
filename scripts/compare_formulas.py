@@ -58,13 +58,14 @@ def prepared(same_end: bool) -> tuple[Any, ...]:
         formula_terms(columns[NO_HEARING], better, worse, f) for f in formulas
     ]
     scores = [two_ear_score(better, worse, f) for f in formulas]
-    return pilot.design, level, known, terms, scores
+    alone = [two_ear_score(better, better, f) for f in formulas]
+    return pilot.design, level, known, terms, scores, alone
 
 
 def one_grouping(task: tuple[bool, int]) -> tuple[bool, dict[str, Any]]:
     """Return the gains over the AMA formula for one grouping."""
     same_end, split = task
-    design, level, known, terms, _ = prepared(same_end)
+    design, level, known, terms, _, _ = prepared(same_end)
     folds = folds_of(design, np.random.default_rng([FOLD_SEED, split]))
     every, best = grouped_errors(terms, level, design, known, folds)
     errors = np.column_stack([every, best])
@@ -79,8 +80,17 @@ def one_grouping(task: tuple[bool, int]) -> tuple[bool, dict[str, Any]]:
     }
 
 
-def changes(scores: list[Floats], among: Any, weight: Floats) -> Any:
-    """Return how each formula changes the scores of the pilot."""
+def changes(
+    scores: list[Floats],
+    better_ear: list[Floats],
+    among: Any,
+    weight: Floats,
+) -> Any:
+    """Return how each formula changes the scores of the pilot.
+
+    ``better_ear`` holds what each formula would give if the worse ear
+    were as good as the better one.
+    """
 
     def share(flag: Any) -> float:
         return float(np.average(flag[among], weights=weight[among]))
@@ -92,11 +102,15 @@ def changes(scores: list[Floats], among: Any, weight: Floats) -> Any:
                 np.abs(s - rule) >= LARGE_CHANGE - 1e-9
             ),
             "score_zero": share(s <= 0),
+            # People whose score the ear weight can change.
+            "ears_with_unequal_scores": int(
+                (among & (np.abs(s - lone) > 1e-9)).sum()
+            ),
             "average_change_in_points": float(
                 np.average((s - rule)[among], weights=weight[among])
             ),
         }
-        for s in scores
+        for s, lone in zip(scores, better_ear, strict=True)
     ]
 
 
@@ -112,10 +126,10 @@ def main() -> None:
         result: dict[str, Any] = {"groupings": GROUPINGS}
         names = [name_of(f) for f in GRID]
         for label, same_end in VERSIONS.items():
-            design, _, known, _, scores = prepared(same_end)
+            design, _, known, _, scores, alone = prepared(same_end)
             runs = found[same_end]
             gains = np.array([g["gain"] for g in runs])
-            change = changes(scores, known, design.weight)
+            change = changes(scores, alone, known, design.weight)
 
             def describe(
                 i: int, gains: Floats = gains, runs: Any = runs

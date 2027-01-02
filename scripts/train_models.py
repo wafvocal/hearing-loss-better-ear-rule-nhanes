@@ -1,8 +1,10 @@
 """Trains the prediction models on the pilot and stores them.
 
 Writes results/models.json, which the later surveys are scored with, and
-results/pilot_calibration.json. The second file compares predicted with
-reported shares for pilot people whom the models never saw.
+results/models_hearing_alone.json, the same models without sex and age.
+results/refit_folds.json fixes the groups of sampling units in which
+their cutoffs are refitted. results/pilot_calibration.json compares
+predicted with reported shares for pilot people the models never saw.
 """
 
 import os
@@ -28,6 +30,7 @@ from ear_rule.prediction import (
     models_as_text,
     train,
 )
+from ear_rule.question_two import fixed_folds
 from ear_rule.runs import record
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,7 +53,24 @@ def main() -> None:
         trained = train(columns, level, design, known)
         folds = folds_of(design, np.random.default_rng(FOLD_SEED))
         chances = held_out_chances(columns, level, design, known, folds)
-        run.counts = {"people": int(known.sum()), "models": len(trained)}
+        alone = train(models(table, background=False), level, design, known)
+        run.counts = {
+            "people": int(known.sum()),
+            "models": len(trained),
+            "models_with_hearing_alone": len(alone),
+        }
+        run.save("models_hearing_alone.json", models_as_text(alone))
+        run.save(
+            "refit_folds.json",
+            {
+                survey.name: fixed_folds(
+                    surveys.load_survey(survey, DATA, DOCS)
+                )
+                .astype(int)
+                .to_dict("records")
+                for survey in surveys.CONFIRMATION
+            },
+        )
         run.save("models.json", models_as_text(trained))
         run.save(
             "pilot_calibration.json",
