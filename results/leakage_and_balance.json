@@ -1,0 +1,196 @@
+{
+  "leakage": {
+    "people_in_two_surveys": 0,
+    "folds_formed_from": {
+      "whole sampling units": {
+        "error_of_the_score": 0.08343403820027126,
+        "challenger_gain": 0.00046422041320314243
+      },
+      "people": {
+        "error_of_the_score": 0.0833257372639826,
+        "challenger_gain": 0.0004848434916097967
+      }
+    },
+    "gain_over_no_predictors_with_shuffled_answers": {
+      "sex and age only": {
+        "mean": -0.00017603983953814323,
+        "highest": 2.1612005595375572e-05
+      },
+      "25 dB, 5:1": {
+        "mean": -0.0003440830705394339,
+        "highest": 3.484076433316052e-05
+      },
+      "average and gap, 6 terms": {
+        "mean": -0.0004058274496568641,
+        "highest": -8.504323937300051e-06
+      }
+    }
+  },
+  "rare_answers": {
+    "people_by_answer": [
+      2806,
+      627,
+      227,
+      109,
+      61
+    ],
+    "fewest_always_answers_in_a_fold": 9,
+    "share_never": 0.7038871649861116,
+    "challenger_gain_by_cutoff": {
+      "ever": {
+        "share_of_the_score_error": 0.5800884007912519,
+        "gain": 0.0018669716332260127,
+        "low": -0.000874934136880375,
+        "high": 0.0046088774033324
+      },
+      "half the time or more": {
+        "share_of_the_score_error": 0.2635516374500149,
+        "gain": 0.00018216703025107953,
+        "low": -0.0010010800861252628,
+        "high": 0.0013654141466274221
+      },
+      "usually or always": {
+        "share_of_the_score_error": 0.11585951406698598,
+        "gain": -0.0002465070674593206,
+        "low": -0.0011381212008628482,
+        "high": 0.0006451070659442069
+      },
+      "always": {
+        "share_of_the_score_error": 0.0405004476917473,
+        "gain": -0.0003118168853782096,
+        "low": -0.000971171996184965,
+        "high": 0.00034753822542854583
+      }
+    },
+    "challenger_gain_in_log_score": {
+      "gain": 0.0037052997092462854,
+      "low": -0.0018633697994620904,
+      "high": 0.009273969217954661
+    },
+    "odds_ratios_with_answers_grouped": {
+      "as answered": {
+        "main": 1.631687712389109,
+        "adjusted": 1.268119949635626
+      },
+      "usually and always together": {
+        "main": 1.6301248687191034,
+        "adjusted": 1.2662321670109224
+      },
+      "half the time or more together": {
+        "main": 1.626194454403206,
+        "adjusted": 1.2632238386775891
+      }
+    }
+  },
+  "groups": {
+    "effective_people": {
+      "2011-12": {
+        "included": [
+          3832,
+          1972.242096166552
+        ],
+        "score zero": [
+          3336,
+          1750.9430166012146
+        ]
+      },
+      "2015-16": {
+        "included": [
+          4280,
+          2255.8379257076467
+        ],
+        "score zero": [
+          3653,
+          1982.1746074339317
+        ]
+      },
+      "2017-20": {
+        "included": [
+          1255,
+          706.3797848135713
+        ],
+        "score zero": [
+          387,
+          216.98182527847237
+        ]
+      }
+    },
+    "gap_from_the_pilot": {
+      "2015-16": {
+        "age": 0.027379805042418815,
+        "male": -0.018051821058875327,
+        "tinnitus": -0.02493647956349542,
+        "depression": 0.03614994415052711,
+        "device": 0.0534437671757978,
+        "firearms": 0.10481147862952639,
+        "job_noise": -0.05354975063597974,
+        "noise_outside_work": 0.10295568685637176,
+        "mexican_american": 0.052119328974092084,
+        "other_hispanic": 0.01663115806320545,
+        "non_hispanic_black": -0.0005480291611011292,
+        "non_hispanic_asian": 0.04370849285858274,
+        "other_or_multiracial": 0.046101312142557055,
+        "some_college": -0.013307053396154126,
+        "college_graduate": 0.020214144445534446,
+        "spanish_interview": 0.019401177632266994,
+        "better": 0.0493944382433602,
+        "worse": 0.03159798584662046,
+        "high_better": 0.025590487311976367,
+        "high_worse": 0.019839854242008213
+      },
+      "2017-20": {
+        "age": 3.126718024637286,
+        "male": -0.11539022803480513,
+        "tinnitus": 0.20935197757170573,
+        "depression": -0.026887225216278055,
+        "device": 0.6394216240962859,
+        "firearms": 0.0702496033947773,
+        "job_noise": -0.05055101373701487,
+        "noise_outside_work": -0.15348152875552493,
+        "mexican_american": -0.23602870174518573,
+        "other_hispanic": -0.09394427582798974,
+        "non_hispanic_black": -0.1452463986941682,
+        "non_hispanic_asian": -0.05889959504162366,
+        "other_or_multiracial": 0.009527963256828443,
+        "some_college": -0.13067533460295314,
+        "college_graduate": -0.09349342142632788,
+        "spanish_interview": -0.1798962538971884,
+        "better": 1.495941977555871,
+        "worse": 1.353602558107224,
+        "high_better": 1.7823079122571703,
+        "high_worse": 1.6706356886008378
+      }
+    },
+    "gap_of_pilot_people_without_a_complete_test": {
+      "age": -0.10419025038258943,
+      "male": -0.2105740209538849,
+      "tinnitus": -0.06359766484277767,
+      "depression": 0.28047770878770034,
+      "device": -0.025767740646958734,
+      "firearms": -0.27554973229522844,
+      "job_noise": -0.20082961971071261,
+      "noise_outside_work": -0.04381937757093902,
+      "mexican_american": 0.1706491032297304,
+      "other_hispanic": 0.16716758684026978,
+      "non_hispanic_black": 0.08888298038284022,
+      "non_hispanic_asian": 0.19506271609304263,
+      "other_or_multiracial": -0.08711622574049883,
+      "some_college": -0.13336480401283277,
+      "college_graduate": -0.10209392859786535,
+      "spanish_interview": 0.3396179219705832
+    },
+    "smallest_chance_of_a_complete_test": 0.6087680510897866,
+    "odds_ratios_corrected_for_people_left_out": {
+      "main": {
+        "odds_ratio": 1.6084993604537585,
+        "low": 1.330867700449938,
+        "high": 1.9440476252488874
+      },
+      "adjusted": {
+        "odds_ratio": 1.2561800934883243,
+        "low": 0.9848571128168985,
+        "high": 1.602251135459596
+      }
+    }
+  }
+}

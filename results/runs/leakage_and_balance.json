@@ -1,0 +1,42 @@
+{
+  "run": "leakage_and_balance",
+  "trial": false,
+  "started": "2027-01-02T13:16:45+00:00",
+  "seconds": 16,
+  "code": {
+    "commit": "13bfceb2d57434624bd8fc937acab269d11c95f4",
+    "edited_after_commit": false
+  },
+  "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "folder": "hearing-loss-better-ear-rule-nhanes",
+  "workers": 4,
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "packages": {
+    "duckdb": "2.0.1",
+    "numpy": "2.6.0",
+    "pandas": "3.1.2",
+    "pyreadstat": "1.3.9",
+    "scipy": "1.18.1"
+  },
+  "data_files_sha256": "def91efa1db52bc211eefc4bb1f414771593b55851860e552e1a01e7605cedae",
+  "settings": {
+    "seed": 75000,
+    "groupings": 20,
+    "shuffles": 20,
+    "fold_seed": [
+      80000,
+      0
+    ]
+  },
+  "counts": {
+    "people": 3830
+  },
+  "files_sha256": {
+    "leakage_and_balance.json": "601b1b445c5b6fe87e274a43ffc003d1e0739f738c4190cfa9ea7dafa7e7adbd"
+  }
+}
