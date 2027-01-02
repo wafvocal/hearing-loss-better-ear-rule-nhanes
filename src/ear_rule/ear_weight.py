@@ -38,9 +38,14 @@ def score_curve(
 
     One unit is 10 points of impairment.
     """
-    score = (1 - share) * impairment(better, start) + share * impairment(
-        worse, start
+    return score_bends(
+        (1 - share) * impairment(better, start)
+        + share * impairment(worse, start)
     )
+
+
+def score_bends(score: Floats) -> list[Floats]:
+    """Return a two-ear score as straight segments, per 10 points."""
     return [
         score / 10,
         *(np.maximum(score - knot, 0) / 10 for knot in SCORE_KNOTS),
