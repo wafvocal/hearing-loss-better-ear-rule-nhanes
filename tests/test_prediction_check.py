@@ -3,7 +3,14 @@
 import numpy as np
 import pytest
 
-from check_prediction_design import losses, share_kept, survey_mean
+from check_prediction_design import (
+    compatible,
+    folds_of,
+    losses,
+    refit_cutoffs,
+    share_kept,
+    survey_mean,
+)
 from ear_rule.ordinal import Design
 
 
@@ -69,3 +76,43 @@ def test_kept_share_needs_a_clear_improvement_by_the_challenger() -> None:
     assert (
         share_kept(np.array([1.0, -10.0]), np.diag([0.01, 0.01]), 2.0) is None
     )
+
+
+def test_refitted_cutoffs_recover_the_true_ones() -> None:
+    rng = np.random.default_rng(3)
+    link = rng.normal(size=4000)
+    true = np.array([0.8, 1.8, 2.6, 3.5])
+    noise = rng.logistic(size=4000)
+    level = (link[:, None] + noise[:, None] > true).sum(axis=1).astype(float)
+    found = refit_cutoffs(link, level, np.ones(4000), np.arange(4.0))
+    np.testing.assert_allclose(found, true, atol=0.15)
+    assert (np.diff(found) > 0).all()
+
+
+def test_refitting_removes_a_shift_in_overall_frustration() -> None:
+    """A model trained before frustration rose loses its extra error."""
+    rng = np.random.default_rng(4)
+    link = rng.normal(size=4000)
+    true = np.array([0.8, 1.8, 2.6, 3.5])
+    noise = rng.logistic(size=4000)
+    level = (link[:, None] + noise[:, None] > true).sum(axis=1).astype(float)
+    terms, beta = link[:, None], np.ones(1)
+    stale = losses(terms, beta, true + 0.5, level).mean()
+    cutoffs = refit_cutoffs(link, level, np.ones(4000), true + 0.5)
+    assert losses(terms, beta, cutoffs, level).mean() < stale
+
+
+def test_each_stratum_spreads_its_units_over_the_folds() -> None:
+    strata = np.repeat(np.arange(15), 2)
+    d = Design(np.ones(30), strata, np.arange(30))
+    fold = folds_of(d, np.random.default_rng(0))
+    for stratum in range(15):
+        assert len(set(fold[strata == stratum])) == 2
+    assert set(np.bincount(fold)) == {6}
+
+
+def test_the_distance_finds_a_pilot_far_from_the_invented_ones() -> None:
+    rng = np.random.default_rng(5)
+    found = rng.normal(size=(400, 4)).tolist()
+    assert compatible(found, np.zeros(4))["compatible"]
+    assert not compatible(found, np.full(4, 3.0))["compatible"]

@@ -96,7 +96,7 @@ def one_run(
             for m in NAMES
         }
         folded = (
-            cross_validated(answers, folds_of(rng), NAMES)
+            cross_validated(answers, folds_of(pilot.design, rng), NAMES)
             if cross_validate
             else None
         )
@@ -158,8 +158,10 @@ def summary(runs: list[dict[str, Any] | None]) -> dict[str, Any]:
     costly = [r["regret"] for r in found if r["regret"] > 0]
 
     def rates(key: str, among: list[dict[str, Any]]) -> dict[str, float]:
+        # Runs whose fit failed picked nothing, and stay in the count.
+        every = runs if among is found else among
         return {
-            m: float(np.mean([r[key] == i for r in among]))
+            m: float(np.mean([r is not None and r[key] == i for r in every]))
             for i, m in enumerate(NAMES)
         }
 
@@ -193,17 +195,39 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
         for name, results in pool.map(block, tasks):
             collected[name] += results
     settings = {name: summary(found) for name, found in collected.items()}
+    ways = ("picked_on_later_survey", "picked_by_cross_validation")
     result = {
+        # If one of the four formulas were true, each as likely as the
+        # others beforehand.
         "chance_a_pick_is_right": {
             way: {
                 m: settings[m][way][m]
                 / sum(settings[t][way][m] for t in NAMES)
                 for m in NAMES
             }
-            for way in (
-                "picked_on_later_survey",
-                "picked_by_cross_validation",
-            )
+            for way in ways
+        },
+        # If all eight settings were equally likely beforehand, four of
+        # them with no formula exactly true.
+        "chance_a_pick_is_right_among_all_settings": {
+            way: {
+                m: settings[m][way][m]
+                / sum(settings[t][way][m] for t in WORLDS)
+                for m in NAMES
+            }
+            for way in ways
+        },
+        "chance_the_pick_has_the_right_ear_weight": {
+            way: {
+                m: sum(
+                    settings[t][way][m]
+                    for t in WORLDS
+                    if WORLDS[t].share == FORMULAS[m][1]
+                )
+                / sum(settings[t][way][m] for t in WORLDS)
+                for m in NAMES
+            }
+            for way in ways
         },
         "runs": runs,
         "first_seed": FIRST_SEED,
