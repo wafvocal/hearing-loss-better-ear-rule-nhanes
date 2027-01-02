@@ -12,6 +12,30 @@ from ear_rule.data_access import read_columns
 # 1 always, 2 usually, 3 about half the time, 4 seldom, 5 never.
 FRUSTRATION = "AUQ110"
 TINNITUS = "AUQ191"  # ringing, roaring or buzzing in the past year
+FIREARMS = "AUQ300"  # ever used firearms
+NOISE_OUTSIDE_WORK = "AUQ370"  # ever very loud noise or music off the job
+# Race and Hispanic origin (RIDRETH3), with non-Hispanic White, the
+# largest group, as the reference.
+RACE_GROUPS = {
+    1: "mexican_american",
+    2: "other_hispanic",
+    4: "non_hispanic_black",
+    6: "non_hispanic_asian",
+    7: "other_or_multiracial",
+}
+# Education (DMDEDUC2): up to high school is the reference.
+SOME_COLLEGE, COLLEGE_GRADUATE = 4, 5
+SPANISH = 2  # SIALANG
+# The measured causes that the third version of the main test adds.
+CONFOUNDERS = (
+    "firearms",
+    "job_noise",
+    "noise_outside_work",
+    *RACE_GROUPS.values(),
+    "some_college",
+    "college_graduate",
+    "spanish_interview",
+)
 INFECTIONS = "AUQ136"  # ever had three or more ear infections
 YES, NO = 1, 2
 PROXY = 1  # SIAPROXY: someone else answered the interview
@@ -34,6 +58,7 @@ class Survey:
     device: str  # the hearing-device question; 1 means yes
     asked_infections: bool
     age_squared: bool
+    job_noise: str = "AUQ330"  # ever worked in loud noise
 
 
 PILOT = Survey(
@@ -75,6 +100,7 @@ YOUNGER = Survey(
     "AUQ146",
     True,
     True,
+    job_noise="AUQ331",
 )
 OLDER = Survey(
     "2017-20",
@@ -119,11 +145,17 @@ def read_files(
         "RIDAGEYR",
         "RIAGENDR",
         "SIAPROXY",
+        "RIDRETH3",
+        "DMDEDUC2",
+        "SIALANG",
     ]
     asked = [
         survey.device,
         TINNITUS,
         *([INFECTIONS] if survey.asked_infections else []),
+        FIREARMS,
+        survey.job_noise,
+        NOISE_OUTSIDE_WORK,
     ]
     return Files(
         read_columns(data / f"{survey.demographics}.xpt", design, docs),
@@ -214,6 +246,7 @@ def load_survey(
             "infections": _yes_no(table[INFECTIONS])
             if survey.asked_infections
             else np.nan,
+            **confounders(table, survey),
             "missing_retest": hearing.missing_retest(
                 table, survey.no_response
             ),
@@ -221,6 +254,36 @@ def load_survey(
             **{name: table[name] for name in outcomes},
         }
     )
+
+
+def confounders(table: pd.DataFrame, survey: Survey) -> dict[str, pd.Series]:
+    """Return the measured causes for the main test's third version.
+
+    Unknown and refused answers become gaps. Someone who never worked is
+    counted as never having worked in loud noise.
+    """
+    job = table[survey.job_noise]
+    race, school = table["RIDRETH3"], table["DMDEDUC2"]
+    known_school = school.between(1, 5)
+    return {
+        "firearms": _yes_no(table[FIREARMS]),
+        "job_noise": job.eq(YES).astype(float).where(job.isin([1, 2, 3])),
+        "noise_outside_work": _yes_no(table[NOISE_OUTSIDE_WORK]),
+        **{
+            name: race.eq(code).astype(float).where(race.notna())
+            for code, name in RACE_GROUPS.items()
+        },
+        "some_college": school.eq(SOME_COLLEGE)
+        .astype(float)
+        .where(known_school),
+        "college_graduate": school.eq(COLLEGE_GRADUATE)
+        .astype(float)
+        .where(known_school),
+        "spanish_interview": table["SIALANG"]
+        .eq(SPANISH)
+        .astype(float)
+        .where(table["SIALANG"].notna()),
+    }
 
 
 def _yes_no(answer: pd.Series) -> pd.Series:

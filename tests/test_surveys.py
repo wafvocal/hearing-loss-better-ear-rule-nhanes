@@ -37,6 +37,9 @@ def folder(tmp_path: Path) -> Path:
             "RIDAGEYR": [30.0, 69.0, 15.0, 40.0, 50.0],
             "RIAGENDR": [1.0, 2.0, 1.0, 2.0, 1.0],
             "SIAPROXY": [2.0, 2.0, 2.0, 2.0, np.nan],
+            "RIDRETH3": [3.0, 4.0, 1.0, 6.0, 3.0],
+            "DMDEDUC2": [5.0, 4.0, np.nan, 9.0, 2.0],
+            "SIALANG": [1.0, 2.0, 1.0, 1.0, 1.0],
         }
     )
     questions = pd.DataFrame(
@@ -46,6 +49,9 @@ def folder(tmp_path: Path) -> Path:
             "AUQ191": [1.0, 2.0, np.nan, 9.0, 2.0],
             "AUQ136": [2.0, 1.0, np.nan, 2.0, 2.0],
             "AUQ110": [5.0, 1.0, np.nan, 9.0, 5.0],
+            "AUQ300": [1.0, 2.0, np.nan, 9.0, 2.0],
+            "AUQ330": [3.0, 1.0, np.nan, 2.0, 2.0],
+            "AUQ370": [2.0, 1.0, np.nan, 7.0, 2.0],
         }
     )
     tests = pd.DataFrame(
@@ -127,6 +133,24 @@ def test_answers_given_by_someone_else_leave_the_group(folder: Path) -> None:
     assert table["complete"].tolist() == [True, True, False, False]
     assert table["included"].tolist() == [False, True, False, False]
     assert table["proxy"].tolist() == [True, False, False, False]
+
+
+def test_measured_causes_are_coded_with_gaps_for_unknowns(
+    folder: Path,
+) -> None:
+    table = surveys.load_survey(surveys.PILOT, folder, folder)
+
+    def column(name: str) -> list[float]:
+        return table[name].fillna(-1).tolist()
+
+    assert column("firearms") == [1, 0, -1, -1]
+    assert column("job_noise") == [0, 1, -1, 0]
+    assert column("noise_outside_work") == [0, 1, -1, -1]
+    assert column("non_hispanic_black") == [0, 1, 0, 0]
+    assert column("mexican_american") == [0, 0, 1, 0]
+    assert column("college_graduate") == [1, 0, -1, -1]
+    assert column("some_college") == [0, 1, -1, -1]
+    assert column("spanish_interview") == [0, 1, 0, 0]
 
 
 def test_frustration_runs_from_never_to_always() -> None:

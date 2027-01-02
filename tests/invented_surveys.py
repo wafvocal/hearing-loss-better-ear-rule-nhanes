@@ -160,6 +160,13 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
                 "RIDAGEYR": age,
                 "RIAGENDR": rng.integers(1, 3, PEOPLE).astype(float),
                 "SIAPROXY": np.where(np.arange(PEOPLE) % 40 == 3, 1.0, 2.0),
+                "RIDRETH3": rng.choice(
+                    [1.0, 2.0, 3.0, 4.0, 6.0, 7.0], PEOPLE
+                ),
+                "DMDEDUC2": rng.choice(
+                    [1.0, 2.0, 3.0, 4.0, 5.0, 9.0], PEOPLE
+                ),
+                "SIALANG": rng.choice([1.0, 2.0], PEOPLE, p=[0.9, 0.1]),
             }
         ),
         folder / f"{survey.demographics}.xpt",
@@ -169,6 +176,9 @@ def write_survey(survey: Survey, folder: Path, seed: int) -> Truth:
         survey.device: answer(0.03),
         # Every 50th tinnitus answer is "don't know".
         "AUQ191": np.where(np.arange(PEOPLE) % 50 == 7, 9.0, answer(0.15)),
+        "AUQ300": answer(0.3),
+        survey.job_noise: rng.choice([1.0, 2.0, 3.0], PEOPLE),
+        "AUQ370": answer(0.2),
     }
     if survey.asked_infections:
         questions["AUQ136"] = answer(0.2)

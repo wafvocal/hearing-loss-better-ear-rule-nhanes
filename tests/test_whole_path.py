@@ -75,6 +75,10 @@ def test_the_answers_open_with_the_recorded_plan_and_reach_a_conclusion(
     group = Group.prepare(table, survey)
     main = starting_level.hearing_effect(group, level)
     adjusted = starting_level.hearing_effect(group, level, adjusted=True)
+    full = starting_level.hearing_effect(group, level, confounders=True)
+    # The invented causes are unrelated to frustration, so the third
+    # version stays close to the adjusted one.
+    assert abs(full.value - adjusted.value) < adjusted.error
     # The files were written with frustration that rises with hearing
     # level alone. Both versions point that way, though the small files,
     # and the few older adults who score zero, may leave a test short.

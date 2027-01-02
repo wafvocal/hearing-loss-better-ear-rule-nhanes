@@ -28,6 +28,7 @@ from ear_rule.ordinal import Floats, fit_ordinal
 from ear_rule.runs import WORKERS
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
+from ear_rule.surveys import CONFOUNDERS
 from run_simulations import RULE, prepare, save_runs
 
 MATCHED = World(
@@ -223,7 +224,19 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
             "main without device users": describe(
                 hearing_effect(group, level, drop=("device_or_unknown",))
             ),
+            "fully adjusted": describe(
+                hearing_effect(group, level, confounders=True)
+            ),
         },
+        "lost_to_the_fully_adjusted_version": int(
+            (
+                zero
+                & ~table[["tinnitus", "high_worse", *CONFOUNDERS]]
+                .notna()
+                .all(axis=1)
+                .to_numpy(bool)
+            ).sum()
+        ),
         "share_scoring_zero": {
             "all adults": share(zero, known),
             "ever frustrated": share(zero, known & ever),

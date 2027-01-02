@@ -16,7 +16,7 @@ import pandas as pd
 from ear_rule.ear_weight import Estimate, Group, worse_ear_estimate
 from ear_rule.hearing import LOW_FENCE
 from ear_rule.ordinal import FitError, Floats, fit_ordinal
-from ear_rule.surveys import OLDEST_AGE, Survey
+from ear_rule.surveys import CONFOUNDERS, OLDEST_AGE, Survey
 
 # Per 10 dB; a limit below this means little or no effect.
 SMALL_ODDS_RATIO = 1.25
@@ -45,10 +45,16 @@ def high_tone_curves(table: pd.DataFrame) -> Floats:
     )
 
 
-def main_terms(table: pd.DataFrame, survey: Survey, adjusted: bool) -> Floats:
+def main_terms(
+    table: pd.DataFrame,
+    survey: Survey,
+    adjusted: bool,
+    confounders: bool = False,
+) -> Floats:
     """Return the model columns, with the two-ear level last.
 
-    One unit of hearing level is 10 dB.
+    One unit of hearing level is 10 dB. The third version adds the
+    measured causes in ``surveys.CONFOUNDERS`` to the adjusted one.
     """
     decades = (table["age"].to_numpy(float) - 45) / 10
     terms = [table["male"].to_numpy(float), decades]
@@ -63,6 +69,8 @@ def main_terms(table: pd.DataFrame, survey: Survey, adjusted: bool) -> Floats:
             table["tinnitus"].to_numpy(float),
             *high_tone_curves(table).T,
         ]
+    if confounders:
+        terms += [table[name].to_numpy(float) for name in CONFOUNDERS]
     terms.append((table["better"] + table["worse"]).to_numpy(float) / 20)
     return np.column_stack(terms)
 
@@ -72,16 +80,19 @@ def hearing_effect(
     level: Floats,
     adjusted: bool = False,
     drop: Sequence[str] = (),
+    confounders: bool = False,
 ) -> Estimate:
     """Return the change in log odds of frustration per 10 dB.
 
     The adjusted version holds tinnitus and hearing at 4 to 8 kHz
-    constant.
+    constant, and the third version also the measured causes.
     """
     include = scores_zero(group.table).to_numpy(bool)
     for flag in drop:
         include = include & ~group.table[flag].to_numpy(bool)
-    terms = main_terms(group.table, group.survey, adjusted)
+    terms = main_terms(
+        group.table, group.survey, adjusted or confounders, confounders
+    )
     include = include & np.isfinite(terms).all(axis=1) & np.isfinite(level)
     if not include.any():
         msg = "The group holds nobody with a score of zero and an answer."

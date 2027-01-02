@@ -27,6 +27,20 @@ ALLOWED: Mapping[str, frozenset[int]] = {
     "SDMVPSU": frozenset({1, 2, 3}),
     # Whether someone else answered the interview: 1 yes, 2 no.
     "SIAPROXY": frozenset({1, 2}),
+    # Race and Hispanic origin; there is no code 5.
+    "RIDRETH3": frozenset({1, 2, 3, 4, 6, 7}),
+    # Education, from less than 9th grade (1) to college graduate (5).
+    "DMDEDUC2": frozenset({1, 2, 3, 4, 5, 7, 9}),
+    # Language of the interview: 1 English, 2 Spanish.
+    "SIALANG": frozenset({1, 2}),
+    # Ever used firearms.
+    "AUQ300": _YES_NO,
+    # Ever worked in loud noise, with 3 for never worked. The 2015-16
+    # version, AUQ331, adds an opening sentence.
+    "AUQ330": frozenset({1, 2, 3, 7, 9}),
+    "AUQ331": frozenset({1, 2, 3, 7, 9}),
+    # Ever exposed to very loud noise or music outside work.
+    "AUQ370": _YES_NO,
     # General hearing, from 1 (excellent) to 6 (deaf).
     "AUQ054": frozenset({1, 2, 3, 4, 5, 6, 77, 99}),
     # Frustration, from 1 (always) to 5 (never).
