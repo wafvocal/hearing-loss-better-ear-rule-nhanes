@@ -10,17 +10,19 @@ This page lists the work that turns the [analysis plan](ANALYSIS_PLAN.md) into r
 | 2. Count audit in SQL | The same counts, and totals of every value the models use, written a second time as DuckDB queries on the survey files | Both versions agree on every figure, and a planted error in any counting rule or model value is caught |
 | 3. Prediction | Formulas, fixed groups for cross-validation, ranked probability score, gains with their errors, the split by score, calibration, and the trained models in one file | Worked examples match by hand, the survey averages match the R `survey` package, the two parts of a gain add up, and reloaded models give the same predictions |
 | 4. Telling formulas apart | Simulations of picking the right formula and of regret, and the pilot comparison of 30 formulas | A noiseless truth returns its own formula, results match the earlier script within simulation error, every rate has an interval, and requested, finished and failed runs add up |
-| 5. Remaining checks and the lock | Exclusion weights, answers given by someone else, leaving out one person, starting levels and the range of ear weights. The full lock described below | Each check in the plan has code and a test. A test shows that the lock refuses a change to the plan, models, code, packages or data, refuses a second run, and opens the frustration answers before the other questions |
+| 5. Remaining checks and the lock | Exclusion weights, the test of equal slopes across the cutoffs, the third version on each survey, Korn-Graubard intervals, leaving out one person, starting levels and the range of ear weights. The full lock described below | Each check in the plan has code and a test. A test shows that the lock refuses a change to the plan, models, code, packages or data, refuses a second run, and opens the frustration answers before the other questions |
 | 6. Report on the pilot | Every table and figure, with invented answers in place of the confirmation surveys and marked as invented on each page | Every number in the text traces to a results file |
 | 7. Code review and rehearsal | An independent review of the code, then every simulation again with package code, then a full run from a clean copy on invented answers, with the lock in use | All findings are closed, the plan quotes the new simulation figures, and the rehearsal ends with one conclusion per question |
 | 8. Lock and confirmation | Tag the plan, record the lock file, open the frustration answers and run the questions once | The run refuses any change to the plan, code, models, packages or data files |
-| 9. Release | Final report, a model description that follows the TRIPOD+AI checklist, and limits | A clean copy reproduces the report |
+| 9. Release | Final report that follows the STROBE checklist for cross-sectional studies, a model description that follows the TRIPOD+AI checklist, and limits | A clean copy reproduces the report |
+
+The simulation scripts in `scripts/` are tested only in part, about half of their lines, while the package in `src/` is held to 90%. Stages 3 and 4 move the prediction and formula code into the package, where that rule applies.
 
 Stages 1 to 7 use the pilot and invented answers only. The plan is approved for that work, and stages 1 and 2 are finished. Stage 8 waits for a second approval.
 
 ## What the lock covers
 
-The lock file is written once, on the day the plan is tagged, and every later run compares itself with it. It records the SHA-256 of the plan, the trained models and the survey files, the commit of the code, and the package versions. The data loader compares only the plan so far. It refuses a lock file that leaves out any of the other parts, and stage 5 adds their comparison.
+The lock file is written once, on the day the plan is tagged, and every later run compares itself with it. It records the SHA-256 of the plan, the trained models and the survey files, the commit of the code, and the package versions. So far the loader checks the plan, the data manifest and the survey file it reads. It already requires the lock to list the models, code and packages, and stage 5 adds their checks.
 
 | Event | What happens |
 |---|---|
