@@ -302,22 +302,24 @@ A formula can predict well and still be the wrong one, so this question measures
 
 | Truth | Picks 25 dB, 5:1 | Picks 15 dB, 5:1 | Picks 25 dB, equal ears | Picks 15 dB, equal ears | Picks equal ears by cross-validation | Regret (x 100,000) |
 |---|---|---|---|---|---|---|
-| 25 dB, 5:1 | 77% | 4% | 9% | 10% | 34% | 6 |
-| 15 dB, 5:1 | 0% | 69% | 0% | 31% | 43% | 3 |
-| 25 dB, equal ears | 17% | 1% | 50% | 32% | 82% | 5 |
-| 15 dB, equal ears | 1% | 11% | 1% | 86% | 98% | 5 |
-| Setting that matches the pilot, 5:1 | 7% | 36% | 1% | 56% | 80% | 7 |
-| The same without an effect of high tones | 18% | 64% | 1% | 18% | 38% | 8 |
-| Gradual from 10 dB, 5:1, with high tones | 2% | 33% | 1% | 64% | 85% | 5 |
-| The same without an effect of high tones | 4% | 76% | 0% | 20% | 30% | 6 |
+| 25 dB, 5:1 | 77% | 3% | 10% | 9% | 41% | 6 |
+| 15 dB, 5:1 | 0% | 70% | 0% | 29% | 49% | 3 |
+| 25 dB, equal ears | 16% | 2% | 50% | 32% | 89% | 5 |
+| 15 dB, equal ears | 1% | 12% | 1% | 86% | 96% | 5 |
+| Setting that matches the pilot, 5:1 | 8% | 34% | 2% | 57% | 81% | 7 |
+| The same without an effect of high tones | 18% | 64% | 1% | 18% | 39% | 9 |
+| Gradual from 10 dB, 5:1, with high tones | 2% | 36% | 1% | 62% | 89% | 5 |
+| The same without an effect of high tones | 4% | 76% | 0% | 20% | 34% | 5 |
 
-When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The reverse question matters more to a reader of the results: how likely is a pick to be right? If the four were equally likely beforehand, a pick of 15 dB with equal ears would be right about 54% of the time, and each of the other three about 81% to 83%.
+When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The reverse question matters more to a reader of the results: how likely is a pick to be right? If the four were equally likely beforehand, a pick of 15 dB with equal ears would be right about 55% of the time, and each of the other three about 80% to 82%.
 
-The leading formula is often only slightly ahead, within one standard error of the next in 45% to 75% of runs. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
+Those chances assume that one of the four formulas is exactly true, which makes them upper limits. If all eight settings in the table were equally likely, a pick of 15 dB with equal ears would name the true formula 28% of the time, and it would have the right ear weight 38% of the time. Equal ears are the truth in two of the eight settings, or 25%, so that pick adds little. A pick of 15 dB with 5:1 would have the right ear weight 95% of the time.
 
-The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 57% of runs. With the effect of high tones taken out, the rate is 18%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 80% and 38% of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
+The leading formula is often only slightly ahead, within one standard error of the next in 43% to 74% of runs. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
 
-The average cost of picking is small, and it hides a larger cost when the pick is wrong. The average regret over all runs is 3 to 8 units when picking on the later survey and 3 to 17 by cross-validation. In the runs where the pick was worse than the best of the four, it averages 11 to 36 units. That is the same order as the gains of 21 and 46 seen in the pilot.
+The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 58% of runs. With the effect of high tones taken out, the rate is 19%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 81% and 39% of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
+
+The average cost of picking is small, and it hides a larger cost when the pick is wrong. The average regret over all runs is 3 to 9 units when picking on the later survey and 3 to 18 by cross-validation. In the runs where the pick was worse than the best of the four, it averages 12 to 33 units. That is the same order as the gains of 20 and 44 seen in the pilot.
 
 On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 30 dB with worse-ear shares of 0.10, 1/6, 0.20, 0.25, 0.35 and 0.50. The result is one exploratory figure of prediction error beside how much each formula changes people's scores. Only 473 of the 3,830 pilot adults have ears with unequal scores, so changing the weight alone leaves 88% of them, unweighted, with the same score. Lowering the start at the same slope also lowers the level where a score reaches 100, from 92 to 82 dB, and a second version keeps that level fixed.
 

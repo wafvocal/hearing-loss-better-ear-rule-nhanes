@@ -1,13 +1,21 @@
 {
   "run": "formula_recovery",
   "trial": false,
-  "started": "2027-01-02T05:30:56+00:00",
-  "seconds": 188,
+  "started": "2027-01-02T12:18:15+00:00",
+  "seconds": 312,
   "code": {
-    "commit": "7627d932fd7ec32a417299394209206abd53501f",
+    "commit": "d5077831f5630500d86e9367184d85d2533e56fa",
     "edited_after_commit": false
   },
   "python": "3.12.10",
+  "system": "Windows-11-10.0.26300-SP0",
+  "folder": "hearing-loss-better-ear-rule-nhanes",
+  "workers": 4,
+  "threads": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
   "packages": {
     "duckdb": "2.0.1",
     "numpy": "2.6.0",
@@ -26,6 +34,6 @@
     "failed": 0
   },
   "files_sha256": {
-    "formula_recovery.json": "0470fb7835a43caa30446a9ef4cd33ada8f91739c64b8ea01d00e0464564adf9"
+    "formula_recovery.json": "feb9334abcdb28439f511d42062d467cf76dafc7be62a8a6e50bcba6f0dfb818"
   }
 }
