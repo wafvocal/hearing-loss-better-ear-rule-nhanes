@@ -1,6 +1,6 @@
 # Changelog
 
-The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Changes to this project are listed below in the format of [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Unreleased
 
@@ -28,7 +28,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Counts of people at each step in all three surveys, in one results file
 - Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
 - Second versions of the error measure and the join, written with different methods and compared with the package on every push
-- Second count of the sample and of every model value in SQL, which agrees with the package on 224 figures
+- Second count of the sample and of every model value in SQL, which agrees with the package on 302 figures, including the count of known values of each input
 - Table of how well a score above zero marks frustrated adults in the pilot, with hit and miss rates and intervals
 - Simulated settings with no link at all, larger recording errors, effects that differ by cutoff, and more frustration in the later survey
 - Cost of a wrong formula pick, and the chance that a pick is right
@@ -37,9 +37,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Record of each run, with its code version, settings, counts and checksums
 - Invented version of the three surveys, used to test the path from file to conclusion
 - Table of the people left at each step, from the survey files to each analysis
+- Third version of the main test, adding noise exposure, race and Hispanic origin, education and interview language
+- Recalibrated prediction gain, with each model's cutoffs refitted on the later survey by cross-fitting
+- Simulated settings in which high tones act through a form the adjusted version lacks
+- Test of equal slopes across the cutoffs, Korn-Graubard intervals and a glossary in the plan
+- Full review of the repository from seven angles
+- Run guide in the README, and the system, folder, workers and threads in each run record
 
 ### Changed
 
+- Adjusted version of the main test, now a second main result, and the tests on 2015-16 in a fixed order
+- Prediction simulations, which now train on an invented pilot in every run and decide on the recalibrated gain
+- Analysis group, which now leaves out answers given by someone else
+- No-response readings, which now get 5 dB above the loudest level recorded at that tone
+- Cross-validation folds, which now spread the units of each stratum over different folds
+- Pilot comparison, which now uses one joint distance over its four figures
+- Screening table, which now speaks of false positives and false negatives
+- Simulations, which now use at most four processes with one thread each
 - Conclusion for a link found before adjustment only, which said that the formula misses frustration and now says that frustration rises below 25 dB before adjustment
 - Pilot shares in the plan now all use survey weights and carry intervals; the 30% and 22% quoted for a 15 dB start were unweighted, and are 36% and 23% with weights
 - Build plan now gives the lock its own tested stage and reruns the simulations with package code before the tag
@@ -58,6 +72,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Statement that noise exposure was not measured
+- SQL check, which read refused and unknown answers as no and could not tell a gap from a zero
+- Lock, which a copied file beside a lock with invented values could open
+- Check for careless reads, which missed whole-file reads through pyreadstat
+- Stratum, respondent-number and hearing-column checks, which let implausible values pass
+- Downloads, which left a broken file that was never fetched again
+- Tests that could not fail or allowed several times their nominal error rate
+- Ear-weight code, which still described the test the plan dropped
+- Two run records that were older than their code
 - Second count, which compared group sizes and missed errors in the values the models use
 - Three pilot scripts that loaded whole questionnaires, closed answers included
 - Lock on the confirmation answers, which a file holding the plan alone, or a lock from another folder, could have opened
