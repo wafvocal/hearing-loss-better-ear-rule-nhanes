@@ -2,7 +2,7 @@
   "surveys": {
     "2011-12": {
       "examined": 9338,
-      "tested_in_age_range": 4500,
+      "due_a_hearing_test": 4500,
       "both_ears_complete": 3837,
       "score_zero": 3339,
       "ears_with_unequal_scores": 475,
@@ -17,7 +17,7 @@
     },
     "2015-16": {
       "examined": 9544,
-      "tested_in_age_range": 4582,
+      "due_a_hearing_test": 4582,
       "both_ears_complete": 4286,
       "score_zero": 3657,
       "ears_with_unequal_scores": 602,
@@ -32,7 +32,7 @@
     },
     "2017-20": {
       "examined": 14300,
-      "tested_in_age_range": 1493,
+      "due_a_hearing_test": 1493,
       "both_ears_complete": 1287,
       "score_zero": 392,
       "ears_with_unequal_scores": 820,
@@ -44,6 +44,41 @@
       "score_zero_lost_to_the_adjusted_version": 3,
       "retests_called_for": 251,
       "retests_absent": 136
+    }
+  },
+  "steps": {
+    "2011-12": {
+      "in_survey_file": 9756,
+      "examined": 9338,
+      "in_age_range": 4500,
+      "tested": 3871,
+      "both_ears_complete": 3837,
+      "score_zero": 3339,
+      "question_1": 3337,
+      "question_1_adjusted": 3333,
+      "question_2": 3835
+    },
+    "2015-16": {
+      "in_survey_file": 9971,
+      "examined": 9544,
+      "in_age_range": 4582,
+      "tested": 4335,
+      "both_ears_complete": 4286,
+      "score_zero": 3657,
+      "question_1": null,
+      "question_1_adjusted": null,
+      "question_2": null
+    },
+    "2017-20": {
+      "in_survey_file": 15560,
+      "examined": 14300,
+      "in_age_range": 1493,
+      "tested": 1338,
+      "both_ears_complete": 1287,
+      "score_zero": 392,
+      "question_1": null,
+      "question_1_adjusted": null,
+      "question_2": null
     }
   },
   "pilot_answers": {
