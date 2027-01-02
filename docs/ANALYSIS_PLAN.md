@@ -336,7 +336,7 @@ These smaller choices could each move a result slightly, so they are settled her
 | Formulas scored on 2015-16 | The four in the table above; the 30 are compared on the pilot only |
 | Prediction "with hearing alone" | The same models without sex and age |
 | Cross-validation | Five folds of whole sampling units, dealt out a stratum at a time so that each stratum's units go to different folds, repeated with 20 stored seeds |
-| Cutoffs refitted for question 2 | The four cutoffs of each trained model, refitted on 2015-16 with the slopes held fixed, in five folds of sampling units formed the same way; each person is scored with cutoffs fitted to the other folds |
+| Cutoffs refitted for question 2 | The four cutoffs of each trained model, refitted on 2015-16 with the slopes held fixed, in five folds of sampling units formed the same way; each person is scored with cutoffs fitted to the other folds. The folds are formed once, with the seed 80000, so no other grouping can be chosen after the result is seen |
 | Shares with intervals | Korn-Graubard intervals, and the NCHS rules for when a share is too unreliable to show |
 | Degrees of freedom | The design's: sampling units minus strata of the whole survey file |
 | Third version | Someone who never worked counts as never working in loud noise; unknown answers leave that person out of the third version only |
