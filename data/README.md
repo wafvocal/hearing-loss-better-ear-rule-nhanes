@@ -4,7 +4,7 @@ This project uses nine public files from the National Health and Nutrition Exami
 
 Running `uv run python scripts/download_data.py` fetches them into `data/nhanes` and checks each one against the checksum in [docs/data_files.json](../docs/data_files.json).
 
-The sample is counted twice from these files. The package counts it in Python, and [count_audit.sql](../sql/count_audit.sql) counts it again with DuckDB, using settings typed again from the analysis plan. Both versions also total every value the models use, such as hearing levels, sex and survey weights. They agree on all 224 figures that need no closed answer, and some of these repeat the same count under two names.
+The sample is counted twice from these files. The package counts it in Python, and [count_audit.sql](../sql/count_audit.sql) counts it again with DuckDB, using settings typed again from the analysis plan. For every value the models use, such as hearing levels, sex and survey weights, both versions also count the known values and add them up twice, once weighted by respondent number. They agree on all 296 figures that need no closed answer, and some of these repeat the same count under two names.
 
 Two limits remain for this check. The questionnaires of the later surveys pass through the same locked reader in both versions. Both versions also come from the same author, so a rule misread in the plan would pass. The comparison needs the survey files, so it runs on the author's computer, while the automated checks on GitHub use invented files.
 

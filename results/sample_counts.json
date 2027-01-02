@@ -85,108 +85,134 @@
     "2011-12": {
       "both_ears_complete": {
         "weight": {
+          "known": 3837,
           "total": 173886484.828365,
           "total_by_respondent": 11666922287971.678
         },
         "stratum": {
+          "known": 3837,
           "total": 368066.0,
           "total_by_respondent": 24696780383.0
         },
         "unit": {
+          "known": 3837,
           "total": 6284.0,
           "total_by_respondent": 421585125.0
         },
         "age": {
+          "known": 3837,
           "total": 167434.0,
           "total_by_respondent": 11234418365.0
         },
         "male": {
+          "known": 3837,
           "total": 1956.0,
           "total_by_respondent": 131243678.0
         },
         "better": {
+          "known": 3837,
           "total": 37951.25,
           "total_by_respondent": 2546759641.25
         },
         "worse": {
+          "known": 3837,
           "total": 55860.0,
           "total_by_respondent": 3749197585.0
         },
         "high_better": {
+          "known": 3831,
           "total": 76975.0,
           "total_by_respondent": 5164449565.0
         },
         "high_worse": {
+          "known": 3831,
           "total": 104246.66666666667,
           "total_by_respondent": 6993259296.666666
         },
         "tinnitus": {
+          "known": 3834,
           "total": 589.0,
           "total_by_respondent": 39513228.0
         },
         "infections": {
+          "known": 3733,
           "total": 836.0,
           "total_by_respondent": 56087977.0
         },
         "device_or_unknown": {
+          "known": 3837,
           "total": 53.0,
           "total_by_respondent": 3558577.0
         },
         "frustration": {
+          "known": 3835,
           "total": 1652.0,
           "total_by_respondent": 110563884.0
         }
       },
       "score_zero": {
         "weight": {
+          "known": 3339,
           "total": 151459948.070882,
           "total_by_respondent": 10160155224359.71
         },
         "stratum": {
+          "known": 3339,
           "total": 320258.0,
           "total_by_respondent": 21479742989.0
         },
         "unit": {
+          "known": 3339,
           "total": 5477.0,
           "total_by_respondent": 367297054.0
         },
         "age": {
+          "known": 3339,
           "total": 139614.0,
           "total_by_respondent": 9361785517.0
         },
         "male": {
+          "known": 3339,
           "total": 1646.0,
           "total_by_respondent": 110359384.0
         },
         "better": {
+          "known": 3339,
           "total": 24736.25,
           "total_by_respondent": 1658124007.5
         },
         "worse": {
+          "known": 3339,
           "total": 35865.0,
           "total_by_respondent": 2404366636.25
         },
         "high_better": {
+          "known": 3336,
           "total": 54518.333333333336,
           "total_by_respondent": 3654338206.666667
         },
         "high_worse": {
+          "known": 3336,
           "total": 74276.66666666666,
           "total_by_respondent": 4977730053.333333
         },
         "tinnitus": {
+          "known": 3336,
           "total": 418.0,
           "total_by_respondent": 28032396.0
         },
         "infections": {
+          "known": 3249,
           "total": 702.0,
           "total_by_respondent": 47054849.0
         },
         "device_or_unknown": {
+          "known": 3339,
           "total": 5.0,
           "total_by_respondent": 325962.0
         },
         "frustration": {
+          "known": 3337,
           "total": 1206.0,
           "total_by_respondent": 80592292.0
         }
@@ -195,100 +221,124 @@
     "2015-16": {
       "both_ears_complete": {
         "weight": {
+          "known": 4286,
           "total": 193537339.03704,
           "total_by_respondent": 17161837812966.969
         },
         "stratum": {
+          "known": 4286,
           "total": 540897.0,
           "total_by_respondent": 47954871337.0
         },
         "unit": {
+          "known": 4286,
           "total": 6365.0,
           "total_by_respondent": 564281668.0
         },
         "age": {
+          "known": 4286,
           "total": 190161.0,
           "total_by_respondent": 16859792725.0
         },
         "male": {
+          "known": 4286,
           "total": 2051.0,
           "total_by_respondent": 181818697.0
         },
         "better": {
+          "known": 4286,
           "total": 44813.75,
           "total_by_respondent": 3973027701.25
         },
         "worse": {
+          "known": 4286,
           "total": 64991.25,
           "total_by_respondent": 5761304366.25
         },
         "high_better": {
+          "known": 4283,
           "total": 89076.66666666666,
           "total_by_respondent": 7896844313.333334
         },
         "high_worse": {
+          "known": 4283,
           "total": 119871.66666666667,
           "total_by_respondent": 10627630476.666668
         },
         "tinnitus": {
+          "known": 4285,
           "total": 626.0,
           "total_by_respondent": 55454209.0
         },
         "infections": {
+          "known": 4115,
           "total": 1052.0,
           "total_by_respondent": 93398709.0
         },
         "device_or_unknown": {
+          "known": 4286,
           "total": 71.0,
           "total_by_respondent": 6310953.0
         }
       },
       "score_zero": {
         "weight": {
+          "known": 3657,
           "total": 167991433.888001,
           "total_by_respondent": 14892417077862.723
         },
         "stratum": {
+          "known": 3657,
           "total": 461684.0,
           "total_by_respondent": 40929146540.0
         },
         "unit": {
+          "known": 3657,
           "total": 5461.0,
           "total_by_respondent": 484100538.0
         },
         "age": {
+          "known": 3657,
           "total": 154506.0,
           "total_by_respondent": 13696191485.0
         },
         "male": {
+          "known": 3657,
           "total": 1667.0,
           "total_by_respondent": 147818118.0
         },
         "better": {
+          "known": 3657,
           "total": 28032.5,
           "total_by_respondent": 2483577922.5
         },
         "worse": {
+          "known": 3657,
           "total": 40047.5,
           "total_by_respondent": 3549071163.75
         },
         "high_better": {
+          "known": 3654,
           "total": 60021.666666666664,
           "total_by_respondent": 5319767600.0
         },
         "high_worse": {
+          "known": 3654,
           "total": 81708.33333333333,
           "total_by_respondent": 7243197336.666667
         },
         "tinnitus": {
+          "known": 3656,
           "total": 439.0,
           "total_by_respondent": 38859436.0
         },
         "infections": {
+          "known": 3519,
           "total": 876.0,
           "total_by_respondent": 77733347.0
         },
         "device_or_unknown": {
+          "known": 3657,
           "total": 11.0,
           "total_by_respondent": 981644.0
         }
@@ -297,92 +347,114 @@
     "2017-20": {
       "both_ears_complete": {
         "weight": {
+          "known": 1287,
           "total": 30436616.61203,
           "total_by_respondent": 3564092668931.004
         },
         "stratum": {
+          "known": 1287,
           "total": 205908.0,
           "total_by_respondent": 24107908757.0
         },
         "unit": {
+          "known": 1287,
           "total": 1998.0,
           "total_by_respondent": 233922032.0
         },
         "age": {
+          "known": 1287,
           "total": 97810.0,
           "total_by_respondent": 11450766993.0
         },
         "male": {
+          "known": 1287,
           "total": 670.0,
           "total_by_respondent": 78304174.0
         },
         "better": {
+          "known": 1287,
           "total": 38398.75,
           "total_by_respondent": 4492724835.0
         },
         "worse": {
+          "known": 1287,
           "total": 47515.0,
           "total_by_respondent": 5560044583.75
         },
         "high_better": {
+          "known": 1273,
           "total": 70285.0,
           "total_by_respondent": 8224455775.0
         },
         "high_worse": {
+          "known": 1273,
           "total": 83051.66666666666,
           "total_by_respondent": 9717674640.0
         },
         "tinnitus": {
+          "known": 1285,
           "total": 304.0,
           "total_by_respondent": 35590757.0
         },
         "device_or_unknown": {
+          "known": 1287,
           "total": 235.0,
           "total_by_respondent": 27460110.0
         }
       },
       "score_zero": {
         "weight": {
+          "known": 392,
           "total": 10290689.475316,
           "total_by_respondent": 1208009884093.98
         },
         "stratum": {
+          "known": 392,
           "total": 62772.0,
           "total_by_respondent": 7361201096.0
         },
         "unit": {
+          "known": 392,
           "total": 610.0,
           "total_by_respondent": 71541123.0
         },
         "age": {
+          "known": 392,
           "total": 29021.0,
           "total_by_respondent": 3403243072.0
         },
         "male": {
+          "known": 392,
           "total": 160.0,
           "total_by_respondent": 18737058.0
         },
         "better": {
+          "known": 392,
           "total": 5687.5,
           "total_by_respondent": 666966547.5
         },
         "worse": {
+          "known": 392,
           "total": 7153.75,
           "total_by_respondent": 838768227.5
         },
         "high_better": {
+          "known": 390,
           "total": 13926.666666666666,
           "total_by_respondent": 1633730338.3333335
         },
         "high_worse": {
+          "known": 390,
           "total": 16905.0,
           "total_by_respondent": 1981905646.6666665
         },
         "tinnitus": {
+          "known": 391,
           "total": 69.0,
           "total_by_respondent": 8097696.0
         },
         "device_or_unknown": {
+          "known": 392,
           "total": 4.0,
           "total_by_respondent": 475390.0
         }
