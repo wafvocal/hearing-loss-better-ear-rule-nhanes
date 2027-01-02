@@ -1,10 +1,10 @@
 {
   "run": "starting_level",
   "trial": false,
-  "started": "2027-01-02T05:08:13+00:00",
-  "seconds": 203,
+  "started": "2027-01-02T05:25:30+00:00",
+  "seconds": 144,
   "code": {
-    "commit": "6a462a3983fda5bc266bca33ed26df1f0eb8dc49",
+    "commit": "bc0641791ba7b8f038c937104154b9d00ef36384",
     "edited_after_commit": false
   },
   "python": "3.12.10",
@@ -23,9 +23,10 @@
   "counts": {
     "requested": 28000,
     "finished": 28000,
-    "failed": 0
+    "failed": 0,
+    "adjusted_versions_that_failed_to_fit": 139
   },
   "files_sha256": {
-    "starting_level.json": "ac087243d3ded4992d9f9c1397758f33be0b693f5780a295a0ff751aeeaf18e2"
+    "starting_level.json": "165f1d4bfe3dca76631d067c66f5dd634a8c35107d764bad8b9aa59cf9d8ecd9"
   }
 }

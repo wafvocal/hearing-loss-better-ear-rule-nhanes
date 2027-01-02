@@ -1,10 +1,10 @@
 {
   "run": "sample_counts",
   "trial": false,
-  "started": "2027-01-02T01:19:56+00:00",
+  "started": "2027-01-02T05:24:50+00:00",
   "seconds": 7,
   "code": {
-    "commit": "839cc0ab3cc3a45971d557f3504dfc8f9f9deaa8",
+    "commit": "bc0641791ba7b8f038c937104154b9d00ef36384",
     "edited_after_commit": false
   },
   "python": "3.12.10",

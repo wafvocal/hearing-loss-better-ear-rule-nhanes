@@ -294,13 +294,15 @@
       "counts": {
         "adjusted above": 35,
         "adjusted below": 25,
+        "adjusted failed to fit": 0,
         "frustration falls as hearing worsens": 1,
         "frustration rises below 25 dB, also after adjustment": 25,
         "frustration rises below 25 dB, before adjustment only": 87,
         "inconclusive": 627,
         "little or no effect below 25 dB": 260,
         "main above": 112,
-        "main below": 1
+        "main below": 1,
+        "main failed to fit": 0
       }
     },
     {
@@ -320,13 +322,15 @@
       "counts": {
         "adjusted above": 27,
         "adjusted below": 30,
+        "adjusted failed to fit": 16,
         "frustration falls as hearing worsens": 13,
         "frustration rises below 25 dB, also after adjustment": 22,
         "frustration rises below 25 dB, before adjustment only": 24,
         "inconclusive": 890,
         "little or no effect below 25 dB": 51,
         "main above": 46,
-        "main below": 13
+        "main below": 13,
+        "main failed to fit": 0
       }
     },
     {
@@ -346,13 +350,15 @@
       "counts": {
         "adjusted above": 27,
         "adjusted below": 29,
+        "adjusted failed to fit": 0,
         "frustration falls as hearing worsens": 3,
         "frustration rises below 25 dB, also after adjustment": 24,
         "frustration rises below 25 dB, before adjustment only": 111,
         "inconclusive": 649,
         "little or no effect below 25 dB": 213,
         "main above": 135,
-        "main below": 3
+        "main below": 3,
+        "main failed to fit": 0
       }
     },
     {
@@ -372,13 +378,15 @@
       "counts": {
         "adjusted above": 30,
         "adjusted below": 27,
+        "adjusted failed to fit": 0,
         "frustration falls as hearing worsens": 12,
         "frustration rises below 25 dB, also after adjustment": 24,
         "frustration rises below 25 dB, before adjustment only": 24,
         "inconclusive": 890,
         "little or no effect below 25 dB": 50,
         "main above": 48,
-        "main below": 12
+        "main below": 12,
+        "main failed to fit": 0
       }
     },
     {
@@ -398,12 +406,14 @@
       "counts": {
         "adjusted above": 28,
         "adjusted below": 46,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 28,
         "frustration rises below 25 dB, before adjustment only": 750,
         "inconclusive": 219,
         "little or no effect below 25 dB": 3,
         "main above": 778,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -423,13 +433,15 @@
       "counts": {
         "adjusted above": 43,
         "adjusted below": 26,
+        "adjusted failed to fit": 22,
         "frustration falls as hearing worsens": 5,
         "frustration rises below 25 dB, also after adjustment": 41,
         "frustration rises below 25 dB, before adjustment only": 135,
         "inconclusive": 813,
         "little or no effect below 25 dB": 6,
         "main above": 176,
-        "main below": 5
+        "main below": 5,
+        "main failed to fit": 0
       }
     },
     {
@@ -449,12 +461,14 @@
       "counts": {
         "adjusted above": 716,
         "adjusted below": 0,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 716,
         "frustration rises below 25 dB, before adjustment only": 259,
         "inconclusive": 24,
         "little or no effect below 25 dB": 1,
         "main above": 975,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -474,11 +488,13 @@
       "counts": {
         "adjusted above": 530,
         "adjusted below": 0,
+        "adjusted failed to fit": 7,
         "frustration rises below 25 dB, also after adjustment": 508,
         "frustration rises below 25 dB, before adjustment only": 171,
         "inconclusive": 321,
         "main above": 679,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -498,11 +514,13 @@
       "counts": {
         "adjusted above": 895,
         "adjusted below": 0,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 895,
         "frustration rises below 25 dB, before adjustment only": 100,
         "inconclusive": 5,
         "main above": 995,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -522,11 +540,13 @@
       "counts": {
         "adjusted above": 557,
         "adjusted below": 0,
+        "adjusted failed to fit": 3,
         "frustration rises below 25 dB, also after adjustment": 527,
         "frustration rises below 25 dB, before adjustment only": 151,
         "inconclusive": 322,
         "main above": 678,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -546,10 +566,12 @@
       "counts": {
         "adjusted above": 742,
         "adjusted below": 0,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 742,
         "frustration rises below 25 dB, before adjustment only": 258,
         "main above": 1000,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -569,12 +591,14 @@
       "counts": {
         "adjusted above": 377,
         "adjusted below": 0,
+        "adjusted failed to fit": 14,
         "frustration rises below 25 dB, also after adjustment": 376,
         "frustration rises below 25 dB, before adjustment only": 300,
         "inconclusive": 323,
         "little or no effect below 25 dB": 1,
         "main above": 676,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -594,11 +618,13 @@
       "counts": {
         "adjusted above": 712,
         "adjusted below": 1,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 712,
         "frustration rises below 25 dB, before adjustment only": 287,
         "inconclusive": 1,
         "main above": 999,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -618,11 +644,13 @@
       "counts": {
         "adjusted above": 358,
         "adjusted below": 0,
+        "adjusted failed to fit": 11,
         "frustration rises below 25 dB, also after adjustment": 354,
         "frustration rises below 25 dB, before adjustment only": 359,
         "inconclusive": 287,
         "main above": 713,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -642,11 +670,13 @@
       "counts": {
         "adjusted above": 368,
         "adjusted below": 0,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 368,
         "frustration rises below 25 dB, before adjustment only": 618,
         "inconclusive": 14,
         "main above": 986,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -666,11 +696,13 @@
       "counts": {
         "adjusted above": 201,
         "adjusted below": 1,
+        "adjusted failed to fit": 21,
         "frustration rises below 25 dB, also after adjustment": 197,
         "frustration rises below 25 dB, before adjustment only": 255,
         "inconclusive": 548,
         "main above": 452,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -690,12 +722,14 @@
       "counts": {
         "adjusted above": 131,
         "adjusted below": 3,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 131,
         "frustration rises below 25 dB, before adjustment only": 526,
         "inconclusive": 336,
         "little or no effect below 25 dB": 7,
         "main above": 657,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -715,13 +749,15 @@
       "counts": {
         "adjusted above": 97,
         "adjusted below": 8,
+        "adjusted failed to fit": 14,
         "frustration falls as hearing worsens": 1,
         "frustration rises below 25 dB, also after adjustment": 92,
         "frustration rises below 25 dB, before adjustment only": 111,
         "inconclusive": 786,
         "little or no effect below 25 dB": 10,
         "main above": 203,
-        "main below": 1
+        "main below": 1,
+        "main failed to fit": 0
       }
     },
     {
@@ -741,12 +777,14 @@
       "counts": {
         "adjusted above": 58,
         "adjusted below": 17,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 58,
         "frustration rises below 25 dB, before adjustment only": 736,
         "inconclusive": 202,
         "little or no effect below 25 dB": 4,
         "main above": 794,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -766,13 +804,15 @@
       "counts": {
         "adjusted above": 30,
         "adjusted below": 23,
+        "adjusted failed to fit": 7,
         "frustration falls as hearing worsens": 1,
         "frustration rises below 25 dB, also after adjustment": 30,
         "frustration rises below 25 dB, before adjustment only": 122,
         "inconclusive": 835,
         "little or no effect below 25 dB": 12,
         "main above": 152,
-        "main below": 1
+        "main below": 1,
+        "main failed to fit": 0
       }
     },
     {
@@ -792,13 +832,15 @@
       "counts": {
         "adjusted above": 20,
         "adjusted below": 30,
+        "adjusted failed to fit": 0,
         "frustration falls as hearing worsens": 26,
         "frustration rises below 25 dB, also after adjustment": 10,
         "frustration rises below 25 dB, before adjustment only": 15,
         "inconclusive": 400,
         "little or no effect below 25 dB": 549,
         "main above": 25,
-        "main below": 26
+        "main below": 26,
+        "main failed to fit": 0
       }
     },
     {
@@ -818,13 +860,15 @@
       "counts": {
         "adjusted above": 37,
         "adjusted below": 32,
+        "adjusted failed to fit": 3,
         "frustration falls as hearing worsens": 27,
         "frustration rises below 25 dB, also after adjustment": 19,
         "frustration rises below 25 dB, before adjustment only": 21,
         "inconclusive": 852,
         "little or no effect below 25 dB": 81,
         "main above": 40,
-        "main below": 27
+        "main below": 27,
+        "main failed to fit": 0
       }
     },
     {
@@ -844,12 +888,14 @@
       "counts": {
         "adjusted above": 70,
         "adjusted below": 5,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 70,
         "frustration rises below 25 dB, before adjustment only": 698,
         "inconclusive": 231,
         "little or no effect below 25 dB": 1,
         "main above": 768,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -869,13 +915,15 @@
       "counts": {
         "adjusted above": 51,
         "adjusted below": 24,
+        "adjusted failed to fit": 3,
         "frustration falls as hearing worsens": 1,
         "frustration rises below 25 dB, also after adjustment": 48,
         "frustration rises below 25 dB, before adjustment only": 113,
         "inconclusive": 824,
         "little or no effect below 25 dB": 14,
         "main above": 161,
-        "main below": 1
+        "main below": 1,
+        "main failed to fit": 0
       }
     },
     {
@@ -895,12 +943,14 @@
       "counts": {
         "adjusted above": 54,
         "adjusted below": 11,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 54,
         "frustration rises below 25 dB, before adjustment only": 725,
         "inconclusive": 215,
         "little or no effect below 25 dB": 6,
         "main above": 779,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -920,13 +970,15 @@
       "counts": {
         "adjusted above": 56,
         "adjusted below": 23,
+        "adjusted failed to fit": 4,
         "frustration falls as hearing worsens": 2,
         "frustration rises below 25 dB, also after adjustment": 54,
         "frustration rises below 25 dB, before adjustment only": 115,
         "inconclusive": 816,
         "little or no effect below 25 dB": 13,
         "main above": 169,
-        "main below": 2
+        "main below": 2,
+        "main failed to fit": 0
       }
     },
     {
@@ -946,12 +998,14 @@
       "counts": {
         "adjusted above": 30,
         "adjusted below": 20,
+        "adjusted failed to fit": 0,
         "frustration rises below 25 dB, also after adjustment": 30,
         "frustration rises below 25 dB, before adjustment only": 772,
         "inconclusive": 197,
         "little or no effect below 25 dB": 1,
         "main above": 802,
-        "main below": 0
+        "main below": 0,
+        "main failed to fit": 0
       }
     },
     {
@@ -971,13 +1025,15 @@
       "counts": {
         "adjusted above": 37,
         "adjusted below": 25,
+        "adjusted failed to fit": 14,
         "frustration falls as hearing worsens": 2,
         "frustration rises below 25 dB, also after adjustment": 37,
         "frustration rises below 25 dB, before adjustment only": 141,
         "inconclusive": 812,
         "little or no effect below 25 dB": 8,
         "main above": 178,
-        "main below": 2
+        "main below": 2,
+        "main failed to fit": 0
       }
     }
   ]

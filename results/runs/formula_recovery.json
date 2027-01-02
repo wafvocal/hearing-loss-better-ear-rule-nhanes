@@ -1,14 +1,15 @@
 {
   "run": "formula_recovery",
   "trial": false,
-  "started": "2027-01-02T00:21:35+00:00",
-  "seconds": 186,
+  "started": "2027-01-02T05:30:56+00:00",
+  "seconds": 188,
   "code": {
-    "commit": "9ed408017f96e57b10c284abfbc6c7294603a7f6",
+    "commit": "7627d932fd7ec32a417299394209206abd53501f",
     "edited_after_commit": false
   },
   "python": "3.12.10",
   "packages": {
+    "duckdb": "2.0.1",
     "numpy": "2.6.0",
     "pandas": "3.1.2",
     "pyreadstat": "1.3.9",
@@ -25,6 +26,6 @@
     "failed": 0
   },
   "files_sha256": {
-    "formula_recovery.json": "3893840da7fb62b89bf442c25ae3e19f2ddc7402bad628f044d73b8531c4816b"
+    "formula_recovery.json": "0470fb7835a43caa30446a9ef4cd33ada8f91739c64b8ea01d00e0464564adf9"
   }
 }
