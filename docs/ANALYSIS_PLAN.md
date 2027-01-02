@@ -73,11 +73,13 @@ Both conclusions rest on the 2015-16 survey alone. For the first hypothesis, the
 
 All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which measures hearing in each ear and asks about everyday difficulty.
 
-| Survey | Ages | Tested | Both ears complete | Role |
-|---|---|---|---|---|
-| 2011-12 | 20 to 69 | 4,500 | 3,837 | Exploration, already seen |
-| 2015-16 | 20 to 69 | 4,582 | 4,286 | Confirmation |
-| 2017-March 2020 | 70 and over | 1,493 | 1,287 | Confirmation |
+| Survey | Ages | Examined in this age range | With a hearing test | Both ears complete | Role |
+|---|---|---|---|---|---|
+| 2011-12 | 20 to 69 | 4,500 | 3,871 | 3,837 | Exploration, already seen |
+| 2015-16 | 20 to 69 | 4,582 | 4,335 | 4,286 | Confirmation |
+| 2017-March 2020 | 70 and over | 1,493 | 1,338 | 1,287 | Confirmation |
+
+Everyone examined in the age range was due a hearing test, and some have a blank record: 629 people in 2011-12, 247 in 2015-16 and 155 in 2017-2020. [sample_steps.md](../results/sample_steps.md) shows who leaves at each step.
 
 The outcome is one question: how often hearing causes frustration "when talking to members of your family or to friends". It has five answers: never, seldom, about half the time, usually and always. "Ever frustrated" counts everyone who chose anything but never, and most of them chose seldom. Conversation at work falls outside the question, and the repeatability of this single answer is unknown.
 
@@ -287,7 +289,7 @@ These smaller choices could each move a result slightly, so they are settled her
 
 ## Method
 
-1. Check the data on loading: one row per person in every file, matched records counted, and each step from tested to analyzed reported with its count.
+1. Check the data on loading: one row per person in every file, matched records counted, and each step from the survey file to the analysis reported with its count.
 2. Build the whole report on the pilot, with invented answers standing in for the confirmation surveys, so that opening them only changes the numbers.
 3. Train the prediction models on the pilot and store them in the repository.
 4. Have the code reviewed independently and rehearse the full run on invented answers. Remove from this plan anything that lacks tested code.

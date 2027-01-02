@@ -27,6 +27,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Interval for the share of the challenger's improvement that the score keeps
 - Counts of people at each step in all three surveys, in one results file
 - Four more studies of difficulty at low hearing levels, one on repeat testing, and a second finding from Lutman 1987
+- Checks that stop a run on repeated people, unknown people or unexpected values
+- Record of each run, with its code version, settings, counts and checksums
+- Invented version of the three surveys, used to test the path from file to conclusion
+- Table of the people left at each step, from the survey files to each analysis
 
 ### Changed
 
@@ -44,6 +48,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Fixed
 
+- Table of survey sizes in the plan, which counted everyone due a hearing test as tested; 629 of the 4,500 people in the pilot have a blank hearing record
 - Claim that prediction favors equal ears under a true 5:1 rule, which came from high-tone hearing in the simulated setting
 - Chance of a prediction claim, given as 43% and now 29%
 - Effect described as half the pilot's, which was 72% of it

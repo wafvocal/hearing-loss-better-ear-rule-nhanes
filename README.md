@@ -12,12 +12,13 @@ The 2011-12 pilot suggests that the formula misses something. Among adults who s
 
 The repository is named after the rule that counts the better ear five times as heavily as the worse one. The simulations so far show that survey answers say little about that weight, so the study reports the range of weights the data allow.
 
-The analysis plan is approved for the work on the pilot, and the data checks are being built. The frustration answers from 2015-16 and 2017-2020 stay closed until the code is reviewed, the full run is rehearsed and the plan is tagged `plan-v1.0`.
+The analysis plan is approved for the work on the pilot, and the first of its nine build stages, the data checks and run records, is finished. The frustration answers from 2015-16 and 2017-2020 stay closed until the code is reviewed, the full run is rehearsed and the plan is tagged `plan-v1.0`.
 
 | Start here | Contents |
 |---|---|
 | [docs/ANALYSIS_PLAN.md](docs/ANALYSIS_PLAN.md) | Questions, pilot results, tests, decision tables and limits |
 | [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md) | Work stages, what the lock covers, and extensions |
+| [results/sample_steps.md](results/sample_steps.md) | How many people each step keeps, in all three surveys |
 | [docs/EARLIER_STUDIES.md](docs/EARLIER_STUDIES.md) | What others have found, with samples |
 | [docs/reviews/](docs/reviews/) | What each plan review found and what changed |
 | [docs/decisions.md](docs/decisions.md) | Choices in force, with reasons |
