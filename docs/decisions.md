@@ -3,6 +3,8 @@
 | Date | Decision | Reason |
 |---|---|---|
 | 2027-01-02 | Approve draft 0.6 of the analysis plan for the work on the pilot and on invented answers | The three questions, both decision tables and the build stages were read and accepted. The tag and the confirmation answers wait for a second approval after the code review and the rehearsal |
+| 2027-01-02 | Describe a link found before adjustment as a link, without saying that the formula misses frustration | In simulations the main test passes in 77% to 80% of runs when high tones explain the whole link. The tests and the order of the rows are unchanged |
+| 2027-01-02 | Report a prediction gain as a percentage of the score's error in the same sentence as the claim | The gain in the pilot is under 1% of that error, so a claim alone could sound larger than it is |
 | 2027-01-02 | Report the ear weight as a range of allowed weights, without a pass or fail | The test ended inconclusive in most simulated settings, and no result of it changes the other two questions |
 | 2027-01-02 | Review the code and rehearse the full run before the plan is tagged | An error found after the answers open can no longer be fixed without affecting the result |
 | 2027-01-02 | Lock the models, code, packages and data files together with the plan | A lock on the plan alone would leave room to change the analysis |
