@@ -3,7 +3,10 @@
 import os
 
 # Several threads change the last digits.
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+# One thread each, so parallel runs neither compete nor vary.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 from pathlib import Path
 from typing import Any

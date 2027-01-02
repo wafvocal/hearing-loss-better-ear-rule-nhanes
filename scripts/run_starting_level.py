@@ -7,7 +7,10 @@ failed fit.
 
 import os
 
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+# One thread each, so parallel runs neither compete nor vary.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 from collections import defaultdict
 from concurrent.futures import ProcessPoolExecutor
@@ -22,6 +25,7 @@ from ear_rule import ear_weight, starting_level, surveys
 from ear_rule.ear_weight import Estimate
 from ear_rule.hearing import impairment
 from ear_rule.ordinal import Floats, fit_ordinal
+from ear_rule.runs import WORKERS
 from ear_rule.simulate import World, draw, log_odds
 from ear_rule.starting_level import hearing_effect, scores_zero
 from run_simulations import RULE, prepare, save_runs
@@ -280,7 +284,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
     tasks = [
         (i, part) for part in range(runs // BLOCK) for i in range(len(WORLDS))
     ]
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         for index, counts in pool.map(block, tasks):
             for total, count in zip(totals[index], counts, strict=True):
                 for name, value in count.items():

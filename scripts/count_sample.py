@@ -5,6 +5,13 @@ answers are counted for the pilot only, because those of the two later
 surveys stay closed.
 """
 
+import os
+
+# One thread, as in the other scripts that fit models.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+
 from typing import Any
 
 import numpy as np

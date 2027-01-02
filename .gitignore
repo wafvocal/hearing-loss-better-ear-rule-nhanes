@@ -9,6 +9,7 @@ dist/
 .ruff_cache/
 .pytest_cache/
 .coverage
+.coverage.*
 coverage.xml
 htmlcov/
 .ipynb_checkpoints/

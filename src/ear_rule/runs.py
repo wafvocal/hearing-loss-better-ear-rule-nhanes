@@ -11,6 +11,7 @@ and failure.
 
 import hashlib
 import json
+import os
 import platform
 import subprocess
 from collections.abc import Iterator, Mapping
@@ -22,6 +23,12 @@ from pathlib import Path
 from typing import Any
 
 from ear_rule.data_files import changed_files
+
+# Processes for the simulations: at most four, to leave the computer
+# usable, and fewer on a smaller one.
+WORKERS = min(4, os.cpu_count() or 1)
+# Settings that decide how many threads the numeric libraries use.
+THREADS = ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS")
 
 PACKAGES = ("duckdb", "numpy", "pandas", "pyreadstat", "scipy")
 # What decides a result, besides the data.
@@ -185,6 +192,10 @@ def record(
             ),
             "code": code,
             "python": platform.python_version(),
+            "system": platform.platform(),
+            "folder": str(root.resolve()),
+            "workers": WORKERS,
+            "threads": {name: os.environ.get(name) for name in THREADS},
             "packages": packages,
             "data_files_sha256": text_digest(
                 manifest.read_text(encoding="utf-8")

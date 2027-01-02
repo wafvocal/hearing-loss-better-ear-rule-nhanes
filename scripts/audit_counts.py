@@ -6,6 +6,13 @@ of the two later surveys pass through the package's lock instead, so
 their closed answers stay closed here as well.
 """
 
+import os
+
+# One thread, as in the other scripts that fit models.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
+
 import json
 import math
 from collections.abc import Mapping

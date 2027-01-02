@@ -2,7 +2,10 @@
 
 import os
 
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+# One thread each, so parallel runs neither compete nor vary.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 import sys
 from collections.abc import Callable
@@ -14,7 +17,7 @@ from typing import Any
 
 from ear_rule import ear_weight, surveys
 from ear_rule.ordinal import Floats
-from ear_rule.runs import record
+from ear_rule.runs import WORKERS, record
 from ear_rule.simulate import EAR_WEIGHT_SHAPES, World, run_world
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,7 +111,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
         for i in range(len(WORLDS))
     ]
     totals: list[dict[str, int]] = [{} for _ in WORLDS]
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         for index, counts in pool.map(block, tasks):
             for name, value in counts.items():
                 totals[index][name] = totals[index].get(name, 0) + value

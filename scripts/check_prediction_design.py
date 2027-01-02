@@ -12,7 +12,10 @@ import itertools
 import math
 import os
 
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+# One thread each, so parallel runs neither compete nor vary.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
@@ -28,6 +31,7 @@ from ear_rule import ear_weight, surveys
 from ear_rule.ear_weight import ALPHA
 from ear_rule.hearing import LOW_FENCE, impairment
 from ear_rule.ordinal import Design, FitError, Floats, fit_ordinal
+from ear_rule.runs import WORKERS
 from ear_rule.simulate import OLDEST_PILOT_AGE, World, draw, log_odds
 from ear_rule.starting_level import hearing_effect
 from run_simulations import RULE, prepare, save_runs
@@ -459,7 +463,7 @@ def main(
     resembling: dict[str, list[list[float]]] = {
         n: [] for n, (_, s) in WORLDS.items() if s == 0
     }
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         for name, results in pool.map(
             score_block,
             [(n, part) for part in range(runs // BLOCK) for n in WORLDS],

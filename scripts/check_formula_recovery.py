@@ -8,7 +8,10 @@ cross-validation within the pilot. Writes results/formula_recovery.json.
 
 import os
 
-os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+# One thread each, so parallel runs neither compete nor vary.
+os.environ["OPENBLAS_NUM_THREADS"] = "1"
+os.environ["OMP_NUM_THREADS"] = "1"
+os.environ["MKL_NUM_THREADS"] = "1"
 
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
@@ -29,6 +32,7 @@ from check_prediction_design import (
     survey_mean,
 )
 from ear_rule.ordinal import FitError, Floats, fit_ordinal
+from ear_rule.runs import WORKERS
 from ear_rule.simulate import UNIT_SPREAD, World, draw, log_odds
 from run_simulations import RULE, save_runs
 
@@ -185,7 +189,7 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
         name: [] for name in WORLDS
     }
     tasks = [(name, part) for part in range(runs // BLOCK) for name in WORLDS]
-    with ProcessPoolExecutor(max(1, (os.cpu_count() or 2) - 4)) as pool:
+    with ProcessPoolExecutor(WORKERS) as pool:
         for name, results in pool.map(block, tasks):
             collected[name] += results
     settings = {name: summary(found) for name, found in collected.items()}
