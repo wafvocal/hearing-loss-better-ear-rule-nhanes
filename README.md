@@ -16,7 +16,7 @@ In the 2011-12 pilot, frustration rises with hearing level among adults who scor
 
 The repository is named after the rule that counts the better ear five times as heavily as the worse one. In simulations, surveys of this size often failed to tell that weight from a heavier one for the worse ear, so the study reports the range of weights the data allow.
 
-The analysis plan is approved for the work on the pilot, and three of its nine build stages are finished. The first covers data checks and run records, the second counts the sample again in SQL, and the third trains and stores the prediction models. Until the code is reviewed, the full run is rehearsed and the plan is frozen in git with the tag `plan-v1.0`, the data loader refuses to read the frustration answers from 2015-16 and 2017-2020.
+The analysis plan is approved for the work on the pilot, and four of its nine build stages are finished. The first covers data checks and run records, and the second counts the sample again in SQL. The third trains and stores the prediction models, and the fourth tests whether surveys can tell scoring formulas apart. Until the code is reviewed, the full run is rehearsed and the plan is frozen in git with the tag `plan-v1.0`, the data loader refuses to read the frustration answers from 2015-16 and 2017-2020.
 
 ## Running it
 

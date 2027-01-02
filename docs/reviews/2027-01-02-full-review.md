@@ -79,5 +79,4 @@ The codebook pages of the confirmation questionnaires print how many people gave
 | Point | Reason |
 |---|---|
 | A license | The author has not chosen one yet |
-| Tests for the remaining scripts | Stage 4 moves the formula code into the package |
 | The full lock | Stage 5 |

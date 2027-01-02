@@ -311,17 +311,33 @@ A formula can predict well and still be the wrong one, so this question measures
 | Gradual from 10 dB, 5:1, with high tones | 2% | 36% | 1% | 62% | 89% | 5 |
 | The same without an effect of high tones | 4% | 76% | 0% | 20% | 34% | 5 |
 
-When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The reverse question matters more to a reader of the results: how likely is a pick to be right? If the four were equally likely beforehand, a pick of 15 dB with equal ears would be right about 55% of the time, and each of the other three about 80% to 82%.
+When one of the four formulas is the truth, the exact formula is picked in 50% to 86% of runs. The reverse question matters more to a reader of the results: how likely is a pick to be right? If the four were equally likely beforehand, a pick of 15 dB with equal ears would be right about 55% of the time (54% to 57%), and each of the other three about 80% to 82%. The ranges in this section cover simulation error alone.
 
-Those chances assume that one of the four formulas is exactly true, which makes them upper limits. If all eight settings in the table were equally likely, a pick of 15 dB with equal ears would name the true formula 28% of the time, and it would have the right ear weight 38% of the time. Equal ears are the truth in two of the eight settings, or 25%, so that pick adds little. A pick of 15 dB with 5:1 would have the right ear weight 95% of the time.
+Those chances assume that one of the four formulas is exactly true, which makes them upper limits. If all eight settings in the table were equally likely, a pick of 15 dB with equal ears would name the true formula 28% of the time, and it would have the right ear weight 38% of the time (37% to 39%). Equal ears are the truth in two of the eight settings, or 25%, so that pick adds little. A pick of 15 dB with 5:1 would have the right ear weight 95% of the time.
 
-The leading formula is often only slightly ahead, within one standard error of the next in 43% to 74% of runs. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate.
+The leading formula is often only slightly ahead, within one standard error of the next in 43% to 74% of runs. These rates compare two widely spaced weights, one sixth and one half, and closer weights would be harder to separate. Question 2 judges its models after refitting their cutoffs, and the same is done when the four formulas are compared on 2015-16. In the simulations, picking that way moves no rate by more than 2 points.
 
-The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 58% of runs. With the effect of high tones taken out, the rate is 19%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 81% and 39% of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
+The last four rows show how good prediction can mislead about the ears. Frustration there follows both ears at 5:1, and none of the four formulas is exactly right. In the setting that matches the pilot, the pick wrongly gives the ears equal weight in 58% of runs. With the effect of high tones taken out, the rate is 19%. High-tone loss in the worse ear, which no formula measures, passes for a heavier worse ear. Cross-validation is misled more often, in 81% (74% to 86%) and 39% (32% to 46%) of 200 runs each. The pilot's own best formula of the four, a 15 dB start with equal ears, is therefore weak evidence about the ear weight.
 
 The average cost of picking is small, and it hides a larger cost when the pick is wrong. The average regret over all runs is 3 to 9 units when picking on the later survey and 3 to 18 by cross-validation. In the runs where the pick was worse than the best of the four, it averages 12 to 33 units. That is the same order as the gains of 20 and 44 seen in the pilot.
 
-On the pilot, the same comparison covers starting levels of 10, 15, 20, 25 and 30 dB with worse-ear shares of 0.10, 1/6, 0.20, 0.25, 0.35 and 0.50. The result is one exploratory figure of prediction error beside how much each formula changes people's scores. Only 473 of the 3,830 pilot adults have ears with unequal scores, so changing the weight alone leaves 88% of them, unweighted, with the same score. Lowering the start at the same slope also lowers the level where a score reaches 100, from 92 to 82 dB, and a second version keeps that level fixed.
+On the pilot, the same comparison covers 30 formulas: five starting levels, each with six shares for the worse ear. The table shows the average gain of each over the AMA formula (x 100,000), from models that never saw the people they are judged on, over 20 ways to form the groups. All of it is exploratory, and [formula_grid.json](../results/formula_grid.json) holds the full results.
+
+| Start | 0.10 | 1/6 (5:1) | 0.20 | 0.25 | 0.35 | 0.50 (equal) | Adults scoring zero | Scores moved by 5 points or more |
+|---|---|---|---|---|---|---|---|---|
+| 10 dB | 5 | 23 | 31 | 42 | 59 | 74 | 49% | 25% to 32% |
+| 15 dB | -1 | 20 | 30 | 45 | 66 | 80 | 69% | 14% to 19% |
+| 20 dB | -13 | -22 | -21 | -16 | -5 | 6 | 81% | 8% to 13% |
+| 25 dB | -21 | 0 | 4 | 2 | -8 | -14 | 87% | 0% to 4% |
+| 30 dB | -4 | 23 | 19 | 2 | -37 | -60 | 92% | 4% to 6% |
+
+Formulas that predict alike can score people very differently. With the ears at 5:1, a start at 15 dB gains 20 units and a start at 30 dB gains 23, which makes them equally good at predicting frustration. The first gives a zero to 69% of adults and the second to 92%. Good prediction alone therefore cannot tell which starting level a formula should have.
+
+The gains are also small and uncertain. In the first of the 20 groupings, no formula has an interval wholly above zero, and one lies wholly below it: a start at 25 dB with the worse ear at 0.10. Equal ears with a start at 15 dB has the highest average, 80 units, or about 1% of the score's error. As the simulations above show, that pick is weak evidence about the ears.
+
+Picking the best of 30 and judging it on the same people flatters the winner. The winner of each grouping gains 81 units in hindsight. When the formula is picked without the people it is judged on, the gain is 65 units on average and 49 (-33 to 132) in the first grouping.
+
+Changing the ear weight alone matters for few people, because only 473 of the 3,830 pilot adults have ears with unequal scores. It leaves 88% of them, unweighted, with the same score. Lowering the start at the same slope also lowers the level where an ear reaches 100 points, from 92 to 82 dB for a start at 15 dB. A second version keeps that level where the AMA formula has it, and it gives the same picture: 15 dB with equal ears leads in 17 of the 20 groupings, in place of 16.
 
 ## The ear weight, reported as a range
 

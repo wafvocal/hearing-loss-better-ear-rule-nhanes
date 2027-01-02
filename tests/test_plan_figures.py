@@ -239,8 +239,52 @@ def formula_rows() -> list[str]:
         folded = setting["picked_by_cross_validation"]
         cells = [percent(picked[f]) for f in formulas]
         cells.append(percent(sum(folded[f] for f in formulas[2:])))
-        cells.append(str(int(1e5 * setting["mean_regret"] + 0.5)))
+        cells.append(str(int(1e5 * setting["regret"]["mean"] + 0.5)))
         rows.append(f" | {' | '.join(cells)} |")
+    return rows
+
+
+def chance_rows() -> list[str]:
+    """Return the quoted chances that the pilot's best pick is right."""
+    found = stored("formula_recovery")["chance_a_pick_is_right"][
+        "picked_on_later_survey"
+    ]
+    rows = []
+    for sense, text in (
+        ("one of the four is true", "would be right about"),
+        ("right ear weight", "would have the right ear weight"),
+    ):
+        c = found[sense]["15 dB, equal ears"]
+        low, high = percent(c["low"]), percent(c["high"])
+        rows.append(
+            f"{text} {percent(c['chance'])} of the time ({low} to {high})"
+        )
+    return rows
+
+
+def grid_rows() -> list[str]:
+    grid = stored("formula_grid")
+    found = list(grid["AMA slope"]["formulas"].values())
+    rows = []
+    for first in range(0, 30, 6):
+        line = found[first : first + 6]
+        moved = [f["moved_by_5_points_or_more"] for f in line]
+        cells = [
+            f"{line[0]['start']:g} dB",
+            *(units(f["average_gain"]) for f in line),
+            percent(line[0]["score_zero"]),
+            f"{percent(min(moved))} to {percent(max(moved))}",
+        ]
+        rows.append(f"| {' | '.join(cells)} |")
+    honest = grid["AMA slope"]["picked_without_the_people_it_is_judged_on"]
+    first_one = honest["first_grouping"]
+    rows.append(
+        f"{units(honest['average_gain'])} units on average and "
+        f"{units(first_one['gain'])} ({units(first_one['low'])} to "
+        f"{units(first_one['high'])}) in the first grouping"
+    )
+    hindsight = grid["AMA slope"]["hindsight_gain_of_the_winner"]
+    rows.append(f"gains {units(hindsight)} units in hindsight")
     return rows
 
 
@@ -277,6 +321,8 @@ def balance_rows() -> list[str]:
     "build",
     [
         balance_rows,
+        chance_rows,
+        grid_rows,
         pilot_rows,
         sample_rows,
         main_test_rows,

@@ -1,10 +1,10 @@
 {
   "run": "formula_recovery",
   "trial": false,
-  "started": "2027-01-02T12:18:15+00:00",
-  "seconds": 312,
+  "started": "2027-01-02T13:33:37+00:00",
+  "seconds": 466,
   "code": {
-    "commit": "d5077831f5630500d86e9367184d85d2533e56fa",
+    "commit": "505bd6aa60dd8a7c6f94a18ebe73d188ed1a7259",
     "edited_after_commit": false
   },
   "python": "3.12.10",
@@ -23,7 +23,7 @@
     "pyreadstat": "1.3.9",
     "scipy": "1.18.1"
   },
-  "data_files_sha256": "6f39032bae55524a4df9645eca430000e9def93cb95e2973afa4f188d9b21c1a",
+  "data_files_sha256": "def91efa1db52bc211eefc4bb1f414771593b55851860e552e1a01e7605cedae",
   "settings": {
     "runs": 1000,
     "first_seed": 90000
@@ -34,6 +34,6 @@
     "failed": 0
   },
   "files_sha256": {
-    "formula_recovery.json": "feb9334abcdb28439f511d42062d467cf76dafc7be62a8a6e50bcba6f0dfb818"
+    "formula_recovery.json": "6b40ecbb84be54ebaa281069b9b530ab1939d4230bfc1434ff55802982b5157e"
   }
 }
