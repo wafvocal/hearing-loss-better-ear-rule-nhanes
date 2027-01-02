@@ -1,3 +1,4 @@
+import pyreadstat
 import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
 import pandas as pd,numpy as np,sys,warnings
 warnings.filterwarnings('ignore'); d='data/nhanes'; R=lambda n:pd.read_sas(f'{d}/{n}.xpt')
@@ -45,7 +46,7 @@ lo=x[['pR','pL']].min(axis=1).values; hi=x[['pR','pL']].max(axis=1).values; base
 
 truth,share,seed=sys.argv[1],float(sys.argv[2]),int(sys.argv[3]); rng=np.random.default_rng(seed); N=250
 def design(demo,aux,wt,amin,amax,auq,v):   # hearing levels and demographics only; no questionnaire answers are read
-    a=R(demo).merge(R(aux),on='SEQN'); a=a.merge(R(auq)[['SEQN',v]],on='SEQN'); a=a[a[v]!=1]; a=a[(a.RIDAGEYR>=amin)&(a.RIDAGEYR<=amax)&(a[wt]>0)].copy()
+    a=R(demo).merge(R(aux),on='SEQN'); a=a.merge(pyreadstat.read_xport(f'data/nhanes/{auq}.xpt',usecols=['SEQN',v])[0],on='SEQN'); a=a[a[v]!=1]; a=a[(a.RIDAGEYR>=amin)&(a.RIDAGEYR<=amax)&(a[wt]>0)].copy()
     for e in 'RL': a['p'+e]=pd.concat([c(a[f'AUXR{r}{e}']).combine_first(c(a[f'AUXU{h}{e}'])) for h,r in F.items()],axis=1).mean(axis=1,skipna=False)
     a=a.dropna(subset=['pR','pL']); l=a[['pR','pL']].min(axis=1).values; h=a[['pR','pL']].max(axis=1).values; g=lambda p:np.clip(1.5*(p-25),0,100)/15
     ag=(a.RIDAGEYR.values-45)/10; n=len(a)

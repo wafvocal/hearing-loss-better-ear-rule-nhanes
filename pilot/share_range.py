@@ -1,7 +1,8 @@
+import pyreadstat
 import os; os.environ["OPENBLAS_NUM_THREADS"]="1"
 import sys,warnings,numpy as np,pandas as pd
 from scipy.stats import t as T
-warnings.filterwarnings('ignore'); R=lambda n,c:pd.read_sas(f'data/nhanes/{n}.xpt')[c]; K=4
+warnings.filterwarnings('ignore'); R=lambda n,c:pyreadstat.read_xport(f'data/nhanes/{n}.xpt',usecols=c)[0][c]; K=4
 LOW={'500':'5C','1K1':'1K1','2K':'2K','3K':'3K'}; HIGH={'4K':'4K','6K':'6K','8K':'8K'}
 def survey(demo,aux,wt,lo,hi,extra=None):   # closed answers are requested for the pilot only
     a=pd.read_sas(f'data/nhanes/{demo}.xpt')[['SEQN','RIDAGEYR','RIAGENDR','SDMVSTRA','SDMVPSU',wt]].merge(pd.read_sas(f'data/nhanes/{aux}.xpt'),on='SEQN')

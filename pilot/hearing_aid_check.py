@@ -1,3 +1,4 @@
+import pyreadstat
 import re
 src=open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'bias_checks.py'),encoding='utf-8').read().split("if job=='floor'")[0].replace('job=sys.argv[1]','job="x"').replace("sys.argv[1]=='x'","False")
 exec(src)
@@ -11,4 +12,4 @@ def run(name,m):
 run('all',np.ones(len(x),bool)); run('never used aid/implant',~ever)
 print('2011-12 ever used aid/implant',int(ever.sum()),'of',len(x),'| among better-ear impaired',int((ever&(X[:,4]>0)).sum()),'of',int((X[:,4]>0).sum()))
 for dm,a,q,v,lo_,hi_ in [('DEMO_I','AUX_I','AUQ_I','AUQ146',20,69),('P_DEMO','P_AUX','P_AUQ','AUQ147',70,150)]:
-    z=R(dm).merge(R(a)[['SEQN']],on='SEQN').merge(R(q)[['SEQN',v]],on='SEQN'); z=z[z.RIDAGEYR.between(lo_,hi_)]; print(q,v,'yes',int((z[v]==1).sum()),'of',len(z),'(device item only)')
+    z=R(dm).merge(R(a)[['SEQN']],on='SEQN').merge(pyreadstat.read_xport(f'data/nhanes/{q}.xpt',usecols=['SEQN',v])[0],on='SEQN'); z=z[z.RIDAGEYR.between(lo_,hi_)]; print(q,v,'yes',int((z[v]==1).sum()),'of',len(z),'(device item only)')

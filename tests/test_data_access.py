@@ -94,3 +94,13 @@ def test_line_endings_leave_the_plan_digest_unchanged(tmp_path: Path) -> None:
     unix.write_bytes(b"one\ntwo\n")
     windows.write_bytes(b"one\r\ntwo\r\n")
     assert da.plan_digest(unix) == da.plan_digest(windows)
+
+
+@pytest.mark.parametrize("folder", ["pilot", "scripts", "by_hand"])
+def test_no_script_reads_a_whole_later_questionnaire(folder: str) -> None:
+    """A script naming a later questionnaire must choose columns."""
+    root = Path(__file__).resolve().parents[1]
+    for path in (root / folder).glob("*.py"):
+        code = path.read_text(encoding="utf-8")
+        if "AUQ_I" in code or "P_AUQ" in code:
+            assert "usecols" in code or "read_columns" in code, path.name
