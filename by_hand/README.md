@@ -61,4 +61,4 @@ The score looks at cutoffs because counting correct guesses would reward a usele
 
 Equal chances of 0.2 for every answer give a score that depends on what the person said. It is 0.30 for "never" or "always", 0.15 for "seldom" or "usually", and 0.10 for "about half the time".
 
-A person who appears twice in both files would become four rows after an ordinary join, which adds three people who do not exist. People without a hearing record stay in the table because the survey design needs every examined person for a correct variance, and because the count at each step starts from them.
+A person who appears twice in both files would become four rows after an ordinary join, so one person would be counted four times. People without a hearing record stay in the table because the survey design needs every examined person for a correct variance, and because the count at each step starts from them.

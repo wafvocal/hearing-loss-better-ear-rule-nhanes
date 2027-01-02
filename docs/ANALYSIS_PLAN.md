@@ -93,7 +93,7 @@ Both conclusions rest on the 2015-16 survey alone. For the first hypothesis, the
 
 ## Data
 
-All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which measures hearing in each ear and asks about everyday difficulty.
+All three surveys come from [NHANES](https://wwwn.cdc.gov/nchs/nhanes/), which measures hearing in each ear and asks about everyday difficulty. The third ran from 2017 to March 2020 and is called 2017-2020 on this page.
 
 | Survey | Ages | Examined in this age range | With a hearing record | Both ears complete | Role |
 |---|---|---|---|---|---|
