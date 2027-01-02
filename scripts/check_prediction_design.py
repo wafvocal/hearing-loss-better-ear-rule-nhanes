@@ -9,10 +9,12 @@ sampling units and is exploratory.
 """
 
 import itertools
+import math
 import os
 
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from functools import cache
 from typing import Any
@@ -132,6 +134,14 @@ def models(table: pd.DataFrame) -> dict[str, Floats]:
     }
 
 
+def chance_above(terms: Floats, beta: Floats, cutoffs: Floats) -> Floats:
+    """Return each person's chance of answering above each cutoff."""
+    chance: Floats = 1 / (
+        1 + np.exp(-((terms @ beta)[:, None] - cutoffs[None, :]))
+    )
+    return chance
+
+
 def losses(
     terms: Floats, beta: Floats, cutoffs: Floats, level: Floats
 ) -> Floats:
@@ -139,7 +149,7 @@ def losses(
     if not np.isfinite(level).all():
         msg = "Every scored person needs an answer."
         raise ValueError(msg)
-    above = 1 / (1 + np.exp(-((terms @ beta)[:, None] - cutoffs[None, :])))
+    above = chance_above(terms, beta, cutoffs)
     scores: Floats = ((above - (level[:, None] > np.arange(4))) ** 2).mean(
         axis=1
     )
@@ -471,7 +481,13 @@ def main(
         "gain_of_the_score",
         "challenger_gain",
     )
-    result = {
+    changes: list[Callable[[float], float]] = [
+        math.exp,
+        math.exp,
+        float,
+        float,
+    ]
+    result: dict[str, Any] = {
         "runs": runs,
         "pilot_runs": pilot_runs,
         "first_seed": FIRST_SEED,
@@ -485,14 +501,14 @@ def main(
         "invented_pilots": {
             name: {
                 label: {
-                    "typical": float(change(np.mean(values))),
-                    "from": float(change(np.quantile(values, 0.025))),
-                    "to": float(change(np.quantile(values, 0.975))),
+                    "typical": change(float(np.mean(values))),
+                    "from": change(float(np.quantile(values, 0.025))),
+                    "to": change(float(np.quantile(values, 0.975))),
                 }
                 for label, values, change in zip(
                     labels,
                     np.array(found).T,
-                    (np.exp, np.exp, float, float),
+                    changes,
                     strict=True,
                 )
             }
@@ -503,10 +519,17 @@ def main(
     finished = sum(len(found) for found in scored.values())
     invented = sum(len(found) for found in resembling.values())
     requested = runs * len(scored) + pilot_runs * len(resembling)
+    # A failed fit stops the script, except in question 1, where it is
+    # one of the conclusions and is counted here.
     return result, {
         "requested": requested,
         "finished": finished + invented,
-        "failed": requested - finished - invented,
+        "failed": 0,
+        "main_tests_that_failed_to_fit": sum(
+            setting["main_test_failed_fits"]
+            for survey in result["simulated"].values()
+            for setting in survey.values()
+        ),
     }
 
 

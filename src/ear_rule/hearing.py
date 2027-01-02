@@ -67,12 +67,16 @@ def ear_average(
     return levels[[tone + ear for tone in tones]].mean(axis=1, skipna=False)
 
 
-def missing_retest(readings: pd.DataFrame, no_response: float) -> pd.Series:
-    """Return True where a required retest is absent.
+def retests(
+    readings: pd.DataFrame, no_response: float
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return which retests were required and which of them are absent.
 
-    The survey required one when the ears differed by a set amount.
+    Each table has one column per tone and ear. The survey required a
+    retest of the worse ear when the first readings of the two ears
+    differed by a set amount.
     """
-    absent = pd.Series(False, index=readings.index)
+    required, absent = {}, {}
     for tone in AMA_TONES:
         right = _clean(readings[f"AUXU{tone}R"], no_response)
         left = _clean(readings[f"AUXU{tone}L"], no_response)
@@ -81,12 +85,22 @@ def missing_retest(readings: pd.DataFrame, no_response: float) -> pd.Series:
             again = _clean(
                 readings[f"AUXR{RETEST_NAMES[tone]}{ear}"], no_response
             )
-            absent |= (gap >= limit) & again.isna()
-    return absent
+            required[tone + ear] = gap >= limit
+            absent[tone + ear] = required[tone + ear] & again.isna()
+    return pd.DataFrame(required), pd.DataFrame(absent)
+
+
+def missing_retest(readings: pd.DataFrame, no_response: float) -> pd.Series:
+    """Return True for people who lack a required retest."""
+    return retests(readings, no_response)[1].any(axis=1)
 
 
 def wide_gap(readings: pd.DataFrame, no_response: float) -> pd.Series:
-    """Return True where the ears differ by 50 dB or more at a tone."""
+    """Return True where the ears differ by 50 dB or more.
+
+    Any of the four tones of the formula counts. The comparison uses the
+    first readings, which also decide who is sent for a retest.
+    """
     wide = pd.Series(False, index=readings.index)
     for tone in AMA_TONES:
         right = _clean(readings[f"AUXU{tone}R"], no_response)

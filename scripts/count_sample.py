@@ -18,9 +18,18 @@ from run_simulations import DATA, DOCS, ROOT
 
 ALL = (surveys.PILOT, *surveys.CONFIRMATION)
 MODEL_INPUTS = (
-    *("weight", "stratum", "unit", "age", "male"),
-    *("better", "worse", "high_better", "high_worse"),
-    *("tinnitus", "infections", "device_or_unknown"),
+    "weight",
+    "stratum",
+    "unit",
+    "age",
+    "male",
+    "better",
+    "worse",
+    "high_better",
+    "high_worse",
+    "tinnitus",
+    "infections",
+    "device_or_unknown",
 )
 PAGE = """# From the survey files to each analysis
 
@@ -39,27 +48,13 @@ def retests(survey: surveys.Survey, people: pd.Series) -> dict[str, int]:
     """Count the retests that were required and the absent ones."""
     path = DATA / f"{survey.hearing_tests}.xpt"
     table = read_columns(path, hearing.column_names(), DOCS)
-    table = table[table["SEQN"].isin(people)]
-    asked = absent = 0
-    for tone in hearing.AMA_TONES:
-        first, again = (
-            {
-                ear: table[f"{stem}{ear}"]
-                .mask(table[f"{stem}{ear}"] == hearing.NOT_OBTAINED_CODE)
-                .mask(
-                    table[f"{stem}{ear}"] == hearing.NO_RESPONSE_CODE,
-                    survey.no_response,
-                )
-                for ear in "RL"
-            }
-            for stem in (f"AUXU{tone}", f"AUXR{hearing.RETEST_NAMES[tone]}")
-        )
-        limit = hearing.RETEST_GAP.get(tone, hearing.DEFAULT_RETEST_GAP)
-        for ear, other in ("RL", "LR"):
-            called = first[ear] - first[other] >= limit
-            asked += int(called.sum())
-            absent += int((called & again[ear].isna()).sum())
-    return {"retests_called_for": asked, "retests_absent": absent}
+    required, absent = hearing.retests(
+        table[table["SEQN"].isin(people)], survey.no_response
+    )
+    return {
+        "retests_called_for": int(required.to_numpy().sum()),
+        "retests_absent": int(absent.to_numpy().sum()),
+    }
 
 
 def count(survey: surveys.Survey) -> dict[str, int]:
@@ -116,7 +111,7 @@ def model_inputs(survey: surveys.Survey) -> dict[str, Any]:
     return {
         name: {
             column: {
-                "total": float(values.loc[kept, column].sum()),
+                "total": float(values[column][kept].sum()),
                 "total_by_respondent": float(
                     (values[column] * table["respondent"])[kept].sum()
                 ),
@@ -164,9 +159,8 @@ def weighted_shares() -> dict[str, float]:
         surveys.PILOT, DATA, DOCS, (surveys.FRUSTRATION,)
     )
     level = surveys.frustration_level(table[surveys.FRUSTRATION])
-    table, level = (
-        x[table["included"] & level.notna()] for x in (table, level)
-    )
+    known = table["included"] & level.notna()
+    table, level = table[known], level[known]
     zero, weight = table["worse"] <= LOW_FENCE, table["weight"]
 
     def share(flag: pd.Series, among: pd.Series) -> float:

@@ -15,6 +15,7 @@ from dataclasses import asdict, dataclass, replace
 from typing import Any
 
 import numpy as np
+from numpy.typing import NDArray
 
 from check_prediction_design import limit_of, survey_mean
 from ear_rule import ear_weight, starting_level, surveys
@@ -68,6 +69,7 @@ ERRORS = {
     11: RecordedError(high_tone_error=8.0),
     12: RecordedError(high_tone_error=5.0, tinnitus_error=0.2),
 }
+Flags = NDArray[np.bool_]
 BLOCK, FIRST_SEED = 50, 60_000
 BANDS = ((-20, 10), (10, 15), (15, 20), (20, 25))
 
@@ -114,6 +116,7 @@ def block(task: tuple[int, int]) -> tuple[int, list[dict[str, float]]]:
                     estimate is not None and estimate.below
                 )
                 count[f"{name} fitted"] += estimate is not None
+                count[f"{name} failed to fit"] += estimate is None
                 count[f"{name} total"] += (
                     0.0 if estimate is None else estimate.value
                 )
@@ -137,7 +140,7 @@ def describe(estimate: Estimate) -> dict[str, float]:
 
 
 def share_with_interval(
-    group: ear_weight.Group, flag: Floats, among: Floats
+    group: ear_weight.Group, flag: Flags, among: Flags
 ) -> dict[str, float]:
     """Return a weighted share in a subgroup with its 95% interval."""
     mean, covariance = survey_mean(
@@ -150,9 +153,9 @@ def share_with_interval(
 
 def classifier(
     group: ear_weight.Group,
-    flagged: Floats,
-    frustrated: Floats,
-    known: Floats,
+    flagged: Flags,
+    frustrated: Flags,
+    known: Flags,
 ) -> dict[str, Any]:
     """Return how well a score above zero marks frustrated adults.
 
@@ -192,7 +195,7 @@ def pilot_result(group: ear_weight.Group, level: Floats) -> dict[str, Any]:
     weight = table["weight"].to_numpy(float)
     ever, often = level > 0, level > 1
 
-    def share(flag: Floats, among: Floats) -> float:
+    def share(flag: Flags, among: Flags) -> float:
         return float(np.average(flag[among], weights=weight[among]))
 
     result: dict[str, Any] = {
@@ -294,9 +297,8 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
                 total.get(c.value, 0) for c in starting_level.Conclusion
             )
             if ended != runs:
-                raise RuntimeError(
-                    survey.name
-                )  # every run must end in one conclusion
+                msg = f"A {survey.name} run ended without a conclusion."
+                raise RuntimeError(msg)
             typical = {
                 name: float(
                     np.exp(
@@ -306,17 +308,17 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
                 )
                 for name in ("main", "adjusted")
             }
-            counts = {
+            whole = {
                 name: int(value) for name, value in sorted(total.items())
             }
-            failed += counts.get(starting_level.Conclusion.FAILED.value, 0)
+            failed += whole.get(starting_level.Conclusion.FAILED.value, 0)
             entry = {
                 "survey": survey.name,
                 **asdict(world),
                 **asdict(ERRORS.get(index, EXACT)),
                 "typical_odds_ratio": typical,
             }
-            simulated.append({**entry, "counts": counts})
+            simulated.append({**entry, "counts": whole})
     result = {
         "pilot": pilot_result(pilot, level),
         "people_scoring_zero": {
@@ -326,11 +328,15 @@ def main(runs: int) -> tuple[dict[str, Any], dict[str, int]]:
         "first_seed": FIRST_SEED,
         "simulated": simulated,
     }
+    adjusted_failures = sum(
+        entry["counts"]["adjusted failed to fit"] for entry in simulated
+    )
     requested = runs * len(WORLDS) * len(groups)
     return result, {
         "requested": requested,
         "finished": requested - failed,
         "failed": failed,
+        "adjusted_versions_that_failed_to_fit": adjusted_failures,
     }
 
 

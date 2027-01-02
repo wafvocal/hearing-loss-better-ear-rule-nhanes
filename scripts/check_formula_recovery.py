@@ -20,6 +20,7 @@ from check_prediction_design import (
     FOLDS,
     FORMULAS,
     REFERENCE,
+    chance_above,
     cross_validated,
     folds_of,
     losses,
@@ -51,19 +52,16 @@ WORLDS = {
     ),
 }
 NAMES = tuple(FORMULAS)
-# Blocks that also cross-validate.
-BLOCK, FIRST_SEED, CROSS_VALIDATED_BLOCKS = (
-    25,
-    90_000,
-    8,
-)
+BLOCK, FIRST_SEED = 25, 90_000
+CROSS_VALIDATED_BLOCKS = 8  # the first blocks also cross-validate
 
 
 @cache
 def setting(name: str) -> tuple[Floats, Floats, Floats]:
     """Return the true log odds in two surveys.
 
-    The last part is the true 2015-16 chance of each answer.
+    The last part is the true chance, in 2015-16, of an answer above
+    each cutoff.
     """
     pilot, level, _, groups, _, _ = stored()
     odds = [
@@ -71,10 +69,9 @@ def setting(name: str) -> tuple[Floats, Floats, Floats]:
         for g in (pilot, groups[0])
     ]
     nodes, weights = np.polynomial.hermite_e.hermegauss(9)
-    chance = sum(
-        w / (1 + np.exp(-(odds[1] + UNIT_SPREAD * n)))
-        for n, w in zip(nodes, weights / weights.sum(), strict=True)
-    )
+    chance: Floats = np.zeros_like(odds[1])
+    for n, w in zip(nodes, weights / weights.sum(), strict=True):
+        chance += w / (1 + np.exp(-(odds[1] + UNIT_SPREAD * n)))
     return np.nan_to_num(odds[0]), odds[1], chance
 
 
@@ -108,35 +105,25 @@ def one_run(
             for m, f in fits.items()
         ]
     )
-    miss = np.column_stack(  # expected error above that of the true chances
+    # Each candidate's expected error above that of the true chances.
+    miss = np.column_stack(
         [
             (
-                (
-                    1
-                    / (
-                        1
-                        + np.exp(
-                            -(
-                                (columns[0][m] @ f.beta)[:, None]
-                                - f.thresholds
-                            )
-                        )
-                    )
-                    - chance
-                )
+                (chance_above(columns[0][m], f.beta, f.thresholds) - chance)
                 ** 2
             ).mean(axis=1)
             for m, f in fits.items()
         ]
     )
     expected = survey_mean(design, miss)[0]
+    least = float(np.min(expected))
     order = np.argsort(survey_mean(design, loss)[0])
     gap, spread = survey_mean(
         design, (loss[:, order[1]] - loss[:, order[0]])[:, None]
     )
     result = {
         "later survey": int(order[0]),
-        "regret": float(expected[order[0]] - expected.min()),
+        "regret": float(expected[order[0]] - least),
         "close": bool(gap[0] < spread[0, 0] ** 0.5),
         "truly best": int(np.argmin(expected)),
     }
@@ -146,9 +133,7 @@ def one_run(
         )[0]
         picked = int(np.argmin(errors))
         result["cross-validation"] = picked
-        result["cross-validation regret"] = float(
-            expected[picked] - expected.min()
-        )
+        result["cross-validation regret"] = float(expected[picked] - least)
     return result
 
 

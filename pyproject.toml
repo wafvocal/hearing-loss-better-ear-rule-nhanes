@@ -50,8 +50,9 @@ max-doc-length = 72  # PEP 8 limit for docstrings and comments
 [tool.mypy]
 python_version = "3.11"
 strict = true
-packages = ["ear_rule"]
-mypy_path = "src"
+files = ["src", "scripts"]
+mypy_path = ["src", "scripts"]
+explicit_package_bases = true
 
 [[tool.mypy.overrides]]
 module = "pyreadstat.*"

@@ -55,9 +55,8 @@ def prepare() -> tuple[ear_weight.Group, Floats, list[ear_weight.Group]]:
         if group.design.degrees_of_freedom() != 15 + 10 * (
             survey is surveys.OLDER
         ):
-            raise RuntimeError(
-                survey.name
-            )  # the analysis group must keep the full design
+            msg = f"The {survey.name} group lost part of the survey design."
+            raise RuntimeError(msg)
         groups.append(group)
     return ear_weight.Group.prepare(table, surveys.PILOT), level, groups
 
