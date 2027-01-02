@@ -21,14 +21,14 @@
       "both_ears_complete": 4286,
       "score_zero": 3657,
       "ears_with_unequal_scores": 602,
-      "possible_cross_hearing": 112,
+      "possible_cross_hearing": 111,
       "worse_ear_80_or_more_and_better_under_35": 12,
       "hearing_device_users": 70,
       "tinnitus_unknown": 1,
       "high_tones_incomplete": 3,
       "score_zero_lost_to_the_adjusted_version": 4,
-      "retests_called_for": 383,
-      "retests_absent": 170
+      "retests_called_for": 382,
+      "retests_absent": 169
     },
     "2017-20": {
       "examined": 14300,
@@ -36,14 +36,14 @@
       "both_ears_complete": 1287,
       "score_zero": 392,
       "ears_with_unequal_scores": 820,
-      "possible_cross_hearing": 82,
+      "possible_cross_hearing": 81,
       "worse_ear_80_or_more_and_better_under_35": 9,
       "hearing_device_users": 235,
       "tinnitus_unknown": 2,
       "high_tones_incomplete": 14,
       "score_zero_lost_to_the_adjusted_version": 3,
-      "retests_called_for": 251,
-      "retests_absent": 136
+      "retests_called_for": 250,
+      "retests_absent": 135
     }
   },
   "steps": {
@@ -111,23 +111,23 @@
         },
         "better": {
           "known": 3837,
-          "total": 37951.25,
-          "total_by_respondent": 2546759641.25
+          "total": 37943.75,
+          "total_by_respondent": 2546255048.75
         },
         "worse": {
           "known": 3837,
-          "total": 55860.0,
-          "total_by_respondent": 3749197585.0
+          "total": 55852.5,
+          "total_by_respondent": 3748692992.5
         },
         "high_better": {
           "known": 3831,
-          "total": 76975.0,
-          "total_by_respondent": 5164449565.0
+          "total": 76958.33333333333,
+          "total_by_respondent": 5163336195.0
         },
         "high_worse": {
           "known": 3831,
-          "total": 104246.66666666667,
-          "total_by_respondent": 6993259296.666666
+          "total": 104193.33333333333,
+          "total_by_respondent": 6989727746.666666
         },
         "tinnitus": {
           "known": 3834,
@@ -193,8 +193,8 @@
         },
         "high_worse": {
           "known": 3336,
-          "total": 74276.66666666666,
-          "total_by_respondent": 4977730053.333333
+          "total": 74273.33333333333,
+          "total_by_respondent": 4977517493.333333
         },
         "tinnitus": {
           "known": 3336,
@@ -247,23 +247,23 @@
         },
         "better": {
           "known": 4286,
-          "total": 44813.75,
-          "total_by_respondent": 3973027701.25
+          "total": 44812.5,
+          "total_by_respondent": 3972914430.0
         },
         "worse": {
           "known": 4286,
-          "total": 64991.25,
-          "total_by_respondent": 5761304366.25
+          "total": 64987.5,
+          "total_by_respondent": 5760968722.5
         },
         "high_better": {
           "known": 4283,
-          "total": 89076.66666666666,
-          "total_by_respondent": 7896844313.333334
+          "total": 89066.66666666667,
+          "total_by_respondent": 7895963030.0
         },
         "high_worse": {
           "known": 4283,
-          "total": 119871.66666666667,
-          "total_by_respondent": 10627630476.666668
+          "total": 119801.66666666666,
+          "total_by_respondent": 10621443453.333334
         },
         "tinnitus": {
           "known": 4285,
@@ -373,23 +373,23 @@
         },
         "better": {
           "known": 1287,
-          "total": 38398.75,
-          "total_by_respondent": 4492724835.0
+          "total": 38396.25,
+          "total_by_respondent": 4492446237.5
         },
         "worse": {
           "known": 1287,
-          "total": 47515.0,
-          "total_by_respondent": 5560044583.75
+          "total": 47505.0,
+          "total_by_respondent": 5558877761.25
         },
         "high_better": {
           "known": 1273,
-          "total": 70285.0,
-          "total_by_respondent": 8224455775.0
+          "total": 69515.0,
+          "total_by_respondent": 8134539450.0
         },
         "high_worse": {
           "known": 1273,
-          "total": 83051.66666666666,
-          "total_by_respondent": 9717674640.0
+          "total": 81268.33333333334,
+          "total_by_respondent": 9509617460.0
         },
         "tinnitus": {
           "known": 1285,
@@ -440,13 +440,13 @@
         },
         "high_better": {
           "known": 390,
-          "total": 13926.666666666666,
-          "total_by_respondent": 1633730338.3333335
+          "total": 13906.666666666666,
+          "total_by_respondent": 1631360583.3333335
         },
         "high_worse": {
           "known": 390,
-          "total": 16905.0,
-          "total_by_respondent": 1981905646.6666665
+          "total": 16835.0,
+          "total_by_respondent": 1973723851.6666667
         },
         "tinnitus": {
           "known": 391,
